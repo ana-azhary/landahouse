@@ -1,198 +1,2876 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>landahouse — Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#2563eb" />
+<title>landahouse — คอร์สเรียนภาษาอังกฤษ 6 เดือน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:'Prompt',sans-serif;background:#eef4ff;color:#4a3226}
-  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
-  h1{font-size:20px;color:#1e3a8a;margin:6px 0 4px}
-  .sub{font-size:12px;color:#9b8272;margin-bottom:18px}
-  .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(37,99,235,.1);margin-bottom:14px}
-  .card h2{font-size:14px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  .badge{background:#dbeafe;color:#1d4ed8;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th{text-align:left;font-size:11px;color:#9b8272;padding:6px 4px;border-bottom:1px solid #eef4ff}
-  td{padding:8px 4px;border-bottom:1px solid #f4f8ff;vertical-align:middle}
-  .status{font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700}
-  .s-approved{background:#ecfdf5;color:#047857}
-  .s-pending{background:#fffbeb;color:#b45309}
-  .s-rejected{background:#fee2e2;color:#dc2626}
-  .btn{border:none;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:600;
-    cursor:pointer;font-family:inherit;margin-right:4px}
-  .b-ok{background:#10b981;color:#fff}
-  .b-no{background:#fee2e2;color:#dc2626}
-  .b-view{background:#eff6ff;color:#1d4ed8}
-  .empty{text-align:center;padding:28px;color:#b3c0d4;font-size:12.5px}
-  .login{max-width:380px;margin:12vh auto;background:#fff;border-radius:22px;padding:28px;
-    box-shadow:0 20px 60px rgba(37,99,235,.18);text-align:center}
-  .login input{width:100%;padding:12px;border-radius:12px;border:1.5px solid #e2ecff;
-    margin-bottom:10px;font-family:inherit;font-size:13px;outline:none}
-  .login button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);
-    color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
-  .err{color:#dc2626;font-size:12px;margin-bottom:8px}
-  .note{width:100%;padding:8px;border-radius:9px;border:1.5px solid #e2ecff;
-    font-family:inherit;font-size:12px;margin-top:6px;outline:none}
-  .hw-card{background:#fbfdff;border:1px solid #eef4ff;border-radius:12px;padding:12px;margin-bottom:10px}
-  .hw-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600}
-  .hw-text{font-size:12px;color:#6b4c3b;line-height:1.6;margin:8px 0;white-space:pre-wrap}
-  .hw-meta{font-size:10.5px;color:#9b8272}
-  a{color:#1d4ed8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --blue-900:#0b2e6f;--blue-800:#1e3a8a;--blue-700:#1d4ed8;--blue-600:#2563eb;
+  --blue-500:#3b82f6;--blue-400:#60a5fa;--blue-100:#dbeafe;--blue-50:#eff6ff;
+  --brown:#4a3226;--brown-2:#6b4c3b;--brown-3:#9b8272;
+  --gold:#f59e0b;--green:#10b981;--bg:#f3f7ff;--card:#fff;
+  --line:rgba(37,99,235,.10);--shadow:0 8px 24px rgba(37,99,235,.10);
+}
+html,body{height:100%;}
+body{margin:0;font-family:'Prompt',system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(1000px 500px at 10% 0%,#dbeafe 0%,transparent 60%),
+             radial-gradient(900px 500px at 100% 10%,#e0ecff 0%,transparent 55%),#eaf2ff;
+  color:var(--brown);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;flex-shrink:0;}
+
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);
+  position:relative;display:flex;flex-direction:column;box-shadow:0 0 70px rgba(37,99,235,.14);}
+
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:11px;
+  padding:14px 18px 12px;background:rgba(255,255,255,.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  box-shadow:0 6px 16px rgba(37,99,235,.18),inset 0 0 0 1px rgba(255,255,255,.9);flex-shrink:0;}
+.logo svg{width:25px;height:25px;display:block;}
+.brand{display:flex;flex-direction:column;line-height:1.15;}
+.brand b{font-size:17px;font-weight:700;letter-spacing:.2px;color:var(--blue-800);}
+.brand span{font-size:11px;color:var(--brown-3);font-weight:400;}
+.appbar .spacer{flex:1;}
+.streak-chip{display:flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;
+  color:#b45309;font-size:12px;font-weight:600;padding:7px 11px;border-radius:999px;
+  box-shadow:0 4px 12px rgba(245,158,11,.15);white-space:nowrap;}
+.streak-chip svg{width:13px;height:13px;color:#f59e0b;stroke-width:2.2;}
+.streak-chip.pop{animation:streakPop .7s cubic-bezier(.34,1.56,.64,1);}
+@keyframes streakPop{0%,100%{transform:scale(1);}40%{transform:scale(1.18) rotate(-3deg);}70%{transform:scale(1.08) rotate(2deg);}}
+
+main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;
+  background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 58%,#1e3a8a 100%);
+  color:#fff;box-shadow:0 16px 34px rgba(37,99,235,.30);}
+.hero::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.13);top:-80px;right:-60px;}
+.hero::before{content:'';position:absolute;width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.08);bottom:-60px;left:-30px;}
+.hero .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px;
+  font-size:11.5px;font-weight:500;letter-spacing:.3px;backdrop-filter:blur(4px);
+  position:relative;z-index:1;}
+.hero .badge svg{width:13px;height:13px;color:#fff;}
+.hero h1{font-size:22px;margin:13px 0 6px;font-weight:600;position:relative;z-index:1;}
+.hero p{margin:0;font-size:13px;line-height:1.65;font-weight:300;
+  color:rgba(255,255,255,.88);position:relative;z-index:1;}
+.hero .hero-foot{display:flex;align-items:center;gap:12px;margin-top:16px;position:relative;z-index:1;}
+.hero-mini-ring{width:56px;height:56px;flex-shrink:0;position:relative;}
+.hero-mini-ring svg{transform:rotate(-90deg);}
+.hero-mini-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;}
+.hero-foot .txt{font-size:12px;line-height:1.5;color:rgba(255,255,255,.9);}
+.hero-foot .txt b{font-size:15px;display:block;color:#fff;font-weight:600;}
+
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 11px;}
+.sec-title h2{font-size:15px;margin:0;font-weight:600;color:var(--brown);
+  display:flex;align-items:center;gap:7px;}
+.sec-title h2 svg{width:16px;height:16px;color:var(--blue-600);}
+
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.9);}
+.next-card{display:flex;gap:14px;align-items:center;cursor:pointer;
+  background:linear-gradient(135deg,#ffffff,#f4f9ff);border:1px solid var(--blue-100);}
+.next-thumb{width:56px;height:56px;border-radius:16px;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font-size:20px;font-weight:700;
+  box-shadow:0 8px 18px rgba(37,99,235,.28);}
+.next-info{flex:1;min-width:0;}
+.next-info .lbl{font-size:11px;color:var(--blue-600);font-weight:600;letter-spacing:.4px;}
+.next-info h3{font-size:14px;margin:3px 0;font-weight:600;color:var(--brown);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.next-info small{font-size:11.5px;color:var(--brown-3);display:block;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.next-card > svg{color:var(--blue-500);}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.stat{background:#fff;border-radius:18px;padding:14px 8px;text-align:center;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);}
+.stat .ico-wrap{height:22px;display:grid;place-items:center;}
+.stat .ico-wrap svg{width:22px;height:22px;color:var(--blue-600);}
+.stat .num{font-size:19px;font-weight:700;color:var(--blue-700);margin-top:6px;line-height:1.1;}
+.stat .num.bump{animation:numBump .55s cubic-bezier(.34,1.56,.64,1);}
+@keyframes numBump{0%{transform:scale(1);}50%{transform:scale(1.2);color:var(--blue-600);}100%{transform:scale(1);}}
+.stat .cap{font-size:10.5px;color:var(--brown-3);margin-top:2px;}
+
+.quote{margin-top:14px;display:flex;gap:12px;align-items:flex-start;
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;
+  border-radius:18px;padding:15px 16px;}
+.quote .q-ico{color:#f59e0b;flex-shrink:0;}
+.quote .q-ico svg{width:20px;height:20px;stroke-width:2;}
+.quote p{margin:0;font-size:12.5px;line-height:1.65;color:#92400e;}
+
+.btn{border:none;cursor:pointer;font-family:inherit;border-radius:14px;font-weight:600;
+  font-size:13.5px;padding:13px 18px;transition:.18s;display:inline-flex;
+  align-items:center;justify-content:center;gap:7px;}
+.btn:active{transform:scale(.97);}
+.btn svg{width:16px;height:16px;}
+.btn-primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;
+  box-shadow:0 8px 20px rgba(37,99,235,.30);}
+.btn-ghost{background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100);}
+.btn-gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;
+  box-shadow:0 8px 20px rgba(245,158,11,.3);}
+.btn-disabled{background:#eef2f8;color:#b3c0d4;cursor:not-allowed;box-shadow:none;}
+.btn-block{width:100%;}
+
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue-700);
+  display:inline-grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;}
+
+.month{background:#fff;border-radius:22px;margin-bottom:12px;box-shadow:var(--shadow);
+  overflow:hidden;border:1px solid rgba(255,255,255,.9);}
+.month-head{width:100%;display:flex;align-items:center;gap:13px;padding:15px 16px;
+  background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;}
+.month-num{width:44px;height:44px;border-radius:15px;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);color:var(--blue-700);
+  font-weight:700;font-size:16px;border:1px solid #dbeafe;}
+.month-head .m-info{flex:1;min-width:0;}
+.month-head .m-info b{display:block;font-size:14px;font-weight:600;color:var(--brown);}
+.month-head .m-info small{display:block;font-size:11.5px;color:var(--brown-3);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.month-head .chev{color:var(--blue-500);transition:.28s;flex-shrink:0;display:grid;place-items:center;}
+.month-head .chev svg{width:14px;height:14px;}
+.month.open .month-head .chev{transform:rotate(180deg);}
+.month-bar{height:5px;background:#eef4ff;margin:0 16px 14px;border-radius:99px;overflow:hidden;}
+.month-bar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#60a5fa,#1d4ed8);transition:width .8s cubic-bezier(.34,1.3,.64,1);}
+.month-body{display:none;padding:0 12px 14px;}
+.month.open .month-body{display:block;animation:fade .25s ease;}
+.week-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  color:var(--blue-700);margin:12px 6px 8px;}
+.week-title::before{content:'';width:4px;height:14px;border-radius:99px;
+  background:linear-gradient(180deg,#60a5fa,#1d4ed8);}
+
+.ep{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;margin-bottom:7px;
+  background:#fbfdff;border:1px solid #eef4ff;border-radius:15px;cursor:pointer;
+  text-align:left;font-family:inherit;position:relative;overflow:hidden;
+  transition:.18s;border-left:4px solid #eaf1ff;}
+.ep:active{transform:scale(.985);}
+.ep .ep-badge{width:28px;height:28px;border-radius:9px;flex-shrink:0;display:grid;
+  place-items:center;background:#eef4ff;color:var(--blue-700);font-size:11.5px;font-weight:700;}
+.ep .ep-main{flex:1;min-width:0;}
+.ep .ep-title{display:block;font-size:12.8px;font-weight:500;color:var(--brown);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ep .ep-desc{display:block;font-size:10.8px;color:var(--brown-3);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ep .ep-mark{flex-shrink:0;display:grid;place-items:center;width:18px;height:18px;}
+.ep .ep-mark svg{width:16px;height:16px;stroke-width:2.2;}
+.ep-prog{display:block;height:3px;border-radius:99px;background:#e8f0ff;margin-top:5px;overflow:hidden;}
+.ep-prog i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#93c5fd,#3b82f6);}
+.ep.done{border-left-color:var(--blue-500);
+  background:linear-gradient(90deg,#eff6ff,#fbfdff 60%);border-color:#dbeafe;}
+.ep.done .ep-badge{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;}
+.ep.done .ep-title{color:var(--blue-800);font-weight:600;}
+.ep.done .ep-mark svg{color:var(--green);}
+.ep.open{border-left-color:#fbbf24;background:#fffdf7;border-color:#fef3c7;}
+.ep.open .ep-badge{background:#fef3c7;color:#b45309;}
+.ep.open .ep-mark svg{color:var(--blue-500);fill:currentColor;stroke:none;}
+.ep.locked{opacity:.55;cursor:not-allowed;background:#f7f9fd;}
+.ep.locked .ep-mark svg{color:#b3c0d4;}
+.ep.soon{opacity:.5;cursor:not-allowed;background:#f7f9fd;}
+.ep.soon .ep-title{font-style:italic;}
+.ep.soon .ep-mark svg{color:#b3c0d4;}
+
+.sheet{position:fixed;inset:0;z-index:120;max-width:520px;margin:0 auto;background:var(--bg);
+  transform:translateY(100%);transition:transform .36s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;}
+.sheet.open{transform:translateY(0);}
+.sheet.no-transform{transform:none !important;}
+.sheet-head{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;
+  padding:14px 16px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);}
+.back-btn{width:38px;height:38px;border-radius:12px;border:none;background:var(--blue-50);
+  color:var(--blue-700);display:grid;place-items:center;cursor:pointer;flex-shrink:0;}
+.back-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;}
+.sheet-head .sh-info{flex:1;min-width:0;}
+.sheet-head .sh-info b{display:block;font-size:13.5px;font-weight:600;color:var(--brown);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sheet-head .sh-info small{font-size:11px;color:var(--brown-3);}
+.sheet-body{padding:16px 16px 40px;}
+
+/* PLAYER */
+.player-card{position:relative;width:100%;aspect-ratio:16/9;background:#000;
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--blue-100);isolation:isolate;}
+.player-card:fullscreen,.player-card:-webkit-full-screen{
+  width:100vw;height:100vh;max-width:100vw;max-height:100vh;
+  aspect-ratio:auto;border-radius:0;border:none;box-shadow:none;}
+.video-holder{position:absolute;inset:0;overflow:hidden;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+#ytHolder{position:absolute;inset:0;}
+#ytHolder video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;}
+.v-loading{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,#1e3a8a,#0b2e6f);color:#fff;font-size:12.5px;
+  text-align:center;padding:22px;line-height:1.7;transition:opacity .3s;}
+.v-loading.hide{opacity:0;pointer-events:none;}
+.v-loading .spinner{width:28px;height:28px;stroke:#93c5fd;fill:none;stroke-width:2.5;
+  stroke-linecap:round;stroke-dasharray:42;stroke-dashoffset:12;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.v-loading a{color:#93c5fd;font-weight:600;text-decoration:underline;}
+
+.buffering-indicator{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;z-index:20;
+  opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px);}
+.buffering-indicator.show{opacity:1;}
+.buffering-indicator .spin{width:26px;height:26px;border:3px solid rgba(255,255,255,.25);
+  border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;}
+
+.seek-feedback{position:absolute;top:50%;transform:translateY(-50%);
+  width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;font-size:10.5px;font-weight:700;opacity:0;pointer-events:none;z-index:15;
+  backdrop-filter:blur(3px);}
+.seek-feedback.left{left:8%;}
+.seek-feedback.right{right:8%;}
+.seek-feedback svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.4;
+  stroke-linecap:round;stroke-linejoin:round;}
+.seek-feedback.show{animation:seekPop .75s ease-out;}
+@keyframes seekPop{
+  0%{opacity:0;transform:translateY(-50%) scale(.7);}
+  15%{opacity:1;transform:translateY(-50%) scale(1.06);}
+  40%{opacity:1;transform:translateY(-50%) scale(1);}
+  75%{opacity:1;transform:translateY(-50%) scale(1);}
+  100%{opacity:0;transform:translateY(-50%) scale(1.1);}
+}
+.center-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.55);
+  border:2px solid rgba(255,255,255,.35);color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:12;
+  transition:opacity .25s,transform .25s;backdrop-filter:blur(4px);padding:0;}
+.center-play svg{width:32px;height:32px;stroke:none;fill:currentColor;margin-left:3px;}
+.center-play:active{transform:translate(-50%,-50%) scale(.92);}
+.center-play.hidden{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.85);}
+
+.shot-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:25;}
+.shot-flash.show{animation:shotFlash .45s ease-out;}
+@keyframes shotFlash{0%{opacity:0;}20%{opacity:.55;}100%{opacity:0;}}
+
+.vbar{position:absolute;left:0;right:0;bottom:0;z-index:20;
+  background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 42%,
+    rgba(0,0,0,.38) 72%,transparent 100%);
+  padding:36px 14px 12px;transition:opacity .28s ease,transform .28s ease;}
+.vbar.hidden{opacity:0;transform:translateY(14px);pointer-events:none;}
+.vbar-track{position:relative;height:6px;border-radius:99px;background:rgba(255,255,255,.22);
+  cursor:pointer;margin:0 0 8px;touch-action:none;transition:height .15s;}
+.vbar-track:hover{height:8px;}
+.vbar-buf{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.28);
+  border-radius:99px;transition:width .3s;}
+.vbar-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#60a5fa,#3b82f6);transition:width .18s linear;}
+.vbar-fill.done{background:linear-gradient(90deg,#34d399,#059669);}
+.vbar-thumb{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid #3b82f6;transform:translate(-50%,-50%);
+  box-shadow:0 2px 8px rgba(59,130,246,.5);transition:left .18s linear;pointer-events:none;}
+.vbar-times{display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:rgba(255,255,255,.65);font-weight:500;margin-bottom:10px;}
+.vbar-times #vCur{color:#fff;font-weight:700;font-size:11.5px;font-variant-numeric:tabular-nums;}
+.vbar-times #vDur{font-variant-numeric:tabular-nums;}
+.v-remain{color:#fbbf24;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);
+  padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;}
+.vbar-tools{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.vbtns{display:flex;gap:5px;align-items:center;}
+.vbtn{width:34px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;
+  cursor:pointer;transition:.15s;flex-shrink:0;backdrop-filter:blur(4px);padding:0;}
+.vbtn:hover{background:rgba(255,255,255,.2);}
+.vbtn:active{transform:scale(.94);}
+.vbtn svg{width:15px;height:15px;stroke-width:2.2;}
+.vbtn-play{width:42px;height:32px;border:none;color:#fff;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 4px 12px rgba(37,99,235,.45);}
+.vbtn-play svg{width:15px;height:15px;fill:currentColor;stroke:none;}
+.speeds{display:flex;gap:3px;}
+.spd{font-size:9.5px;padding:5px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.72);
+  cursor:pointer;font-weight:500;transition:.15s;backdrop-filter:blur(4px);}
+.spd:hover{background:rgba(255,255,255,.18);}
+.spd.active{background:#3b82f6;color:#fff;border-color:#3b82f6;font-weight:700;}
+@media (max-width: 420px){
+  .spd[data-rate="1.25"]{display:none;}
+  .vbtn{width:32px;height:30px;}
+  .vbtn-play{width:38px;}
+}
+.player-card:fullscreen .vbar,.player-card:-webkit-full-screen .vbar{
+  padding:50px 20px max(16px,env(safe-area-inset-bottom));}
+
+.lesson-title{font-size:18px;font-weight:600;margin:18px 0 6px;color:var(--brown);line-height:1.4;}
+.lesson-desc{font-size:13px;color:var(--brown-2);line-height:1.7;margin:0 0 4px;font-weight:300;}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px;}
+.chip{font-size:11px;font-weight:500;padding:6px 11px;border-radius:999px;
+  background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100);
+  display:inline-flex;align-items:center;gap:5px;}
+.chip svg{width:11px;height:11px;stroke-width:2.2;}
+.chip.gold{background:#fffbeb;color:#b45309;border-color:#fde68a;}
+.chip.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+
+.hw-card{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);
+  margin-top:6px;border:1px solid rgba(255,255,255,.9);}
+.hw-card .hw-head{display:flex;align-items:center;gap:8px;font-size:13.5px;
+  font-weight:600;color:var(--brown);margin-bottom:9px;}
+.hw-card .hw-head svg{width:16px;height:16px;color:var(--blue-600);stroke-width:2;}
+.hw-card .hw-task{font-size:12.5px;line-height:1.7;color:var(--brown-2);
+  background:var(--blue-50);border-radius:13px;padding:12px 13px;margin-bottom:12px;
+  border:1px dashed #c7ddff;}
+.hw-card textarea{width:100%;min-height:96px;resize:vertical;border-radius:14px;
+  border:1.5px solid #e2ecff;padding:12px 13px;font-family:inherit;font-size:13px;
+  color:var(--brown);background:#fbfdff;line-height:1.6;outline:none;transition:.18s;}
+.hw-card textarea:focus{border-color:var(--blue-400);background:#fff;
+  box-shadow:0 0 0 4px rgba(59,130,246,.1);}
+.hw-card textarea:disabled{background:#f5f7fb;color:#b3c0d4;cursor:not-allowed;}
+
+.hw-file-row{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+.hw-file-btn{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
+  color:var(--blue-700);background:var(--blue-50);border:1.5px dashed #bfdbfe;
+  border-radius:12px;padding:10px 14px;cursor:pointer;transition:.18s;align-self:flex-start;}
+.hw-file-btn:hover{background:#e0edff;border-color:var(--blue-400);}
+.hw-file-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;}
+.hw-file-info{display:flex;align-items:center;gap:10px;background:#f4f9ff;
+  border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--brown-2);}
+.hw-file-info .fi-ico{width:30px;height:30px;border-radius:8px;background:#fff;
+  display:grid;place-items:center;color:var(--blue-600);flex-shrink:0;}
+.hw-file-info .fi-ico svg{width:16px;height:16px;stroke-width:2;}
+.hw-file-info .fi-meta{flex:1;min-width:0;}
+.hw-file-info .fi-name{font-weight:600;color:var(--brown);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;}
+.hw-file-info .fi-name a{color:inherit;text-decoration:none;}
+.hw-file-info .fi-name a:hover{text-decoration:underline;color:var(--blue-700);}
+.hw-file-info .fi-size{font-size:10.5px;color:var(--brown-3);margin-top:1px;}
+.hw-file-remove{width:28px;height:28px;border-radius:8px;border:none;background:#fee2e2;
+  color:#dc2626;display:grid;place-items:center;cursor:pointer;flex-shrink:0;}
+.hw-file-remove svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+.hw-upload-status{display:flex;align-items:center;gap:6px;font-size:11.5px;margin-top:8px;}
+.hw-upload-status:empty{display:none;}
+.hw-upload-status .spin-mini{width:14px;height:14px;border:2px solid #dbeafe;
+  border-top-color:var(--blue-600);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+.hw-upload-status.ok{color:#047857;}
+.hw-upload-status.err{color:#dc2626;}
+
+.hw-hint{font-size:11.5px;color:var(--brown-3);margin-top:10px;text-align:center;}
+.hw-status{display:flex;align-items:center;gap:7px;font-size:11.5px;
+  color:var(--green);font-weight:500;margin-top:10px;}
+.hw-status svg{width:14px;height:14px;stroke-width:2.2;}
+.action-stack{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+
+.hw-item{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;
+  padding:14px;box-shadow:var(--shadow);margin-bottom:10px;border-left:4px solid #fbbf24;cursor:pointer;}
+.hw-item.done{border-left-color:var(--green);}
+.hw-item .hw-ico{width:42px;height:42px;border-radius:13px;flex-shrink:0;
+  display:grid;place-items:center;background:#fffbeb;}
+.hw-item .hw-ico svg{width:20px;height:20px;color:#b45309;}
+.hw-item.done .hw-ico{background:#ecfdf5;}
+.hw-item.done .hw-ico svg{color:#047857;}
+.hw-item .hw-info{flex:1;min-width:0;}
+.hw-item .hw-info b{display:block;font-size:12.8px;font-weight:600;color:var(--brown);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hw-item .hw-info small{font-size:11px;color:var(--brown-3);display:block;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hw-item > svg{width:18px;height:18px;color:#a4b2c8;stroke-width:2;}
+.hw-empty{text-align:center;padding:44px 20px;color:var(--brown-3);}
+.hw-empty .empty-ico{color:#c9d6e8;margin-bottom:12px;display:inline-block;}
+.hw-empty .empty-ico svg{width:56px;height:56px;stroke-width:1.4;}
+.hw-empty p{margin:0;font-size:13px;line-height:1.7;}
+
+.prog-hero{background:linear-gradient(135deg,#ffffff,#f2f8ff);border-radius:26px;
+  padding:22px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--blue-100);}
+.ring-wrap{position:relative;width:150px;height:150px;margin:0 auto;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:#e6efff;stroke-width:11;}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;
+  transition:stroke-dashoffset 1.4s cubic-bezier(.34,1.3,.64,1);}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;}
+.ring-center .pct{font-size:30px;font-weight:700;color:var(--blue-700);line-height:1;}
+.ring-center .lbl{font-size:11px;color:var(--brown-3);margin-top:4px;}
+.month-prog{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;
+  padding:13px 14px;box-shadow:var(--shadow);margin-bottom:9px;}
+.month-prog .mp-num{width:34px;height:34px;border-radius:11px;flex-shrink:0;display:grid;
+  place-items:center;font-size:12.5px;font-weight:700;background:var(--blue-50);color:var(--blue-700);}
+.month-prog .mp-body{flex:1;min-width:0;}
+.month-prog .mp-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.month-prog .mp-top b{font-size:12.5px;font-weight:600;color:var(--brown);}
+.month-prog .mp-top span{font-size:11px;color:var(--brown-3);font-weight:500;}
+.mp-bar{height:6px;background:#eef4ff;border-radius:99px;overflow:hidden;}
+.mp-bar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#60a5fa,#1d4ed8);transition:width .8s cubic-bezier(.34,1.3,.64,1);}
+.achieve{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;}
+.ach{background:#fff;border-radius:16px;padding:13px 6px;text-align:center;
+  box-shadow:var(--shadow);opacity:.35;transition:.3s;border:1px solid #fff;
+  position:relative;overflow:hidden;}
+.ach.on{opacity:1;border-color:#fde68a;background:linear-gradient(135deg,#fffdf5,#fffbeb);}
+.ach.on::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  animation:shimmer 3.2s ease-in-out infinite;}
+@keyframes shimmer{0%,100%{left:-100%;}50%{left:100%;}}
+.ach .em{display:block;height:22px;}
+.ach .em svg{width:22px;height:22px;color:#7c8ba3;stroke-width:1.9;margin:0 auto;}
+.ach.on .em svg{color:#f59e0b;}
+.ach .nm{font-size:9.5px;color:var(--brown-3);margin-top:5px;display:block;line-height:1.3;}
+
+/* ====== Attendance Chart ====== */
+.chart-card{background:#fff;border-radius:18px;padding:14px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);}
+.chart-title{display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;font-weight:600;color:var(--brown);margin-bottom:10px;}
+.chart-total{font-size:10.5px;color:var(--blue-700);font-weight:600;
+  background:var(--blue-50);padding:2px 8px;border-radius:99px;border:1px solid var(--blue-100);}
+
+.daily-chart{display:flex;align-items:flex-end;justify-content:flex-start;
+  gap:3px;height:104px;padding-top:20px;}
+.daily-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;
+  height:100%;justify-content:flex-end;min-width:0;}
+.daily-bar{width:100%;border-radius:4px 4px 1px 1px;
+  background:linear-gradient(180deg,#60a5fa,#1d4ed8);
+  position:relative;flex-shrink:0;min-height:3px;
+  transform-origin:bottom;
+  animation:barGrow .9s cubic-bezier(.34,1.3,.64,1) backwards;}
+@keyframes barGrow{from{transform:scaleY(0);opacity:0;}to{transform:scaleY(1);opacity:1;}}
+.daily-bar.today{background:linear-gradient(180deg,#34d399,#059669);
+  box-shadow:0 0 12px rgba(16,185,129,.5);}
+.daily-bar.empty{background:#e2e8f0;}
+.daily-bar-count{position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+  font-size:9.5px;font-weight:700;color:#1d4ed8;font-variant-numeric:tabular-nums;line-height:1;}
+.daily-bar.today .daily-bar-count{color:#059669;font-size:10.5px;}
+.daily-bar-label{font-size:8px;color:#9b8272;margin-top:4px;white-space:nowrap;
+  font-weight:500;line-height:1;}
+.daily-bar-wrap.today .daily-bar-label{color:#059669;font-weight:700;}
+
+.weekly-chart{display:flex;align-items:flex-end;justify-content:flex-start;
+  gap:3px;height:96px;padding-top:20px;}
+.weekly-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;
+  height:100%;justify-content:flex-end;min-width:0;}
+.weekly-bar{width:100%;border-radius:5px 5px 2px 2px;
+  background:linear-gradient(180deg,#93c5fd,#3b82f6);
+  position:relative;flex-shrink:0;min-height:3px;
+  transform-origin:bottom;
+  animation:barGrow .9s cubic-bezier(.34,1.3,.64,1) backwards;}
+.weekly-bar.today{background:linear-gradient(180deg,#34d399,#059669);
+  box-shadow:0 0 12px rgba(16,185,129,.5);}
+.weekly-bar.empty{background:#e2e8f0;}
+.weekly-bar.future{background:repeating-linear-gradient(45deg,
+  #f8fafc,#f8fafc 3px,#e8eef5 3px,#e8eef5 6px);
+  border:1px dashed #e2e8f0;box-shadow:none;animation:none;}
+.weekly-bar-count{position:absolute;top:-17px;left:50%;transform:translateX(-50%);
+  font-size:9.5px;font-weight:700;color:#3b82f6;font-variant-numeric:tabular-nums;line-height:1;}
+.weekly-bar.today .weekly-bar-count{color:#059669;}
+.weekly-bar-label{font-size:8px;color:#9b8272;margin-top:4px;white-space:nowrap;
+  font-weight:500;line-height:1;}
+.weekly-bar-wrap.today .weekly-bar-label{color:#059669;font-weight:700;}
+
+/* Daily goal widget */
+.goal-card{background:linear-gradient(135deg,#ffffff,#f4f9ff);border-radius:20px;
+  padding:16px;box-shadow:var(--shadow);border:1px solid var(--blue-100);
+  display:flex;align-items:center;gap:16px;margin-top:12px;}
+.goal-ring{width:68px;height:68px;position:relative;flex-shrink:0;}
+.goal-ring svg{transform:rotate(-90deg);display:block;}
+.goal-ring .bg{fill:none;stroke:#e6efff;stroke-width:6;}
+.goal-ring .fg{fill:none;stroke:url(#ringGrad);stroke-width:6;stroke-linecap:round;
+  transition:stroke-dashoffset 1.2s cubic-bezier(.34,1.3,.64,1);}
+.goal-ring .pct{position:absolute;inset:0;display:grid;place-items:center;
+  font-size:13px;font-weight:700;color:var(--blue-700);}
+.goal-info{flex:1;min-width:0;}
+.goal-info h3{font-size:13px;font-weight:600;color:var(--brown);margin:0 0 4px;
+  display:flex;align-items:center;gap:6px;}
+.goal-info h3 svg{width:15px;height:15px;color:var(--blue-600);stroke-width:2;}
+.goal-info p{font-size:11.5px;color:var(--brown-3);margin:0;line-height:1.6;}
+.goal-info .goal-done{color:var(--green);font-weight:600;}
+
+/* Weekly compare */
+.week-compare{display:flex;gap:10px;margin-top:10px;}
+.wc-item{flex:1;padding:11px 8px;border-radius:12px;background:#f8fbff;
+  border:1px solid #eaf3ff;text-align:center;}
+.wc-item .lbl{font-size:9.5px;color:var(--brown-3);font-weight:500;display:block;margin-bottom:3px;}
+.wc-item .val{font-size:18px;font-weight:700;color:var(--blue-700);display:block;line-height:1;}
+.wc-item .delta{font-size:10px;margin-top:5px;display:inline-flex;align-items:center;
+  gap:2px;font-weight:600;padding:1px 6px;border-radius:99px;}
+.wc-item .delta.up{color:#059669;background:#ecfdf5;}
+.wc-item .delta.down{color:#dc2626;background:#fee2e2;}
+.wc-item .delta.same{color:#9b8272;background:#f1f5f9;}
+
+.projection-card{background:#fff;border-radius:18px;padding:14px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);margin-top:12px;}
+.proj-row{display:flex;gap:11px;align-items:center;padding:10px 0;
+  border-bottom:1px dashed #f2f6fd;}
+.proj-row:last-child{border-bottom:none;padding-bottom:0;}
+.proj-row:first-child{padding-top:0;}
+.proj-ico{width:36px;height:36px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;}
+.proj-ico svg{width:18px;height:18px;stroke-width:2;}
+.proj-ico.proj-good{background:#ecfdf5;color:#059669;}
+.proj-ico.proj-info{background:#eff6ff;color:#1d4ed8;}
+.proj-ico.proj-warn{background:#fffbeb;color:#b45309;}
+.proj-text{flex:1;min-width:0;}
+.proj-lbl{font-size:11px;color:var(--brown-3);margin-bottom:2px;}
+.proj-val{font-size:12.5px;color:var(--brown);font-weight:500;line-height:1.45;}
+.proj-val b{color:var(--blue-700);font-weight:700;}
+
+.enc-card{margin-top:12px;display:flex;gap:12px;align-items:flex-start;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;
+  border-radius:18px;padding:14px 16px;
+  transition:transform .3s ease;}
+.enc-card.good{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#a7f3d0;}
+.enc-card.warn{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a;}
+.enc-card.pulse{animation:encPulse .65s cubic-bezier(.34,1.56,.64,1);}
+@keyframes encPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.03);}}
+.enc-ico{flex-shrink:0;display:grid;place-items:center;width:22px;height:22px;}
+.enc-ico svg{width:20px;height:20px;stroke-width:2;color:var(--blue-600);}
+.enc-card.good .enc-ico svg{color:#059669;}
+.enc-card.warn .enc-ico svg{color:#b45309;}
+.enc-card p{margin:0;font-size:12.5px;line-height:1.65;color:var(--blue-800);font-weight:400;}
+.enc-card.good p{color:#065f46;}
+.enc-card.warn p{color:#92400e;}
+
+/* Empty state CTA */
+.empty-cta{display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+  padding:11px 20px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:600;
+  cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(37,99,235,.35);
+  transition:transform .15s;}
+.empty-cta:active{transform:scale(.96);}
+
+/* Weekly analytics (profile) */
+.analytics-summary{display:flex;gap:8px;margin-bottom:12px;}
+.as-item{flex:1;padding:11px 8px;border-radius:14px;text-align:center;
+  font-weight:500;border:1px solid;box-shadow:0 4px 12px rgba(0,0,0,.04);}
+.as-item .num{font-size:22px;font-weight:700;display:block;line-height:1;}
+.as-item .lbl{font-size:9.5px;margin-top:4px;display:block;font-weight:500;}
+.as-item.all{background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:#047857;border-color:#a7f3d0;}
+.as-item.partial{background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#b45309;border-color:#fcd34d;}
+.as-item.none{background:linear-gradient(135deg,#f8fafc,#f1f5f9);color:#64748b;border-color:#e2e8f0;}
+
+.heatmap-card{background:#fff;border-radius:18px;padding:14px;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);}
+.heatmap-title{font-size:12px;font-weight:600;color:var(--brown);margin-bottom:11px;}
+.month-heat-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.month-heat-row:last-of-type{margin-bottom:0;}
+.mhr-label{font-size:10.5px;font-weight:600;color:var(--brown-2);min-width:30px;}
+.mhr-squares{flex:1;display:flex;gap:5px;}
+.week-square{flex:1;height:42px;border-radius:9px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0;font-weight:700;border:1px solid;
+  position:relative;overflow:hidden;}
+.week-square .ws-num{font-size:8px;font-weight:500;opacity:.72;line-height:1;}
+.week-square .ws-count{font-size:10.5px;font-weight:700;margin-top:2px;line-height:1;}
+.week-square.all{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#047857;border-color:#6ee7b7;}
+.week-square.partial{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;border-color:#fcd34d;}
+.week-square.none{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0;}
+.week-square.soon{background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 4px,#f1f5f9 4px,#f1f5f9 8px);
+  color:#cbd5e1;border-color:#e2e8f0;opacity:.75;}
+.heatmap-legend{display:flex;gap:10px;margin-top:11px;padding-top:11px;
+  border-top:1px solid #f2f6fd;font-size:9.5px;color:var(--brown-3);flex-wrap:wrap;justify-content:center;}
+.heatmap-legend span{display:inline-flex;align-items:center;gap:4px;}
+.hl-dot{width:10px;height:10px;border-radius:3px;display:inline-block;}
+.hl-dot.all{background:linear-gradient(135deg,#6ee7b7,#10b981);}
+.hl-dot.partial{background:linear-gradient(135deg,#fcd34d,#f59e0b);}
+.hl-dot.none{background:#e2e8f0;}
+.hl-dot.soon{background:repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 2px,#f1f5f9 2px,#f1f5f9 4px);}
+
+details.month-detail{background:#fff;border-radius:16px;box-shadow:var(--shadow);
+  margin-bottom:10px;overflow:hidden;border:1px solid rgba(255,255,255,.9);}
+details.month-detail > summary.md-head{padding:14px 16px;cursor:pointer;font-size:12.8px;
+  font-weight:600;color:var(--brown);display:flex;justify-content:space-between;
+  align-items:center;list-style:none;user-select:none;}
+details.month-detail > summary.md-head::-webkit-details-marker{display:none;}
+details.month-detail > summary.md-head .md-chev{display:inline-block;transition:transform .22s;
+  color:#a4b2c8;width:14px;height:14px;}
+details.month-detail[open] > summary.md-head .md-chev{transform:rotate(180deg);}
+.md-count{font-size:10.5px;color:var(--blue-700);font-weight:700;background:var(--blue-50);
+  padding:2px 8px;border-radius:99px;border:1px solid var(--blue-100);margin-left:auto;margin-right:8px;}
+.md-body{padding:0 14px 14px;}
+.wk-block{margin-top:10px;padding-top:10px;border-top:1px dashed #f2f6fd;}
+.wk-block:first-child{border-top:none;padding-top:0;margin-top:0;}
+.wk-head{display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;font-weight:600;color:var(--brown-2);margin-bottom:5px;}
+.wk-count{font-size:10.5px;color:var(--blue-700);font-weight:700;}
+.wk-bar{height:4px;background:#eef4ff;border-radius:99px;overflow:hidden;margin-bottom:7px;}
+.wk-bar i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#1d4ed8);
+  border-radius:99px;transition:width .5s ease;}
+.wk-eps{display:flex;flex-direction:column;gap:3px;}
+.wk-ep{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--brown-3);padding:2px 0;}
+.wk-ep.done{color:var(--brown-2);}
+.wk-ep-ico{width:14px;height:14px;display:grid;place-items:center;flex-shrink:0;}
+.wk-ep-ico svg{width:13px;height:13px;stroke-width:2.2;}
+.wk-ep.done .wk-ep-ico svg{color:var(--green);}
+.wk-ep:not(.done) .wk-ep-ico svg{color:#cbd5e1;}
+.wk-ep-no{font-weight:600;min-width:30px;color:var(--blue-700);flex-shrink:0;}
+.wk-ep:not(.done) .wk-ep-no{color:#a4b2c8;}
+.wk-ep-title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.profile-card{background:linear-gradient(135deg,#3b82f6,#1d4ed8 65%,#1e3a8a);
+  border-radius:26px;padding:26px 20px;text-align:center;color:#fff;
+  box-shadow:0 16px 34px rgba(37,99,235,.3);position:relative;overflow:hidden;}
+.profile-card::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;
+  background:rgba(255,255,255,.1);top:-80px;right:-50px;}
+.avatar{width:82px;height:82px;border-radius:50%;margin:0 auto 12px;background:rgba(255,255,255,.2);
+  border:3px solid rgba(255,255,255,.5);display:grid;place-items:center;position:relative;z-index:1;}
+.avatar svg{width:42px;height:42px;stroke:#fff;fill:none;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;}
+.profile-card h2{font-size:19px;margin:0 0 4px;font-weight:600;position:relative;z-index:1;}
+.profile-card p{margin:0;font-size:12px;color:rgba(255,255,255,.8);position:relative;z-index:1;}
+.lvl-chip{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:6px 14px;
+  border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+  font-size:11.5px;font-weight:500;position:relative;z-index:1;}
+.lvl-chip svg{width:13px;height:13px;stroke-width:2.2;}
+.menu-list{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+.menu-row{width:100%;display:flex;align-items:center;gap:13px;padding:15px 16px;
+  background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
+  border-bottom:1px solid #f2f6fd;}
+.menu-row:last-child{border-bottom:none;}
+.menu-row .mi{width:36px;height:36px;border-radius:11px;flex-shrink:0;display:grid;
+  place-items:center;background:var(--blue-50);color:var(--blue-600);}
+.menu-row .mi svg{width:17px;height:17px;}
+.menu-row .mt{flex:1;font-size:13px;font-weight:500;color:var(--brown);}
+.menu-row .ma{font-size:12px;color:var(--brown-3);display:flex;align-items:center;gap:4px;}
+.menu-row .ma svg{width:14px;height:14px;stroke-width:2;}
+
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;
+  max-width:520px;z-index:60;display:flex;justify-content:space-around;align-items:flex-end;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);border-radius:24px 24px 0 0;
+  box-shadow:0 -8px 30px rgba(37,99,235,.12);}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;cursor:pointer;padding:5px 0 3px;color:#a4b2c8;
+  font-size:10.5px;font-weight:500;font-family:inherit;transition:.2s;position:relative;}
+.nav-ico{width:40px;height:29px;display:grid;place-items:center;border-radius:11px;transition:.25s;}
+.nav-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.85;
+  stroke-linecap:round;stroke-linejoin:round;transition:.25s;}
+.nav-item.active{color:var(--blue-600);font-weight:600;}
+.nav-item.active .nav-ico{background:var(--blue-50);transform:translateY(-1px);}
+.nav-dot{position:absolute;top:2px;right:calc(50% - 19px);min-width:16px;height:16px;
+  padding:0 4px;background:#ef4444;color:#fff;border-radius:99px;font-size:9.5px;
+  font-weight:700;line-height:16px;box-shadow:0 2px 6px rgba(239,68,68,.4);display:none;}
+.nav-dot.show{display:block;}
+
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);
+  background:linear-gradient(135deg,#1e3a8a,#0b2e6f);color:#fff;padding:13px 20px;
+  border-radius:16px;font-size:13px;line-height:1.5;box-shadow:0 14px 34px rgba(11,46,111,.4);
+  opacity:0;transition:.35s cubic-bezier(.4,0,.2,1);z-index:300;max-width:88%;
+  text-align:center;display:flex;align-items:center;gap:9px;pointer-events:none;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.toast-ico{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+::-webkit-scrollbar{width:0;height:0;}
+
+/* ============ MILESTONE POPUP ============ */
+.ms-popup{position:fixed;inset:0;z-index:500;display:flex;align-items:center;
+  justify-content:center;background:rgba(11,46,111,.82);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .35s ease;padding:20px;}
+.ms-popup.show{opacity:1;pointer-events:auto;}
+.ms-card{background:linear-gradient(150deg,#ffffff 0%,#f0f7ff 100%);
+  border-radius:32px;padding:36px 28px 28px;text-align:center;
+  box-shadow:0 40px 100px rgba(11,46,111,.55),0 0 0 1px rgba(255,255,255,.5) inset;
+  transform:scale(.7) translateY(30px);
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1);
+  max-width:340px;width:100%;position:relative;overflow:hidden;}
+.ms-popup.show .ms-card{transform:scale(1) translateY(0);}
+.ms-card::before{content:'';position:absolute;inset:-50%;
+  background:conic-gradient(from 0deg,transparent,rgba(59,130,246,.18),
+    rgba(251,191,36,.22),rgba(59,130,246,.18),transparent);
+  animation:ms-rotate 4s linear infinite;z-index:0;}
+@keyframes ms-rotate{to{transform:rotate(360deg);}}
+.ms-icon{font-size:72px;line-height:1;margin-bottom:14px;position:relative;z-index:1;
+  display:inline-block;animation:ms-bounce 1.4s ease-in-out infinite;
+  filter:drop-shadow(0 8px 20px rgba(245,158,11,.45));}
+@keyframes ms-bounce{0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-12px) rotate(4deg);}}
+.ms-title{font-size:21px;font-weight:700;color:var(--brown);margin:0 0 8px;
+  position:relative;z-index:1;}
+.ms-msg{font-size:13px;color:var(--brown-2);line-height:1.7;margin:0 0 20px;
+  position:relative;z-index:1;font-weight:400;}
+.ms-btn{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;
+  border-radius:14px;padding:13px 24px;font-size:14px;font-weight:600;cursor:pointer;
+  font-family:inherit;box-shadow:0 10px 26px rgba(37,99,235,.4);position:relative;
+  z-index:1;display:inline-flex;align-items:center;gap:8px;transition:transform .15s;}
+.ms-btn:active{transform:scale(.96);}
+
+/* Confetti canvas container */
+.confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:499;}
 </style>
 </head>
 <body>
 
-<div id="app"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/>
+  </linearGradient>
+</defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.4 12 3.2l9 7.2"/><path d="M5.6 9.2V20.8h12.8V9.2"/><path d="M9.8 20.8v-5.4h4.4v5.4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6A2.6 2.6 0 0 1 6.6 2H20v20H6.6A2.6 2.6 0 0 1 4 19.4z"/><path d="M8 7.2h8"/><path d="M8 11h5.5"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="4" y="4.4" width="16" height="17.6" rx="3.2"/><path d="M9 4.4h6v2.8H9z"/><path d="M8.4 12.6 10.8 15l4.8-4.8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11.5"/><path d="M9.4 20V4.5"/><path d="M14.8 20v-6"/><path d="M20.2 20V8"/><path d="M2.6 20h18.8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6c0-4.2 3.4-6.8 7.6-6.8s7.6 2.6 7.6 6.8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-rewind" viewBox="0 0 24 24"><path d="M11 6 4 12l7 6V6z" fill="currentColor" stroke="none"/><path d="M20 6l-7 6 7 6V6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M13 6v12l7-6-7-6z" fill="currentColor" stroke="none"/><path d="M4 6v12l7-6-7-6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2 10.8 15 16 9.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3s5 5 5 9a5 5 0 0 1-10 0c0-1.6.8-3 1.6-4 .3 1.5 1.3 2.2 2.2 2.2.8-2.4 1.2-5.2 1.2-7.2z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 3"/><path d="M17 5h3a3 3 0 0 1-3 3"/><path d="M12 14v4"/><path d="M8.5 20.5h7"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4z"/><path d="M14.5 6.5 17.5 9.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20h4"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9.5L4 20V5.5z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6 7v13a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 20V7"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M12 10c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 12c0-2.5 1.8-4.5 4.5-4.5 0 2.5-1.8 4.5-4.5 4.5z"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8z"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5l2.8 2.8M15.7 15.7l2.8 2.8M18.5 5.5l-2.8 2.8M8.3 15.7l-2.8 2.8"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 17h6"/><path d="M10 20h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.4 1.3 2.4h5c.2-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="m8 3 4 4 4-4"/></symbol>
+<symbol id="i-graduation" viewBox="0 0 24 24"><path d="M2.5 9 12 4l9.5 5L12 14 2.5 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M21.5 9v6"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.6a7.6 7.6 0 0 0 0-5.2l2-1.5-2-3.4-2.4 1a7.6 7.6 0 0 0-4.5-2.6L12 1h-4l-.5 2.9a7.6 7.6 0 0 0-4.5 2.6l-2.4-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 5.2l-2 1.5 2 3.4 2.4-1a7.6 7.6 0 0 0 4.5 2.6L8 23h4l.5-2.9a7.6 7.6 0 0 0 4.5-2.6l2.4 1 2-3.4-2-1.5z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M4.5 13 6 5h12l1.5 8v6h-15z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-compress" viewBox="0 0 24 24"><path d="M3 8h3a2 2 0 0 0 2-2V3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8 8 0 0 1 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M22 9l-5 6"/><path d="M17 9l5 6"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13.5" r="3.8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+<symbol id="i-house-fill" viewBox="0 0 32 32">
+  <defs><linearGradient id="houseGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/>
+  </linearGradient></defs>
+  <path d="M16 3.2 2.6 14.2a1 1 0 0 0 .64 1.77H6v11.2a1.4 1.4 0 0 0 1.4 1.4h5.2v-7.6h4.8v7.6h5.2a1.4 1.4 0 0 0 1.4-1.4V15.97h2.76a1 1 0 0 0 .64-1.77Z" fill="url(#houseGrad)"/>
+  <circle cx="16" cy="11.6" r="2.1" fill="#ffffff" opacity=".9"/>
+</symbol>
+</svg>
 
-<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+<div class="app">
+  <header class="appbar">
+    <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-house-fill"/></svg></div>
+    <div class="brand"><b>landahouse</b><span>English Course · 6 เดือน</span></div>
+    <div class="spacer"></div>
+    <div class="streak-chip" id="streakChip"><svg><use href="#i-fire"/></svg><span id="streakTxt">3</span> วัน</div>
+  </header>
+
+  <main id="main"></main>
+
+  <nav class="bottomnav" id="nav">
+    <button class="nav-item active" data-screen="home"><span class="nav-ico"><svg><use href="#i-home"/></svg></span>หน้าหลัก</button>
+    <button class="nav-item" data-screen="course"><span class="nav-ico"><svg><use href="#i-book"/></svg></span>คอร์ส</button>
+    <button class="nav-item" data-screen="homework"><span class="nav-ico"><svg><use href="#i-clipboard"/></svg></span>การบ้าน<span class="nav-dot" id="hwDot">0</span></button>
+    <button class="nav-item" data-screen="progress"><span class="nav-ico"><svg><use href="#i-chart"/></svg></span>พัฒนาการ</button>
+    <button class="nav-item" data-screen="profile"><span class="nav-ico"><svg><use href="#i-user"/></svg></span>โปรไฟล์</button>
+  </nav>
+</div>
+
+<div class="sheet" id="sheet"></div>
+
 <script>
-const WORKER = "https://landahouse-api.<your-subdomain>.workers.dev"; // ← แก้
-const firebaseConfig = { /* ← วาง config เดียวกับ auth.js */ };
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const app = document.getElementById("app");
-let token = null, profile = null;
+/* DATA */
+const COURSE = [
+  { month:1, tag:"ปูพื้นฐาน", sub:"Parts of Speech → Present Simple", weeks:[
+    { week:1, eps:[
+      ["Self Introduction","แนะนำตัวผู้สอนและผู้เรียน"],
+      ["เกี่ยวกับโปรแกรมและภาพรวมภาษาอังกฤษ","ภาพรวมเส้นทางการเรียน 6 เดือน"],
+      ["Parts of Speech","ชนิดของคำในภาษาอังกฤษ"],
+      ["Pronoun /pron./","Parts of Speech 1"]
+    ]},
+    { week:2, eps:[
+      ["Noun /n./","Parts of Speech 2"],
+      ["Adjective /adj./","Parts of Speech 3"],
+      ["Verb /v./","Parts of Speech 4"],
+      ["Adverb /adv./","Parts of Speech 5"]
+    ]},
+    { week:3, eps:[
+      ["Article, Preposition, Conjunction, Interjection","Parts of Speech 6–9"],
+      ["The Sentence","โครงสร้างประโยคพื้นฐาน"],
+      ["ทบทวนเนื้อหา & สรุป","เตรียมความพร้อมสำหรับการสร้างประโยค"],
+      ["T.1 Present Simple (1)","เริ่มต้นเทนส์ที่ 1"]
+    ]},
+    { week:4, eps:[
+      ["แบบฝึกหัด T.1 Present Simple","ลงมือทำแบบฝึกหัดจริง"],
+      ["T.1 Present Simple","หลักการเติม s, es, ies · Question Words"],
+      ["T.1 Present Simple","เตรียมพร้อมเพื่อ Question Words"],
+      ["T.1 Present Simple","วิธีการสร้างประโยคคำถาม Question Words"]
+    ]}
+  ]},
+  { month:2, tag:"ต่อยอด", sub:"Tenses 1–8 & คลังคำศัพท์", weeks:[
+    { week:1, eps:[
+      ["คำศัพท์หมวด Verb Page 3–7","ฝึกอ่าน + เริ่มท่อง + ฝึกสร้างประโยค"],
+      ["ฝึกสร้างประโยคคำถาม QW.","Present Simple / Verbal Sentence + ของทานเล่น"],
+      ["ฝึกสร้างประโยคคำถาม QW.","Present Simple / Nominal Sentence + ของทานเล่น"],
+      ["T.2 Present Continuous","เทนส์ที่ 2"]
+    ]},
+    { week:2, eps:[
+      ["T.2 Present Continuous","เฉลยแบบฝึกก่อนหน้า + รับอาหารว่างชิ้นใหม่"],
+      ["T.3 Present Perfect","เทนส์ที่ 3"],
+      ["T.4 Present Perfect Continuous","เทนส์ที่ 4"],
+      ["คำศัพท์หน้า 8","พร้อมของหวาน"]
+    ]},
+    { week:3, eps:[
+      ["จดประโยค & แปลเป็นภาษาอังกฤษ","ใช้โครงสร้างที่เรียนมา รอดูเฉลยในคลิป"],
+      ["T.5 Past Simple","จดโครงสร้างเทนส์ที่ 5 + แบบฝึกหัด"],
+      ["T.6 Past Continuous","จดโครงสร้างเทนส์ที่ 6 + แบบฝึกหัด"],
+      ["ทดสอบ Translate into English","ทดสอบการแปล"]
+    ]},
+    { week:4, eps:[
+      ["คำศัพท์หน้า 9","ฝึกอ่าน พยายามจำ ฝึกสร้างประโยค"],
+      ["ทดสอบความแม่นยำ T.1–T.6","Move to / Translate into English"],
+      ["T.7, T.8","จดโครงสร้างและตัวอย่างของทั้งสองเทนส์"],
+      ["คำศัพท์หน้า 10","ฝึกอ่าน–จำ–สร้างประโยค (สัญญาใจ)"]
+    ]}
+  ]},
+  { month:3, tag:"เข้มข้น", sub:"Tenses 9–16 & Conditional", weeks:[
+    { week:1, eps:[
+      ["ทดสอบคำศัพท์","หน้า 1–10 และหน้า 83–84"],
+      ["T.9 – T.12","เน้นโครงสร้างเป็นหลัก"],
+      ["แบบฝึกหัด T.1 – T.12","Move to & Change to"],
+      ["T.9 – T.12","ความหมายและการใช้งาน"]
+    ]},
+    { week:2, eps:[
+      ["T.13 – T.16","โครงสร้างและความหมาย"],
+      ["แบบฝึกฝน (1)","T.1–T.16 + Vocabulary 1–10, 83–84"],
+      ["New Concept English Ch.1","A Private Conversation"],
+      ["Vocabulary Page 11–15","พร้อม Translating"]
+    ]},
+    { week:3, eps:[
+      ["Conditional Sentence (1)","ประโยคเงื่อนไข ตอนที่ 1"],
+      ["New Concept English Ch.1","เฉลย"],
+      ["Translate into English","คำศัพท์หน้า 11–15 + T.1–T.16"],
+      ["Translate into English","โครงสร้าง Conditional Sentence"]
+    ]},
+    { week:4, eps:[
+      ["New Concept English Ch.2","Breakfast or Lunch"],
+      ["Vocabulary Page 16–20","สะสมคำศัพท์เพิ่ม"],
+      ["Translate into English","T.1–T.16 + Vocabulary 16–20, 83–84"],
+      ["New Concept English Ch.3","Please Send Me a Card"]
+    ]}
+  ]},
+  { month:4, tag:"ประยุกต์", sub:"Modal & New Concept English", weeks:[
+    { week:1, eps:[
+      ["Vocabulary Page 21–25","สะสมคำศัพท์"],
+      ["Translate these sentences into English","ฝึกแปลประโยค"],
+      ["New Concept English Ch.4","An Exciting Trip"],
+      ["Say what you see.","ฝึกบรรยายภาพ"]
+    ]},
+    { week:2, eps:[
+      ["Mission Translation","ภารกิจแปลประโยค"],
+      ["New Concept English Ch.5","No Wrong Numbers"],
+      ["Vocabulary Page 26–30","สะสมคำศัพท์"],
+      ["Modal Auxiliary (1)","กริยาช่วย ตอนที่ 1"]
+    ]},
+    { week:3, eps:[
+      ["New Concept English Ch.6","Percy Buttons"],
+      ["คำศัพท์หมวด Adjective","หน้า 84–86"],
+      ["ทดสอบความเข้าใจ (Modal 1)","แบบทดสอบ"],
+      ["คำศัพท์หมวด Preposition","บุพบทที่ต้องรู้"]
+    ]},
+    { week:4, eps:[
+      ["New Concept English Ch.7","อ่านและแปล"],
+      ["(Modal 2) ความหมาย","เจาะลึกความหมาย"],
+      ["New Concept English Ch.8","อ่านและแปล"],
+      ["Practice Test","คำศัพท์ 1–30, 83–86, Tenses, CS., Modals"]
+    ]}
+  ]},
+  { month:5, tag:"ขั้นสูง", sub:"Passive, IPA & Question Tag", weeks:[
+    { week:1, eps:[
+      ["Similar Modal (SM)","กริยาช่วยที่มีความหมายใกล้เคียง"],
+      ["New Concept English Ch.9","อ่านและแปล"],
+      ["Pronunciation IPA (1)","สัทอักษรสากล ตอนที่ 1"],
+      ["Passive Voice","ประโยคถูกกระทำ"]
+    ]},
+    { week:2, eps:[
+      ["New Concept English Ch.10","อ่านและแปล"],
+      ["Describe The Picture","ฝึกบรรยายภาพ"],
+      ["Comparative Degree","การเปรียบเทียบขั้นกว่า"],
+      ["New Concept English Ch.11–12","อ่านและแปล"]
+    ]},
+    { week:3, eps:[
+      ["คำศัพท์หน้า 31–50","สะสมคำศัพท์ชุดใหญ่"],
+      ["ฝึกอ่านสัญลักษณ์ IPA (2)","สัทอักษรสากล ตอนที่ 2"],
+      ["Question Tag","คำถามท้ายประโยค"],
+      ["New Concept English Ch.13–14","อ่านและแปล"]
+    ]},
+    { week:4, eps:[
+      ["คำศัพท์หน้า 83–90","ทบทวนคำศัพท์"],
+      ["New Concept English Ch.15–16","อ่านและแปล"],
+      ["Mission Listening & Speaking (1)","ภารกิจฟัง–พูด"],
+      ["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"]
+    ]}
+  ]},
+  { month:6, tag:"สรุป", sub:"ทบทวนและบททดสอบรวม", weeks:[
+    { week:1, eps:[["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"]]},
+    { week:2, eps:[["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"]]},
+    { week:3, eps:[["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"]]},
+    { week:4, eps:[["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"],["เร็ว ๆ นี้","ยังไม่มีรายละเอียด","soon"]]}
+  ]}
+];
 
-function renderLogin(err = "") {
-  app.innerHTML = `
-    <div class="login">
-      <h1 style="margin:0 0 4px">landahouse Admin</h1>
-      <p class="sub">สำหรับผู้จัดเท่านั้น</p>
-      ${err ? `<div class="err">${err}</div>` : ""}
-      <input id="e" type="email" placeholder="อีเมลผู้จัด">
-      <input id="p" type="password" placeholder="รหัสผ่าน">
-      <button onclick="doLogin()">เข้าสู่ระบบ</button>
-    </div>`;
-}
-window.doLogin = async () => {
-  const e = document.getElementById("e").value.trim();
-  const p = document.getElementById("p").value;
-  try {
-    await auth.signInWithEmailAndPassword(e, p);
-  } catch (x) {
-    renderLogin("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
-  }
-};
-
-auth.onAuthStateChanged(async (user) => {
-  if (!user) { renderLogin(); return; }
-  token = await user.getIdToken(true);
-  const res = await fetch(`${WORKER}/api/register`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ idToken: token }),
+const FLAT = [];
+COURSE.forEach(m => {
+  let n = 0;
+  m.weeks.forEach(w => {
+    w.eps.forEach(e => {
+      n++;
+      FLAT.push({
+        id: `m${m.month}ep${n}`,
+        month: m.month, week: w.week, no: n,
+        title: e[0], desc: e[1] || "", soon: e[2] === "soon"
+      });
+    });
   });
-  const r = await res.json();
-  if (!r.ok || r.role !== "admin") {
-    renderLogin("บัญชีนี้ไม่มีสิทธิ์ผู้จัด");
-    await auth.signOut();
-    return;
-  }
-  profile = r;
-  loadDashboard();
 });
 
-async function api(path) {
-  const res = await fetch(`${WORKER}${path}${path.includes("?") ? "&" : "?"}idToken=${token}`);
-  return res.json();
+const AVAILABLE = FLAT.filter(e => !e.soon);
+const TOTAL = AVAILABLE.length;
+
+/* SUPABASE */
+const SUPABASE_URL = "https://gkdeddpwfjhgtacbgkmc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WO5kNj565G-52Qf7IHX1bQ_PcAH1hYE";
+const VIDEO_BUCKET = "videos";
+const VIDEO_MONTH1_PATH = "month1";
+const HOMEWORK_BUCKET = "homework";
+
+function publicUrl(bucket, path){
+  return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`;
 }
-async function apiPost(path, body) {
-  const res = await fetch(`${WORKER}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...body, idToken: token }),
-  });
-  return res.json();
+const MONTH1_VIDEOS = Array.from({ length: 16 }, (_, i) => {
+  const ep = String(i + 1).padStart(2, "0");
+  return publicUrl(VIDEO_BUCKET, `${VIDEO_MONTH1_PATH}/ep${ep}.mp4`);
+});
+
+const ENCOURAGE = [
+  "เก่งมาก! ทุกบทที่เรียนจบ คือก้าวที่มั่นคงขึ้นอีกก้าว 💪",
+  "สุดยอดเลย! ความสม่ำเสมอคือความลับของคนเก่ง ✨",
+  "เยี่ยม! คุณกำลังทำได้ดีกว่าที่คิดไว้อีกนะ 🌟",
+  "ดีมาก! เรียนวันละนิด ก็ใกล้เป้าหมายขึ้นทุกวัน 🚀",
+  "สำเร็จอีกบท! อย่าลืมส่งการบ้านด้วยนะ 📝",
+  "เก่งจริง ๆ! ภาษาอังกฤษไม่ยาก ถ้าเราไม่หยุด 🏆"
+];
+
+/* MILESTONES */
+const MILESTONES = [
+  { key: 'first',   at: 1,                icon: '🌱', title: 'เริ่มต้นแล้ว!',       msg: 'ก้าวแรกของความสำเร็จ\nเริ่มต้นได้ดีมาก รักษาจังหวะนี้ไว้นะ' },
+  { key: 'five',    at: 5,                icon: '🔥', title: '5 บทแรก!',           msg: 'ไฟแรงมาก!\n belajarวันละนิด เดี๋ยวก็เก่งเอง' },
+  { key: 'ten',     at: 10,               icon: '⚡', title: '10 บท!',              msg: '10 บทแล้ว!\nคุณกำลังไปได้สวยเลย' },
+  { key: 'quarter', at: Math.ceil(TOTAL/4), icon: '⭐', title: 'ผ่าน 1/4 แล้ว!',   msg: 'ผ่านไป 25% ของคอร์สแล้ว!\nเส้นทางอีกยาว แต่คุณทำได้' },
+  { key: 'month1',  at: 16,               icon: '👑', title: 'จบเดือน 1!',          msg: 'จบเดือนแรกได้แล้ว!\nพื้นฐานแน่นแล้ว ลุยต่อได้เลย' },
+  { key: 'halfway', at: Math.ceil(TOTAL/2), icon: '🎯', title: 'ครึ่งทาง!',         msg: 'ครึ่งทางแล้ว!\nเก่งมาก อย่าเพิ่งหยุดนะ' },
+  { key: 'fifty',   at: 50,               icon: '💎', title: '50 บท!',              msg: '50 บทแล้ว!\nคุณทำได้เกินครึ่งทางแล้ว' },
+  { key: 'all',     at: TOTAL,            icon: '🏆', title: 'จบคอร์ส!',            msg: 'คุณเรียนจบทุกบทแล้ว!\nเป็นความสำเร็จที่น่าภาคภูมิใจมาก' }
+];
+
+/* STATE */
+const KEY = "landahouse_v6";
+const DEFAULTS = { watched:{}, homework:{}, progress:{}, duration:{}, name:"ผู้เรียน", streak:3, milestones:{} };
+let state = JSON.parse(JSON.stringify(DEFAULTS));
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw) state = Object.assign(state, JSON.parse(raw));
+}catch(e){}
+if(!state.milestones) state.milestones = {};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* HELPERS */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = (name, style="") => `<svg class="ico"${style?` style="${style}"`:''}><use href="#${name}"/></svg>`;
+const indexOf = ep => FLAT.findIndex(x => x.id === ep.id);
+const isWatched = ep => !!state.watched[ep.id];
+
+/* Normalize + timestamp getters (robust tracking) */
+function normalizeWatched(){
+  let changed = false;
+  for(const id in state.watched){
+    const v = state.watched[id];
+    if(v === true || v === 1 || (typeof v === 'string' && (v === 'true' || v === '1'))){
+      state.watched[id] = Date.now();
+      changed = true;
+    }
+  }
+  if(changed) save();
+}
+function getWatchedTs(id){
+  const v = state.watched[id];
+  if(!v) return 0;
+  if(typeof v === 'number' && v > 1000000000000) return v; // valid ms timestamp (year 2001+)
+  if(typeof v === 'number' && v > 0) return v;
+  if(v === true) return Date.now();
+  return 0;
 }
 
-async function loadDashboard() {
-  app.innerHTML = `
-    <div class="wrap">
-      <h1>landahouse Admin</h1>
-      <p class="sub">ผู้จัด: ${profile.email} · <a href="#" onclick="auth.signOut();return false">ออกจากระบบ</a></p>
-      <div class="card">
-        <h2>👥 ผู้ใช้ <span class="badge" id="uCount">…</span></h2>
-        <div id="users"><div class="empty">กำลังโหลด…</div></div>
+function isUnlocked(ep){
+  if(ep.soon) return false;
+  const i = indexOf(ep);
+  if(i === 0) return true;
+  return !!state.watched[FLAT[i-1].id];
+}
+function epStatus(ep){
+  if(ep.soon) return "soon";
+  if(isWatched(ep)) return "done";
+  if(isUnlocked(ep)) return "open";
+  return "locked";
+}
+function watchedCount(){ return AVAILABLE.filter(isWatched).length; }
+function progressPct(){ return TOTAL ? Math.round(watchedCount()/TOTAL*100) : 0; }
+function currentEpisode(){ return AVAILABLE.find(e => !isWatched(e)) || null; }
+function pendingHomework(){ return AVAILABLE.filter(e => isWatched(e) && !state.homework[e.id]); }
+function submittedHomework(){ return AVAILABLE.filter(e => state.homework[e.id]); }
+function monthStats(mNo){
+  const list = AVAILABLE.filter(e => e.month === mNo);
+  const done = list.filter(isWatched).length;
+  return { done, total:list.length, pct:list.length ? Math.round(done/list.length*100) : 0 };
+}
+function epPct(ep){
+  if(isWatched(ep)) return 100;
+  const d = state.duration[ep.id] || 0, t = state.progress[ep.id] || 0;
+  return d ? Math.min(99, Math.round(t/d*100)) : 0;
+}
+function videoUrlFor(ep){
+  if(ep.month === 1) return MONTH1_VIDEOS[ep.no - 1] || "";
+  return "";
+}
+function hwTaskFor(ep){
+  return `สรุปเนื้อหา "${ep.title}" เป็นภาษาอังกฤษ 3 ประโยค + ยกตัวอย่างประโยคของตัวเอง 2 ประโยค แล้วพิมพ์ส่งในกล่องด้านล่าง หรือแนบไฟล์ (รูป/เสียง/PDF) ก็ได้`;
+}
+function fmt(s){
+  s = Math.max(0, Math.floor(s || 0));
+  const m = Math.floor(s/60), x = s%60;
+  return String(m).padStart(2,'0') + ':' + String(x).padStart(2,'0');
+}
+function formatSize(bytes){
+  if(!bytes) return "0 B";
+  if(bytes < 1024) return bytes + " B";
+  if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+  return (bytes/(1024*1024)).toFixed(1) + " MB";
+}
+function fileIconFor(type, name){
+  if(type && type.startsWith("image/")) return "i-image";
+  if(type && type.startsWith("audio/")) return "i-audio";
+  if((name && name.toLowerCase().endsWith(".pdf")) || type === "application/pdf") return "i-file";
+  return "i-file";
+}
+function toast(msg, iconName="i-check-circle"){
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<svg class="toast-ico"><use href="#${iconName}"/></svg><div>${esc(msg)}</div>`;
+  document.body.appendChild(t);
+  requestAnimationFrame(()=> t.classList.add("show"));
+  setTimeout(()=>{ t.classList.remove("show"); setTimeout(()=> t.remove(), 350); }, 2800);
+}
+
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+function launchConfetti(){
+  const canvas = document.createElement('canvas');
+  canvas.className = 'confetti-canvas';
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext('2d');
+  const colors = ['#3b82f6', '#60a5fa', '#fbbf24', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#06b6d4'];
+  const particles = [];
+
+  for(let i = 0; i < 180; i++){
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 120,
+      vx: (Math.random() - 0.5) * 5,
+      vy: 2.5 + Math.random() * 5,
+      size: 5 + Math.random() * 7,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.25,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle',
+      life: 1,
+      gravity: 0.15 + Math.random() * 0.1
+    });
+  }
+
+  const startTs = performance.now();
+  const duration = 3800;
+
+  function tick(ts){
+    const elapsed = ts - startTs;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for(const p of particles){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.rotation += p.rotSpeed;
+      if(elapsed > duration - 800) p.life -= 0.025;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = p.color;
+      if(p.shape === 'rect'){
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if(elapsed < duration){
+      requestAnimationFrame(tick);
+    } else {
+      canvas.remove();
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =========================================================
+   MILESTONE POPUP
+   ========================================================= */
+function showMilestone(m){
+  const popup = document.createElement('div');
+  popup.className = 'ms-popup';
+  popup.innerHTML = `
+    <div class="ms-card">
+      <div class="ms-icon">${m.icon}</div>
+      <h2 class="ms-title">${esc(m.title)}</h2>
+      <p class="ms-msg">${esc(m.msg).replace(/\n/g, '<br>')}</p>
+      <button class="ms-btn" onclick="closeMilestonePopup(this)">
+        ${ico('i-check-circle')} เยี่ยมมาก!
+      </button>
+    </div>
+  `;
+  document.body.appendChild(popup);
+  requestAnimationFrame(() => popup.classList.add('show'));
+
+  // Allow tap outside to close
+  popup.addEventListener('click', (e) => {
+    if(e.target === popup) closeMilestonePopup(popup.querySelector('.ms-btn'));
+  });
+
+  // Confetti
+  setTimeout(() => launchConfetti(), 200);
+
+  // Auto-close after 12s
+  setTimeout(() => {
+    if(popup.parentNode) closeMilestonePopup(popup.querySelector('.ms-btn'));
+  }, 12000);
+}
+
+function closeMilestonePopup(btn){
+  if(!btn) return;
+  const popup = btn.closest('.ms-popup');
+  if(!popup) return;
+  popup.classList.remove('show');
+  setTimeout(() => popup.remove(), 400);
+}
+
+function checkMilestones(){
+  const done = watchedCount();
+  for(const m of MILESTONES){
+    if(done >= m.at && !state.milestones[m.key]){
+      state.milestones[m.key] = Date.now();
+      save();
+      setTimeout(() => showMilestone(m), 400);
+      return; // one at a time
+    }
+  }
+}
+
+function initMilestones(){
+  // Mark past milestones silently on first load (no popup)
+  const done = watchedCount();
+  let changed = false;
+  for(const m of MILESTONES){
+    if(done >= m.at && !state.milestones[m.key]){
+      state.milestones[m.key] = Date.now() - 1000;
+      changed = true;
+    }
+  }
+  if(changed) save();
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+function animateNumbers(){
+  document.querySelectorAll('.num[data-anim]').forEach(el => {
+    const target = parseInt(el.dataset.anim, 10);
+    if(isNaN(target) || target === 0) return;
+    const startTs = performance.now();
+    const duration = 800;
+    function tick(ts){
+      const progress = Math.min(1, (ts - startTs) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if(progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+function bumpStat(selector){
+  const el = document.querySelector(selector);
+  if(!el) return;
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+}
+
+/* SCREENS */
+let currentScreen = "home";
+let openMonths = new Set();
+
+function renderHome(){
+  const pct = progressPct();
+  const cur = currentEpisode();
+  const pending = pendingHomework().length;
+  const c = 2 * Math.PI * 22;
+  const offset = c * (1 - pct/100);
+
+  return `
+  <section class="hero">
+    <div class="badge">${ico('i-home')} landahouse · คอร์ส 6 เดือน</div>
+    <h1>สวัสดี ${esc(state.name)}</h1>
+    <p>${pct === 0
+        ? "วันนี้คือวันแรกของการเปลี่ยนแปลง เริ่มบทแรกกันเลย!"
+        : `คุณเรียนไปแล้ว ${watchedCount()} บท จากทั้งหมด ${TOTAL} บท — อย่าเพิ่งหยุดนะ`}</p>
+    <div class="hero-foot">
+      <div class="hero-mini-ring">
+        <svg viewBox="0 0 56 56" width="56" height="56">
+          <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/>
+          <circle cx="28" cy="28" r="22" fill="none" stroke="#ffffff" stroke-width="5"
+            stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}"/>
+        </svg>
+        <div class="val">${pct}%</div>
       </div>
-      <div class="card">
-        <h2>📝 การบ้านที่ส่ง <span class="badge" id="hCount">…</span></h2>
-        <div id="homework"><div class="empty">กำลังโหลด…</div></div>
+      <div class="txt">
+        <b>${watchedCount()} / ${TOTAL} บทเรียน</b>
+        ${pending > 0 ? `มีการบ้านค้างส่ง ${pending} รายการ` : "ไม่มีการบ้านค้าง สุดยอด!"}
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-title"><h2>${ico('i-play')} เรียนต่อจากนี้</h2></div>
+  ${cur ? `
+    <div class="card next-card" onclick="openLesson('${cur.id}')">
+      <div class="next-thumb">${cur.no}</div>
+      <div class="next-info">
+        <div class="lbl">เดือนที่ ${cur.month} · สัปดาห์ที่ ${cur.week}</div>
+        <h3>Ep. ${cur.no}: ${esc(cur.title)}</h3>
+        <small>${esc(cur.desc)}</small>
+      </div>
+      ${ico('i-chevron-right')}
+    </div>
+  ` : `
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div style="color:var(--gold);margin-bottom:6px;display:inline-block">
+        <svg class="ico" style="width:38px;height:38px;stroke-width:1.6"><use href="#i-trophy"/></svg>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:15px">เรียนครบทุกบทแล้ว!</h3>
+      <p style="margin:0;font-size:12.5px;color:var(--brown-3);line-height:1.7">
+        คุณทำสำเร็จแล้ว รอเดือนที่ 6 เปิดให้เรียนเร็ว ๆ นี้
+      </p>
+    </div>
+  `}
+
+  <div class="stats">
+    <div class="stat"><div class="ico-wrap">${ico('i-book')}</div><div class="num">${watchedCount()}</div><div class="cap">บทที่เรียนแล้ว</div></div>
+    <div class="stat"><div class="ico-wrap">${ico('i-clipboard')}</div><div class="num">${pending}</div><div class="cap">การบ้านค้างส่ง</div></div>
+    <div class="stat"><div class="ico-wrap">${ico('i-fire')}</div><div class="num">${state.streak}</div><div class="cap">สตรีคต่อเนื่อง</div></div>
+  </div>
+
+  <div class="sec-title"><h2>${ico('i-target')} ภารกิจวันนี้</h2></div>
+  <div class="card">
+    ${cur ? `
+      <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6">
+        <span class="step-num">1</span><div>ดูวิดีโอ <b>Ep. ${cur.no}</b> ให้จบ</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6;margin-top:11px">
+        <span class="step-num">2</span><div>แตะเพื่อแสดง/ซ่อนเครื่องมือ · แตะสองครั้งซ้าย/ขวาเพื่อเลื่อน ±10 วิ</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6;margin-top:11px">
+        <span class="step-num">3</span><div>ทำการบ้าน + แนบไฟล์ แล้วกดส่งให้เรียบร้อย</div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="openLesson('${cur.id}')">
+        เริ่มเรียนเลย ${ico('i-arrow-right')}
+      </button>
+    ` : `
+      <div style="text-align:center;font-size:13px;color:var(--brown-3);line-height:1.7">
+        วันนี้คุณทำครบทุกภารกิจแล้ว พักผ่อนให้เต็มที่นะ
+      </div>
+    `}
+  </div>
+
+  <div class="quote">
+    <div class="q-ico">${ico('i-heart')}</div>
+    <p>${ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)]}</p>
+  </div>`;
+}
+
+function renderCourse(){
+  const cur = currentEpisode();
+  if(cur && openMonths.size === 0) openMonths.add(cur.month);
+
+  return `
+  <div class="sec-title" style="margin-top:2px">
+    <h2>${ico('i-book')} หลักสูตรทั้งหมด</h2>
+    <span style="font-size:11.5px;color:var(--brown-3)">${watchedCount()}/${TOTAL} บท</span>
+  </div>
+  ${COURSE.map(m => {
+    const st = monthStats(m.month);
+    const open = openMonths.has(m.month);
+    return `
+    <div class="month ${open ? "open" : ""}">
+      <button class="month-head" onclick="toggleMonth(${m.month})">
+        <div class="month-num">${m.month}</div>
+        <div class="m-info">
+          <b>เดือนที่ ${m.month} · ${esc(m.tag)}</b>
+          <small>${esc(m.sub)}</small>
+        </div>
+        <div class="chev">${ico('i-chevron-down')}</div>
+      </button>
+      <div class="month-bar"><i style="width:${st.pct}%"></i></div>
+      <div class="month-body">
+        ${m.weeks.map(w => `
+          <div class="week-title">สัปดาห์ที่ ${w.week}</div>
+          ${renderWeekEps(m.month, w.week)}
+        `).join("")}
       </div>
     </div>`;
+  }).join("")}`;
+}
 
-  const [u, h] = await Promise.all([
-    api("/api/admin/users"),
-    api("/api/admin/homework"),
-  ]);
+function renderWeekEps(monthNo, weekNo){
+  const eps = FLAT.filter(e => e.month === monthNo && e.week === weekNo);
+  return eps.map(ep => {
+    const st = epStatus(ep);
+    const markMap = { done:"i-check-circle", open:"i-play", soon:"i-clock", locked:"i-lock" };
+    const pct = epPct(ep);
+    return `
+      <button class="ep ${st}" onclick="handleEpClick('${ep.id}')">
+        <span class="ep-badge">${ep.no}</span>
+        <span class="ep-main">
+          <span class="ep-title">${esc(ep.title)}</span>
+          <span class="ep-desc">${esc(ep.desc)}</span>
+          ${pct > 0 && pct < 100 ? `<span class="ep-prog"><i style="width:${pct}%"></i></span>` : ""}
+        </span>
+        <span class="ep-mark">${ico(markMap[st])}</span>
+      </button>`;
+  }).join("");
+}
 
-  document.getElementById("uCount").textContent = (u.users || []).length;
-  document.getElementById("hCount").textContent = (h.homework || []).length;
+function toggleMonth(m){
+  if(openMonths.has(m)) openMonths.delete(m); else openMonths.add(m);
+  render();
+}
 
-  /* ---- Users ---- */
-  const ub = document.getElementById("users");
-  if (!u.ok || !u.users.length) {
-    ub.innerHTML = `<div class="empty">ยังไม่มีผู้ใช้</div>`;
-  } else {
-    ub.innerHTML = `
-      <table>
-        <tr><th>อีเมล</th><th>ชื่อ</th><th>สิทธิ์</th><th>สถานะ</th><th></th></tr>
-        ${u.users.map((x) => `
-          <tr>
-            <td>${x.Email}</td>
-            <td>${x.Name || "-"}</td>
-            <td>${x.Role}</td>
-            <td><span class="status s-${x.Status}">${x.Status}</span></td>
-            <td style="text-align:right;white-space:nowrap">
-              ${x.Status !== "approved" ? `<button class="btn b-ok" onclick="setStatus('${x.Email}','approve')">อนุมัติ</button>` : ""}
-              ${x.Status !== "rejected" ? `<button class="btn b-no" onclick="setStatus('${x.Email}','reject')">ปฏิเสธ</button>` : ""}
-              ${x.Status === "approved" && x.Role !== "admin" ? `<button class="btn b-no" onclick="setStatus('${x.Email}','revoke')">ถอนสิทธิ์</button>` : ""}
-            </td>
-          </tr>`).join("")}
-      </table>`;
+function handleEpClick(id){
+  const ep = FLAT.find(x => x.id === id);
+  if(!ep) return;
+  const st = epStatus(ep);
+  if(st === "locked"){
+    const prev = FLAT[indexOf(ep)-1];
+    toast(`ต้องเรียน Ep. ${prev.no} ให้จบก่อนนะ`, "i-lock");
+    return;
+  }
+  if(st === "soon"){ toast("บทนี้ยังไม่เปิดให้เรียน รอติดตามนะ", "i-clock"); return; }
+  openLesson(id);
+}
+
+function renderHomework(){
+  const pending = pendingHomework();
+  const done = submittedHomework();
+
+  return `
+  <div class="sec-title" style="margin-top:2px">
+    <h2>${ico('i-clipboard')} การบ้านของฉัน</h2>
+    <span style="font-size:11.5px;color:var(--brown-3)">ค้าง ${pending.length} · ส่งแล้ว ${done.length}</span>
+  </div>
+
+  ${pending.length === 0 && done.length === 0 ? `
+    <div class="hw-empty">
+      <span class="empty-ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span>
+      <p>ยังไม่มีการบ้านนะ<br>เริ่มเรียนบทแรกก่อน แล้วการบ้านจะปรากฏที่นี่</p>
+    </div>` : ""}
+
+  ${pending.length > 0 ? `
+    <div class="sec-title" style="margin:14px 4px 10px">
+      <h2 style="font-size:13px;color:#b45309">${ico('i-clock')} ยังไม่ได้ส่ง</h2>
+    </div>
+    ${pending.map(ep => `
+      <div class="hw-item" onclick="openLesson('${ep.id}', true)">
+        <div class="hw-ico">${ico('i-clipboard')}</div>
+        <div class="hw-info">
+          <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
+          <small>เดือนที่ ${ep.month} · สัปดาห์ที่ ${ep.week}</small>
+        </div>
+        ${ico('i-chevron-right')}
+      </div>`).join("")}
+  ` : ""}
+
+  ${done.length > 0 ? `
+    <div class="sec-title" style="margin:18px 4px 10px">
+      <h2 style="font-size:13px;color:#047857">${ico('i-check-circle')} ส่งแล้ว</h2>
+    </div>
+    ${done.map(ep => {
+      const hw = state.homework[ep.id] || {};
+      const hasFile = !!hw.file;
+      return `
+      <div class="hw-item done" onclick="openLesson('${ep.id}', true)">
+        <div class="hw-ico">${ico('i-check-circle')}</div>
+        <div class="hw-info">
+          <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
+          <small>ส่งเมื่อ ${new Date(hw.at || 0).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}${hasFile ? " · มีไฟล์แนบ" : ""}</small>
+        </div>
+        ${ico('i-chevron-right')}
+      </div>`;
+    }).join("")}
+  ` : ""}
+
+  <div class="quote" style="margin-top:18px">
+    <div class="q-ico">${ico('i-pen')}</div>
+    <p>การบ้านคือกระจกสะท้อนความเข้าใจของเรา — ส่งทุกครั้งที่เรียนจบนะ</p>
+  </div>`;
+}
+
+/* =========================================================
+   ATTENDANCE CHART — enhanced & robust
+   ========================================================= */
+function renderDailyGoal(watchedList){
+  const DAY = 86400000;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const todayStart = today.getTime();
+  const todayCount = watchedList.filter(w => w.ts >= todayStart && w.ts < todayStart + DAY).length;
+  const dailyGoal = 2;
+  const goalPct = Math.min(100, Math.round(todayCount / dailyGoal * 100));
+  const c = 2 * Math.PI * 28;
+  const offset = c * (1 - goalPct/100);
+  const done = todayCount >= dailyGoal;
+
+  return `
+  <div class="goal-card">
+    <div class="goal-ring">
+      <svg viewBox="0 0 68 68" width="68" height="68">
+        <circle class="bg" cx="34" cy="34" r="28"/>
+        <circle class="fg" cx="34" cy="34" r="28"
+          stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+      </svg>
+      <div class="pct">${todayCount}/${dailyGoal}</div>
+    </div>
+    <div class="goal-info">
+      <h3>${ico('i-target')} เป้าหมายวันนี้</h3>
+      <p>${done
+        ? '<span class="goal-done">✅ ครบเป้าหมายแล้ว! เก่งมาก</span>'
+        : `ดูอีก ${dailyGoal - todayCount} คลิปก็ครบเป้าหมายวันนี้`}</p>
+    </div>
+  </div>`;
+}
+
+function renderAttendanceChart(){
+  const DAY = 86400000;
+  const now = Date.now();
+  const COURSE_WEEKS = 24;
+
+  const watchedList = AVAILABLE
+    .filter(isWatched)
+    .map(ep => ({ ts: getWatchedTs(ep.id) }))
+    .filter(w => w.ts > 0)
+    .sort((a,b) => a.ts - b.ts);
+
+  const totalWatched = watchedList.length;
+  const remaining = TOTAL - totalWatched;
+
+  if(totalWatched === 0){
+    return `
+      <div class="sec-title"><h2>${ico('i-chart')} กราฟการเข้าเรียน</h2></div>
+      <div class="card" style="text-align:center;padding:40px 24px">
+        <div style="color:#cbd5e1;margin-bottom:14px">
+          <svg class="ico" style="width:52px;height:52px;stroke-width:1.4"><use href="#i-chart"/></svg>
+        </div>
+        <div style="font-size:14px;color:var(--brown-2);font-weight:500;margin-bottom:8px">
+          ยังไม่มีข้อมูลการเข้าเรียน
+        </div>
+        <div style="font-size:12px;color:var(--brown-3);line-height:1.7;margin-bottom:4px">
+          เริ่มดูวิดีโอแรก แล้วกราฟจะแสดงพัฒนาการของคุณที่นี่
+        </div>
+        <button class="empty-cta" onclick="goToCourse()">
+          ${ico('i-play')} ไปเริ่มเรียนกันเลย
+        </button>
+      </div>`;
   }
 
-  /* ---- Homework ---- */
-  const hb = document.getElementById("homework");
-  if (!h.ok || !h.homework.length) {
-    hb.innerHTML = `<div class="empty">ยังไม่มีการบ้านส่งเข้ามา</div>`;
-  } else {
-    hb.innerHTML = h.homework.map((x, i) => `
-      <div class="hw-card">
-        <div class="hw-head">
-          <span>${x.Email} · Ep.${x.EpId} ${x.Title || ""}</span>
-          <span class="status s-${x.Status === "reviewed" ? "approved" : "pending"}">${x.Status || "submitted"}</span>
-        </div>
-        <div class="hw-meta">${x.SubmittedAt} ${x.FileUrl ? `· <a href="${x.FileUrl}" target="_blank">ไฟล์แนบ</a>` : ""}</div>
-        <div class="hw-text">${(x.Text || "").replace(/</g, "&lt;")}</div>
-        <input class="note" id="note_${i}" placeholder="บันทึก/คอมเมนต์ให้ผู้เรียน" value="${(x.ReviewNote || "").replace(/"/g, "&quot;")}">
-        <button class="btn b-view" style="margin-top:8px" onclick="markReviewed(${i}, '${x.Email}', '${x.EpId}')">✓ ทำเครื่องหมายว่าตรวจแล้ว</button>
-      </div>`).join("");
+  /* ---- 14 วันล่าสุด (ซ้าย=เก่า, ขวา=วันนี้) ---- */
+  const today = new Date(); today.setHours(0,0,0,0);
+  const days = [];
+  for(let i = 13; i >= 0; i--){
+    const dayStart = today.getTime() - i * DAY;
+    const dayEnd = dayStart + DAY;
+    const count = watchedList.filter(w => w.ts >= dayStart && w.ts < dayEnd).length;
+    const d = new Date(dayStart);
+    days.push({
+      label: i === 0 ? 'วันนี้' : String(d.getDate()).padStart(2,'0'),
+      count,
+      isToday: i === 0
+    });
+  }
+  const maxDay = Math.max(...days.map(d => d.count), 1);
+  const daySum = days.reduce((a,b) => a + b.count, 0);
 
-    window._hw = h.homework;
+  /* ---- 12 เดือนของปีปัจจุบัน ---- */
+  const currentYear = new Date().getFullYear();
+  const currentMonthIdx = new Date().getMonth();
+  const monthNames = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const months = [];
+  for(let m = 0; m < 12; m++){
+    const monthStart = new Date(currentYear, m, 1).getTime();
+    const monthEnd = new Date(currentYear, m + 1, 1).getTime();
+    const count = watchedList.filter(w => w.ts >= monthStart && w.ts < monthEnd).length;
+    months.push({
+      label: monthNames[m],
+      count,
+      isCurrent: m === currentMonthIdx,
+      isFuture: m > currentMonthIdx
+    });
+  }
+  const maxMonth = Math.max(...months.map(m => m.count), 1);
+  const monthSum = months.reduce((a,b) => a + b.count, 0);
+
+  /* pace */
+  const last7  = watchedList.filter(w => w.ts >= now - 7*DAY).length;
+  const lastWeek = watchedList.filter(w => w.ts >= now - 14*DAY && w.ts < now - 7*DAY).length;
+  const last28 = watchedList.filter(w => w.ts >= now - 28*DAY).length;
+  const avgPerDay = last28 > 0 ? last28 / 28 : 0;
+
+  const firstWatch = watchedList[0].ts;
+  const daysSinceStart  = Math.floor((now - firstWatch) / DAY);
+  const weeksSinceStart = Math.floor(daysSinceStart / 7);
+  const weeksRemaining  = Math.max(0, COURSE_WEEKS - weeksSinceStart);
+
+  let weeksToFinish = null;
+  if(last7 > 0 && remaining > 0) weeksToFinish = Math.ceil(remaining / last7);
+  let requiredPerWeek = null;
+  if(weeksRemaining > 0 && remaining > 0) requiredPerWeek = Math.ceil(remaining / weeksRemaining);
+
+  /* bars */
+  const dailyBars = days.map((d, idx) => {
+    const h = d.count > 0 ? Math.max(8, (d.count / maxDay) * 100) : 3;
+    const cls = d.count === 0 ? 'empty' : (d.isToday ? 'today' : '');
+    return `
+      <div class="daily-bar-wrap ${d.isToday ? 'today' : ''}" style="animation-delay:${idx*30}ms">
+        <div class="daily-bar ${cls}" style="height:${h}%">
+          ${d.count > 0 ? `<span class="daily-bar-count">${d.count}</span>` : ''}
+        </div>
+        <div class="daily-bar-label">${d.label}</div>
+      </div>`;
+  }).join('');
+
+  const monthlyBars = months.map((m, idx) => {
+    const h = m.count > 0 ? Math.max(8, (m.count / maxMonth) * 100) : 3;
+    let cls = 'empty';
+    if(m.isFuture) cls = 'future';
+    else if(m.count > 0) cls = m.isCurrent ? 'today' : '';
+    return `
+      <div class="weekly-bar-wrap ${m.isCurrent ? 'today' : ''}" style="animation-delay:${idx*30}ms">
+        <div class="weekly-bar ${cls}" style="height:${h}%">
+          ${m.count > 0 ? `<span class="weekly-bar-count">${m.count}</span>` : ''}
+        </div>
+        <div class="weekly-bar-label">${m.label}</div>
+      </div>`;
+  }).join('');
+
+  /* weekly comparison */
+  const delta = last7 - lastWeek;
+  const deltaCls = delta > 0 ? 'up' : delta < 0 ? 'down' : 'same';
+  const deltaIcon = delta > 0 ? '▲' : delta < 0 ? '▼' : '—';
+  const deltaText = delta === 0 ? 'เท่าเดิม' : `${deltaIcon} ${Math.abs(delta)}`;
+
+  /* projection */
+  let projHTML = '';
+  if(remaining > 0){
+    const projRows = [];
+    if(last7 > 0){
+      const monthsE = (weeksToFinish / 4.3).toFixed(1);
+      projRows.push(`
+        <div class="proj-row">
+          <div class="proj-ico proj-good">${ico('i-chart')}</div>
+          <div class="proj-text">
+            <div class="proj-lbl">ถ้าดูแบบนี้ต่อไป (${last7} คลิป/สัปดาห์)</div>
+            <div class="proj-val">จบในอีก <b>${weeksToFinish} สัปดาห์</b> (≈ ${monthsE} เดือน)</div>
+          </div>
+        </div>`);
+    } else {
+      projRows.push(`
+        <div class="proj-row">
+          <div class="proj-ico proj-warn">${ico('i-alert')}</div>
+          <div class="proj-text">
+            <div class="proj-lbl">ยังไม่มีการดูในสัปดาห์นี้</div>
+            <div class="proj-val">ไม่สามารถคาดการณ์ได้</div>
+          </div>
+        </div>`);
+    }
+    if(weeksRemaining > 0){
+      projRows.push(`
+        <div class="proj-row">
+          <div class="proj-ico proj-info">${ico('i-target')}</div>
+          <div class="proj-text">
+            <div class="proj-lbl">เพื่อจบตามกำหนด 6 เดือน</div>
+            <div class="proj-val">ต้องดู <b>${requiredPerWeek} คลิป/สัปดาห์</b> (เหลือ ${weeksRemaining} สัปดาห์)</div>
+          </div>
+        </div>`);
+    } else {
+      projRows.push(`
+        <div class="proj-row">
+          <div class="proj-ico proj-warn">${ico('i-clock')}</div>
+          <div class="proj-text">
+            <div class="proj-lbl">เลยกำหนด 6 เดือนแล้ว</div>
+            <div class="proj-val">เหลืออีก ${remaining} บท เรียนต่อได้เรื่อย ๆ</div>
+          </div>
+        </div>`);
+    }
+    projHTML = projRows.join('');
+  } else {
+    projHTML = `
+      <div class="proj-row">
+        <div class="proj-ico proj-good">${ico('i-trophy')}</div>
+        <div class="proj-text">
+          <div class="proj-lbl">เสร็จสิ้น</div>
+          <div class="proj-val">คุณเรียนครบทุกบทแล้ว!</div>
+        </div>
+      </div>`;
+  }
+
+  /* encouragement */
+  let encMsg, encIco, encCls = '';
+  if(remaining === 0){
+    encMsg = 'คุณเรียนจบทุกบทแล้ว! เป็นความพยายามที่น่าภาคภูมิใจมาก';
+    encIco = 'i-trophy'; encCls = 'good';
+  } else if(last7 === 0){
+    encMsg = 'ยังไม่ได้ดูวิดีโอในสัปดาห์นี้เลยนะ เริ่มดูวันนี้สัก 1 คลิปก็ได้';
+    encIco = 'i-fire'; encCls = 'warn';
+  } else if(weeksToFinish !== null && weeksRemaining > 0){
+    if(weeksToFinish < weeksRemaining){
+      encMsg = `ยอดเยี่ยม! จังหวะนี้จะจบก่อนกำหนด ${weeksRemaining - weeksToFinish} สัปดาห์`;
+      encIco = 'i-trophy'; encCls = 'good';
+    } else if(weeksToFinish === weeksRemaining){
+      encMsg = 'พอดีเป๊ะ! รักษาจังหวะนี้ไว้ก็จะจบตามกำหนด';
+      encIco = 'i-target'; encCls = 'good';
+    } else if(weeksToFinish <= weeksRemaining + 2){
+      encMsg = 'ใกล้แล้ว! เพิ่มอีกนิดเดียวก็จะจบตามกำหนด สู้ ๆ';
+      encIco = 'i-fire'; encCls = '';
+    } else {
+      encMsg = 'ลองเพิ่มเป็นวันละ 1 คลิป จะช่วยให้จบเร็วขึ้นมาก';
+      encIco = 'i-fire'; encCls = 'warn';
+    }
+  } else if(weeksRemaining === 0){
+    encMsg = 'เลยกำหนด 6 เดือนแล้ว แต่ไม่เป็นไร เรียนต่อได้เรื่อย ๆ นะ';
+    encIco = 'i-heart'; encCls = '';
+  } else {
+    encMsg = 'เริ่มต้นได้ดี! รักษาความสม่ำเสมอไว้';
+    encIco = 'i-sparkle'; encCls = '';
+  }
+
+  return `
+    <div class="sec-title"><h2>${ico('i-chart')} กราฟการเข้าเรียน</h2></div>
+
+    ${renderDailyGoal(watchedList)}
+
+    <div class="chart-card" style="margin-top:10px">
+      <div class="chart-title">
+        <span>14 วันล่าสุด</span>
+        <span class="chart-total">รวม ${daySum} คลิป</span>
+      </div>
+      <div class="daily-chart">${dailyBars}</div>
+    </div>
+
+    <div class="chart-card" style="margin-top:10px">
+      <div class="chart-title">
+        <span>12 เดือน (ปี ${currentYear})</span>
+        <span class="chart-total">รวม ${monthSum} คลิป</span>
+      </div>
+      <div class="weekly-chart">${monthlyBars}</div>
+    </div>
+
+    <div class="week-compare">
+      <div class="wc-item">
+        <span class="lbl">สัปดาห์นี้</span>
+        <span class="val">${last7}</span>
+        <span class="delta ${deltaCls}">${deltaText}</span>
+      </div>
+      <div class="wc-item">
+        <span class="lbl">สัปดาห์ก่อน</span>
+        <span class="val">${lastWeek}</span>
+      </div>
+    </div>
+
+    <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-top:10px">
+      <div class="stat">
+        <div class="ico-wrap">${ico('i-fire')}</div>
+        <div class="num">${last7}</div>
+        <div class="cap">คลิปใน 7 วันล่าสุด</div>
+      </div>
+      <div class="stat">
+        <div class="ico-wrap">${ico('i-clock')}</div>
+        <div class="num">${avgPerDay.toFixed(1)}</div>
+        <div class="cap">เฉลี่ย/วัน (28 วัน)</div>
+      </div>
+    </div>
+
+    <div class="projection-card">${projHTML}</div>
+
+    <div class="enc-card ${encCls}">
+      <div class="enc-ico">${ico(encIco)}</div>
+      <p>${encMsg}</p>
+    </div>`;
+}
+
+function goToCourse(){
+  currentScreen = 'course';
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* PROGRESS */
+function renderProgress(){
+  const pct = progressPct();
+  const r = 66, c = 2 * Math.PI * r;
+  const offset = c * (1 - pct/100);
+  const done = watchedCount();
+  const pending = pendingHomework().length;
+  const submitted = submittedHomework().length;
+
+  const badges = [
+    { icon:"i-sprout", nm:"เริ่มต้น", on: done >= 1 },
+    { icon:"i-fire", nm:"10 บท", on: done >= 10 },
+    { icon:"i-star", nm:"ครึ่งทาง", on: pct >= 50 },
+    { icon:"i-crown", nm:"จบเดือน 1", on: monthStats(1).pct === 100 }
+  ];
+
+  return `
+  <div class="prog-hero">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 150 150" width="150" height="150">
+        <circle class="ring-bg" cx="75" cy="75" r="${r}"/>
+        <circle class="ring-fg" cx="75" cy="75" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${offset}"/>
+      </svg>
+      <div class="ring-center"><div class="pct">${pct}%</div><div class="lbl">ความคืบหน้า</div></div>
+    </div>
+    <div style="margin-top:16px;font-size:13px;color:var(--brown-2);line-height:1.7">
+      เรียนแล้ว <b style="color:var(--blue-700)">${done}</b> บท จากทั้งหมด <b>${TOTAL}</b> บท<br>
+      <span style="font-size:12px;color:var(--brown-3)">อีก ${TOTAL - done} บทก็จบคอร์สแล้ว สู้ ๆ นะ</span>
+    </div>
+  </div>
+
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><div class="ico-wrap">${ico('i-check-circle')}</div><div class="num">${submitted}</div><div class="cap">การบ้านที่ส่ง</div></div>
+    <div class="stat"><div class="ico-wrap">${ico('i-clock')}</div><div class="num">${pending}</div><div class="cap">ค้างส่ง</div></div>
+    <div class="stat"><div class="ico-wrap">${ico('i-fire')}</div><div class="num">${state.streak}</div><div class="cap">สตรีค (วัน)</div></div>
+  </div>
+
+  ${renderAttendanceChart()}
+
+  <div class="sec-title"><h2>${ico('i-chart')} ความคืบหน้าแต่ละเดือน</h2></div>
+  ${COURSE.map(m => {
+    const s = monthStats(m.month);
+    return `
+      <div class="month-prog">
+        <div class="mp-num">${m.month}</div>
+        <div class="mp-body">
+          <div class="mp-top"><b>เดือนที่ ${m.month} · ${esc(m.tag)}</b><span>${s.done}/${s.total}</span></div>
+          <div class="mp-bar"><i style="width:${s.pct}%"></i></div>
+        </div>
+      </div>`;
+  }).join("")}
+
+  <div class="sec-title"><h2>${ico('i-trophy')} เหรียญรางวัล</h2></div>
+  <div class="achieve">
+    ${badges.map(b => `
+      <div class="ach ${b.on ? "on" : ""}">
+        <span class="em">${ico(b.icon)}</span>
+        <span class="nm">${b.nm}</span>
+      </div>`).join("")}
+  </div>
+
+  <div class="quote" style="margin-top:16px">
+    <div class="q-ico">${ico('i-lightbulb')}</div>
+    <p>${pct === 0 ? "ก้าวแรกสำคัญที่สุด — เริ่มวันนี้เลยนะ" :
+        pct < 30 ? "เริ่มต้นได้ดีมาก! รักษาจังหวะนี้ไว้" :
+        pct < 70 ? "มาถูกทางแล้ว ครึ่งทางอยู่ไม่ไกล" :
+        "ใกล้เส้นชัยแล้ว! อดทนอีกนิดนะ"}</p>
+  </div>`;
+}
+
+/* WEEKLY ANALYTICS (profile) */
+function renderWeeklyAnalytics(){
+  let fullWeeks = 0, partialWeeks = 0, emptyWeeks = 0;
+  COURSE.forEach(m => {
+    m.weeks.forEach(w => {
+      const weekEps = FLAT.filter(e => e.month === m.month && e.week === w.week && !e.soon);
+      if(weekEps.length === 0) return;
+      const done = weekEps.filter(isWatched).length;
+      if(done === weekEps.length) fullWeeks++;
+      else if(done > 0) partialWeeks++;
+      else emptyWeeks++;
+    });
+  });
+
+  const heatmapRows = COURSE.map(m => {
+    const squares = m.weeks.map(w => {
+      const weekEps = FLAT.filter(e => e.month === m.month && e.week === w.week && !e.soon);
+      const total = weekEps.length;
+      const done = weekEps.filter(isWatched).length;
+      let status = 'none';
+      let label = '—';
+      if(total === 0){ status = 'soon'; }
+      else {
+        label = `${done}/${total}`;
+        if(done === total) status = 'all';
+        else if(done > 0) status = 'partial';
+      }
+      return `<div class="week-square ${status}">
+        <span class="ws-num">W${w.week}</span>
+        <span class="ws-count">${label}</span>
+      </div>`;
+    }).join('');
+    return `
+      <div class="month-heat-row">
+        <div class="mhr-label">ด.${m.month}</div>
+        <div class="mhr-squares">${squares}</div>
+      </div>`;
+  }).join('');
+
+  const detailsHTML = COURSE.map(m => {
+    const monthEps = FLAT.filter(e => e.month === m.month && !e.soon);
+    if(monthEps.length === 0) return '';
+    const monthDone = monthEps.filter(isWatched).length;
+    const monthTotal = monthEps.length;
+
+    const weeksHTML = m.weeks.map(w => {
+      const weekEps = FLAT.filter(e => e.month === m.month && e.week === w.week && !e.soon);
+      if(weekEps.length === 0) return '';
+      const total = weekEps.length;
+      const done = weekEps.filter(isWatched).length;
+      const pct = total ? Math.round(done/total*100) : 0;
+
+      const epsHTML = weekEps.map(ep => {
+        const w2 = isWatched(ep);
+        return `<div class="wk-ep ${w2 ? 'done' : ''}">
+          <span class="wk-ep-ico">${w2 ? ico('i-check-circle') : ico('i-clock')}</span>
+          <span class="wk-ep-no">Ep.${ep.no}</span>
+          <span class="wk-ep-title">${esc(ep.title)}</span>
+        </div>`;
+      }).join('');
+
+      return `
+        <div class="wk-block">
+          <div class="wk-head">
+            <span>สัปดาห์ที่ ${w.week}</span>
+            <span class="wk-count">${done}/${total}</span>
+          </div>
+          <div class="wk-bar"><i style="width:${pct}%"></i></div>
+          <div class="wk-eps">${epsHTML}</div>
+        </div>`;
+    }).join('');
+
+    return `
+      <details class="month-detail">
+        <summary class="md-head">
+          <span>เดือนที่ ${m.month} · ${esc(m.tag)}</span>
+          <span class="md-count">${monthDone}/${monthTotal}</span>
+          <span class="md-chev">${ico('i-chevron-down')}</span>
+        </summary>
+        <div class="md-body">${weeksHTML}</div>
+      </details>`;
+  }).join('');
+
+  return `
+  <div class="sec-title"><h2>${ico('i-calendar')} วิเคราะห์การเรียน</h2></div>
+
+  <div class="analytics-summary">
+    <div class="as-item all">
+      <span class="num">${fullWeeks}</span>
+      <span class="lbl">สัปดาห์เต็ม</span>
+    </div>
+    <div class="as-item partial">
+      <span class="num">${partialWeeks}</span>
+      <span class="lbl">บางส่วน</span>
+    </div>
+    <div class="as-item none">
+      <span class="num">${emptyWeeks}</span>
+      <span class="lbl">ยังไม่เริ่ม</span>
+    </div>
+  </div>
+
+  <div class="heatmap-card">
+    <div class="heatmap-title">ภาพรวมรายเดือน · ${fullWeeks + partialWeeks + emptyWeeks} สัปดาห์</div>
+    ${heatmapRows}
+    <div class="heatmap-legend">
+      <span><i class="hl-dot all"></i>ครบ</span>
+      <span><i class="hl-dot partial"></i>บางส่วน</span>
+      <span><i class="hl-dot none"></i>ยังไม่ดู</span>
+      <span><i class="hl-dot soon"></i>ยังไม่เปิด</span>
+    </div>
+  </div>
+
+  ${detailsHTML}`;
+}
+
+function renderProfile(){
+  return `
+  <div class="profile-card">
+    <div class="avatar"><svg><use href="#i-graduation"/></svg></div>
+    <h2>${esc(state.name)}</h2>
+    <p>สมาชิก landahouse · คอร์ส 6 เดือน</p>
+    <div class="lvl-chip">${ico(progressPct() >= 50 ? 'i-star' : 'i-sprout')} ${progressPct() >= 50 ? "ระดับ Intermediate" : "ระดับ Beginner"}</div>
+  </div>
+
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><div class="ico-wrap">${ico('i-book')}</div><div class="num">${watchedCount()}</div><div class="cap">บทที่เรียน</div></div>
+    <div class="stat"><div class="ico-wrap">${ico('i-clipboard')}</div><div class="num">${submittedHomework().length}</div><div class="cap">การบ้านที่ส่ง</div></div>
+    <div class="stat"><div class="ico-wrap">${ico('i-trophy')}</div><div class="num">${progressPct()}%</div><div class="cap">ความคืบหน้า</div></div>
+  </div>
+
+  <div class="sec-title"><h2>${ico('i-trophy')} เหรียญรางวัล</h2></div>
+  <div class="achieve">
+    ${[
+      { icon:"i-sprout", nm:"เริ่มต้น", on: watchedCount() >= 1 },
+      { icon:"i-fire", nm:"10 บท", on: watchedCount() >= 10 },
+      { icon:"i-star", nm:"ครึ่งทาง", on: progressPct() >= 50 },
+      { icon:"i-crown", nm:"จบเดือน 1", on: monthStats(1).pct === 100 }
+    ].map(b => `
+      <div class="ach ${b.on ? "on" : ""}">
+        <span class="em">${ico(b.icon)}</span>
+        <span class="nm">${b.nm}</span>
+      </div>`).join("")}
+  </div>
+
+  ${renderWeeklyAnalytics()}
+
+  <div class="sec-title"><h2>${ico('i-cog')} ตั้งค่า</h2></div>
+  <div class="menu-list">
+    <button class="menu-row" onclick="renameUser()">
+      <span class="mi">${ico('i-pen')}</span><span class="mt">เปลี่ยนชื่อที่แสดง</span><span class="ma">${ico('i-chevron-right')}</span>
+    </button>
+    <button class="menu-row" onclick="toast('ระบบแจ้งเตือนเปิดอยู่', 'i-bell')">
+      <span class="mi">${ico('i-bell')}</span><span class="mt">การแจ้งเตือนการบ้าน</span><span class="ma">เปิด</span>
+    </button>
+    <button class="menu-row" onclick="toast('ขอบคุณที่เรียนกับเรานะ', 'i-heart')">
+      <span class="mi">${ico('i-message')}</span><span class="mt">ติดต่อทีมงาน</span><span class="ma">${ico('i-chevron-right')}</span>
+    </button>
+    <button class="menu-row" onclick="resetAll()">
+      <span class="mi" style="color:#dc2626">${ico('i-trash')}</span>
+      <span class="mt" style="color:#dc2626">รีเซ็ตข้อมูลการเรียน</span>
+      <span class="ma">${ico('i-chevron-right')}</span>
+    </button>
+  </div>
+
+  <div class="quote" style="margin-top:16px">
+    <div class="q-ico">${ico('i-home')}</div>
+    <p>landahouse — บ้านหลังเล็ก ๆ ที่ทำให้ภาษาอังกฤษเป็นเรื่องง่าย</p>
+  </div>`;
+}
+
+/* ROUTER */
+const screens = { home:renderHome, course:renderCourse, homework:renderHomework, progress:renderProgress, profile:renderProfile };
+
+function render(){
+  document.getElementById("main").innerHTML = screens[currentScreen]();
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.screen === currentScreen));
+  const p = pendingHomework().length;
+  const dot = document.getElementById("hwDot");
+  dot.textContent = p;
+  dot.classList.toggle("show", p > 0);
+  document.getElementById("streakTxt").textContent = state.streak;
+  // Animate counters on progress screen
+  if(currentScreen === 'progress'){
+    setTimeout(animateNumbers, 80);
   }
 }
 
-window.setStatus = async (email, action) => {
-  if (!confirm(`ยืนยัน "${action}" สำหรับ ${email} ?`)) return;
-  const r = await apiPost("/api/admin/set-status", { email, action });
-  if (!r.ok) { alert("ล้มเหลว: " + r.error); return; }
-  loadDashboard();
-};
+document.getElementById("nav").addEventListener("click", e => {
+  const btn = e.target.closest(".nav-item");
+  if(!btn) return;
+  currentScreen = btn.dataset.screen;
+  render();
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
 
-window.markReviewed = async (i, email, epId) => {
-  const note = document.getElementById(`note_${i}`).value.trim();
-  const r = await apiPost("/api/admin/review", { email, epId, status: "reviewed", note });
-  if (!r.ok) { alert("ล้มเหลว: " + r.error); return; }
-  loadDashboard();
-};
+/* =========================================================
+   HTML5 PLAYER
+   ========================================================= */
+const sheet = document.getElementById("sheet");
+let html5Video = null;
+let currentEpForVideo = null;
+let currentLessonEpId = null;
+let videoCompleted = false;
+let lastSaveTs = 0;
+
+let controlsVisible = true;
+let autoHideTimer = null;
+const AUTO_HIDE_MS = 5000;
+
+let lastTapTs = 0, lastTapX = 0, singleTapTimer = null;
+let isDragging = false;
+let pendingFile = null;
+let pendingRemoveFile = false;
+
+function destroyPlayer(){
+  clearSingleTapTimer();
+  clearAutoHide();
+  if(html5Video){
+    try{ html5Video.pause(); }catch(e){}
+    try{ html5Video.removeAttribute("src"); html5Video.load(); }catch(e){}
+    try{ html5Video.remove(); }catch(e){}
+    html5Video = null;
+  }
+  currentEpForVideo = null;
+  controlsVisible = true;
+}
+
+function setupPlayer(ep){
+  currentEpForVideo = ep;
+  videoCompleted = false;
+  controlsVisible = true;
+
+  const holder = document.getElementById("ytHolder");
+  const videoHolder = document.getElementById("videoHolder");
+  if(!holder || !videoHolder) return;
+
+  const url = videoUrlFor(ep);
+  if(!url){
+    const loading = document.getElementById("vLoading");
+    if(loading){
+      loading.innerHTML = `${ico('i-alert','width:26px;height:26px;color:#fbbf24;display:block;margin:0 auto 6px')}
+        วิดีโอของเดือนนี้ยังไม่เปิดให้เรียน<br>รอติดตามนะ`;
+    }
+    return;
+  }
+
+  let corsRetried = false;
+  html5Video = document.createElement("video");
+  html5Video.crossOrigin = "anonymous";
+  html5Video.src = url;
+  html5Video.controls = false;
+  html5Video.playsInline = true;
+  html5Video.preload = "metadata";
+  html5Video.setAttribute("playsinline","");
+  html5Video.setAttribute("webkit-playsinline","");
+  holder.appendChild(html5Video);
+
+  videoHolder.addEventListener("click", handleVideoTap);
+
+  html5Video.addEventListener("loadedmetadata", () => {
+    const loading = document.getElementById("vLoading");
+    if(loading) loading.classList.add("hide");
+
+    const dur = html5Video.duration || 0;
+    state.duration[ep.id] = Math.round(dur);
+    save();
+
+    const resume = Math.floor(state.progress[ep.id] || 0);
+    if(resume > 8 && resume < dur - 3){
+      try{ html5Video.currentTime = resume; }catch(e){}
+    }
+    updateVBar(html5Video.currentTime || 0, dur, 0, 0);
+    setControlsVisible(true, false);
+    updateCenterPlay();
+  });
+
+  html5Video.addEventListener("timeupdate", () => {
+    if(!html5Video || !currentEpForVideo) return;
+    const dur = html5Video.duration || 0;
+    const cur = html5Video.currentTime || 0;
+    const frac = dur ? Math.min(1, cur / dur) : 0;
+
+    let buff = 0;
+    try{
+      if(html5Video.buffered && html5Video.buffered.length){
+        buff = html5Video.buffered.end(html5Video.buffered.length - 1) / (dur || 1);
+      }
+    }catch(e){}
+
+    updateVBar(cur, dur, frac, buff);
+
+    const best = Math.max(state.progress[currentEpForVideo.id] || 0, cur);
+    state.progress[currentEpForVideo.id] = Math.round(best);
+    state.duration[currentEpForVideo.id] = Math.round(dur);
+    const now = Date.now();
+    if(now - lastSaveTs > 4000){ save(); lastSaveTs = now; }
+
+    if(!videoCompleted && frac >= 0.95) completeFromPlayer(false);
+  });
+
+  html5Video.addEventListener("play", () => {
+    updatePlayIcon();
+    updateCenterPlay();
+    if(controlsVisible) scheduleAutoHide();
+  });
+
+  html5Video.addEventListener("pause", () => {
+    updatePlayIcon();
+    updateCenterPlay();
+    setControlsVisible(true, false);
+  });
+
+  html5Video.addEventListener("ended", () => {
+    completeFromPlayer(true);
+    const dur = html5Video.duration || 0;
+    updateVBar(dur, dur, 1, 1);
+    updatePlayIcon();
+    updateCenterPlay();
+    setControlsVisible(true, false);
+  });
+
+  html5Video.addEventListener("waiting", showBuffering);
+  html5Video.addEventListener("playing", hideBuffering);
+  html5Video.addEventListener("canplay", hideBuffering);
+
+  html5Video.addEventListener("error", () => {
+    if(!corsRetried && html5Video && html5Video.crossOrigin){
+      corsRetried = true;
+      try{ html5Video.removeAttribute("crossOrigin"); }catch(e){}
+      html5Video.src = url;
+      html5Video.load();
+      return;
+    }
+    const loading = document.getElementById("vLoading");
+    if(loading){
+      loading.classList.remove("hide");
+      loading.innerHTML = `${ico('i-alert','width:26px;height:26px;color:#fbbf24;display:block;margin:0 auto 6px')}
+        ไม่สามารถเล่นวิดีโอนี้ได้<br>
+        <a href="${url}" target="_blank" rel="noopener">เปิดวิดีโอโดยตรง</a>`;
+    }
+  });
+
+  updatePlayIcon();
+  updateMuteIcon();
+  updateFullscreenIcon();
+  updateCenterPlay();
+}
+
+function setControlsVisible(visible, autoHide){
+  controlsVisible = visible;
+  const bar = document.getElementById("vBar");
+  if(bar) bar.classList.toggle("hidden", !visible);
+  updateCenterPlay();
+  clearAutoHide();
+  if(visible && autoHide && html5Video && !html5Video.paused && !html5Video.ended){
+    scheduleAutoHide();
+  }
+}
+function toggleControls(){ setControlsVisible(!controlsVisible, true); }
+function scheduleAutoHide(){
+  clearAutoHide();
+  if(!html5Video || html5Video.paused || html5Video.ended) return;
+  autoHideTimer = setTimeout(() => {
+    if(!html5Video || html5Video.paused) return;
+    setControlsVisible(false, false);
+  }, AUTO_HIDE_MS);
+}
+function clearAutoHide(){ if(autoHideTimer){ clearTimeout(autoHideTimer); autoHideTimer = null; } }
+function resetAutoHide(){ if(controlsVisible && html5Video && !html5Video.paused) scheduleAutoHide(); }
+
+function clearSingleTapTimer(){ if(singleTapTimer){ clearTimeout(singleTapTimer); singleTapTimer = null; } }
+
+function handleVideoTap(ev){
+  if(!html5Video) return;
+  if(ev.target.closest(".vbar") || ev.target.closest(".center-play") ||
+     ev.target.closest(".seek-feedback") || ev.target.closest(".buffering-indicator")) return;
+
+  const holder = document.getElementById("videoHolder");
+  if(!holder) return;
+  const rect = holder.getBoundingClientRect();
+  const x = (ev.clientX ?? 0) - rect.left;
+  const relX = rect.width ? x / rect.width : 0.5;
+  const now = Date.now();
+
+  if(now - lastTapTs < 320 && Math.abs(x - lastTapX) < 90){
+    clearSingleTapTimer();
+    lastTapTs = 0;
+    if(relX < 0.4){ seekRel(-10); flashSeek("left"); }
+    else if(relX > 0.6){ seekRel(10); flashSeek("right"); }
+    else { togglePlay(); setControlsVisible(true, true); }
+  } else {
+    lastTapTs = now;
+    lastTapX = x;
+    clearSingleTapTimer();
+    singleTapTimer = setTimeout(() => {
+      singleTapTimer = null;
+      toggleControls();
+    }, 300);
+  }
+}
+
+function flashSeek(side){
+  const el = document.getElementById(side === "left" ? "seekLeft" : "seekRight");
+  if(!el) return;
+  el.classList.remove("show");
+  void el.offsetWidth;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 760);
+}
+
+function showBuffering(){
+  const el = document.getElementById("buffering");
+  if(el) el.classList.add("show");
+}
+function hideBuffering(){
+  const el = document.getElementById("buffering");
+  if(el) el.classList.remove("show");
+}
+
+function updateVBar(cur, dur, frac, buff){
+  const fill = document.getElementById("vFill");
+  const buf  = document.getElementById("vBuf");
+  const thumb= document.getElementById("vThumb");
+  const curEl= document.getElementById("vCur");
+  const durEl= document.getElementById("vDur");
+  const remEl= document.getElementById("vRemain");
+  if(!fill) return;
+
+  const p = Math.max(0, Math.min(1, frac)) * 100;
+  fill.style.width = p + "%";
+  if(buf) buf.style.width = Math.max(0, Math.min(1, buff)) * 100 + "%";
+  if(thumb) thumb.style.left = p + "%";
+  if(curEl) curEl.textContent = fmt(cur);
+  if(durEl) durEl.textContent = fmt(dur);
+  if(remEl) remEl.textContent = dur ? `เหลืออีก ${fmt(dur - cur)}` : "เหลืออีก --:--";
+}
+
+function updatePlayIcon(){
+  const btn = document.getElementById("vPlayBtn");
+  if(!btn) return;
+  const playing = html5Video && !html5Video.paused && !html5Video.ended;
+  btn.innerHTML = `<svg><use href="#${playing ? 'i-pause' : 'i-play'}"/></svg>`;
+}
+
+function updateMuteIcon(){
+  const btn = document.getElementById("vMuteBtn");
+  if(!btn) return;
+  const muted = html5Video ? html5Video.muted : false;
+  btn.innerHTML = `<svg><use href="#${muted ? 'i-mute' : 'i-volume'}"/></svg>`;
+}
+
+function updateCenterPlay(){
+  const btn = document.getElementById("centerPlay");
+  if(!btn) return;
+  const playing = html5Video && !html5Video.paused && !html5Video.ended;
+  const visible = controlsVisible && !playing;
+  btn.classList.toggle("hidden", !visible);
+  if(visible) btn.innerHTML = `<svg><use href="#i-play"/></svg>`;
+}
+
+function togglePlay(ev){
+  if(ev && ev.stopPropagation) ev.stopPropagation();
+  if(!html5Video) return;
+  if(html5Video.paused || html5Video.ended){
+    if(html5Video.ended) html5Video.currentTime = 0;
+    const p = html5Video.play();
+    if(p && p.catch) p.catch(()=>{});
+  } else {
+    html5Video.pause();
+  }
+  resetAutoHide();
+}
+
+function toggleMute(){
+  if(!html5Video) return;
+  html5Video.muted = !html5Video.muted;
+  updateMuteIcon();
+  resetAutoHide();
+}
+
+function seekRel(sec){
+  if(!html5Video) return;
+  const d = html5Video.duration || 0;
+  html5Video.currentTime = Math.max(0, Math.min(d - 0.5, (html5Video.currentTime || 0) + sec));
+  resetAutoHide();
+}
+
+function seekFromEvent(ev){
+  if(!html5Video) return;
+  const track = document.getElementById("vTrack");
+  if(!track) return;
+  const rect = track.getBoundingClientRect();
+  const x = (ev.clientX ?? ev.touches?.[0]?.clientX ?? 0) - rect.left;
+  const frac = Math.max(0, Math.min(1, x / rect.width));
+  const d = html5Video.duration || 0;
+  html5Video.currentTime = frac * d;
+  updateVBar(frac * d, d, frac, 0);
+  resetAutoHide();
+}
+
+function setRate(rate){
+  if(!html5Video) return;
+  html5Video.playbackRate = rate;
+  document.querySelectorAll(".spd").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.rate) === rate);
+  });
+  toast(`ความเร็ว ${rate}x`, "i-bolt");
+  resetAutoHide();
+}
+
+/* SCREENSHOT */
+function captureScreenshot(){
+  if(!html5Video){ toast("ยังไม่มีวิดีโอ", "i-alert"); return; }
+  const w = html5Video.videoWidth;
+  const h = html5Video.videoHeight;
+  if(!w || !h){ toast("ยังโหลดวิดีโอไม่เสร็จ", "i-alert"); return; }
+
+  try{
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(html5Video, 0, 0, w, h);
+
+    canvas.toBlob((blob) => {
+      if(!blob){ toast("แคปจอไม่สำเร็จ", "i-alert"); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const ep = currentEpForVideo;
+      const t = fmt(html5Video.currentTime);
+      a.download = `landahouse-ep${ep ? ep.no : "?"}-${t.replace(/:/g, "-")}.png`;
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      const flash = document.getElementById("shotFlash");
+      if(flash){ flash.classList.remove("show"); void flash.offsetWidth; flash.classList.add("show"); }
+
+      toast("แคปจอสำเร็จ บันทึกแล้ว!", "i-camera");
+    }, "image/png");
+  } catch(err){
+    console.error("Screenshot error:", err);
+    toast("ไม่สามารถแคปจอได้ (วิดีโอไม่รองรับ CORS)", "i-alert");
+  }
+}
+
+/* FULLSCREEN */
+function toggleFullscreen(){
+  const card = document.getElementById("playerCard");
+  const sheetEl = document.getElementById("sheet");
+  if(!card) return;
+  const isFS = document.fullscreenElement || document.webkitFullscreenElement;
+
+  if(!isFS){
+    if(card.requestFullscreen){
+      if(sheetEl) sheetEl.classList.add("no-transform");
+      card.requestFullscreen().catch(()=>{});
+    } else if(card.webkitRequestFullscreen){
+      if(sheetEl) sheetEl.classList.add("no-transform");
+      card.webkitRequestFullscreen();
+    } else if(html5Video && html5Video.webkitEnterFullscreen){
+      try{ html5Video.webkitEnterFullscreen(); }catch(e){ toast("อุปกรณ์นี้ไม่รองรับ fullscreen", "i-alert"); }
+    } else {
+      toast("อุปกรณ์นี้ไม่รองรับ fullscreen", "i-alert");
+    }
+  } else {
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+  resetAutoHide();
+}
+
+function updateFullscreenIcon(){
+  const btn = document.getElementById("vFsBtn");
+  if(!btn) return;
+  const isFS = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  btn.innerHTML = `<svg><use href="#${isFS ? 'i-compress' : 'i-expand'}"/></svg>`;
+}
+
+document.addEventListener("fullscreenchange", () => {
+  updateFullscreenIcon();
+  const sheetEl = document.getElementById("sheet");
+  if(!document.fullscreenElement && sheetEl) sheetEl.classList.remove("no-transform");
+});
+document.addEventListener("webkitfullscreenchange", () => {
+  updateFullscreenIcon();
+  const sheetEl = document.getElementById("sheet");
+  if(!document.webkitFullscreenElement && sheetEl) sheetEl.classList.remove("no-transform");
+});
+
+function completeFromPlayer(auto){
+  if(!currentEpForVideo || videoCompleted) return;
+  videoCompleted = true;
+  if(!state.watched[currentEpForVideo.id]){
+    state.watched[currentEpForVideo.id] = Date.now();
+    if(state.duration[currentEpForVideo.id]){
+      state.progress[currentEpForVideo.id] = state.duration[currentEpForVideo.id];
+    }
+    save();
+    refreshLessonUI(currentEpForVideo);
+    render();
+    toast(ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)], auto ? "i-video" : "i-sparkle");
+    // Trigger milestone check + celebration
+    setTimeout(checkMilestones, 800);
+  }
+  const fill = document.getElementById("vFill");
+  if(fill) fill.classList.add("done");
+}
+
+document.addEventListener("keydown", (e) => {
+  if(!html5Video || !currentLessonEpId) return;
+  if(e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  switch(e.key){
+    case " ": case "k": case "K":
+      e.preventDefault(); togglePlay(); break;
+    case "ArrowLeft":  e.preventDefault(); seekRel(-5); flashSeek("left"); break;
+    case "ArrowRight": e.preventDefault(); seekRel(5);  flashSeek("right"); break;
+    case "f": case "F": toggleFullscreen(); break;
+    case "m": case "M": toggleMute(); break;
+    case "s": case "S": captureScreenshot(); break;
+    case "Escape":
+      if(!document.fullscreenElement && controlsVisible) setControlsVisible(false, false);
+      break;
+  }
+});
+
+function attachTrackDrag(){
+  const track = document.getElementById("vTrack");
+  if(!track) return;
+  track.addEventListener("pointerdown", (ev) => {
+    isDragging = true;
+    seekFromEvent(ev);
+    try{ track.setPointerCapture(ev.pointerId); }catch(e){}
+  });
+  track.addEventListener("pointermove", (ev) => { if(isDragging) seekFromEvent(ev); });
+  track.addEventListener("pointerup", (ev) => {
+    isDragging = false;
+    try{ track.releasePointerCapture(ev.pointerId); }catch(e){}
+  });
+  track.addEventListener("pointercancel", () => { isDragging = false; });
+}
+
+let lastMouseShowTs = 0;
+function attachHoverShow(){
+  const holder = document.getElementById("videoHolder");
+  if(!holder) return;
+  holder.addEventListener("mousemove", () => {
+    const now = Date.now();
+    if(now - lastMouseShowTs < 400) return;
+    lastMouseShowTs = now;
+    if(!controlsVisible){ setControlsVisible(true, true); }
+    else { scheduleAutoHide(); }
+  });
+}
+
+/* FILE UPLOAD */
+function uploadHomeworkFile(file, epId, onProgress){
+  return new Promise((resolve, reject) => {
+    const ext = (file.name.split(".").pop() || "bin").toLowerCase();
+    const safeName = `${epId}-${Date.now()}.${ext}`;
+    const path = `${epId}/${safeName}`;
+    const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${HOMEWORK_BUCKET}/${path}`;
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", uploadUrl, true);
+    xhr.setRequestHeader("Authorization", `Bearer ${SUPABASE_KEY}`);
+    xhr.setRequestHeader("apikey", SUPABASE_KEY);
+    xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+    xhr.setRequestHeader("x-upsert", "true");
+
+    xhr.upload.onprogress = (e) => {
+      if(e.lengthComputable && onProgress){
+        onProgress(Math.round((e.loaded / e.total) * 100));
+      }
+    };
+
+    xhr.onload = () => {
+      if(xhr.status >= 200 && xhr.status < 300){
+        resolve({
+          url: publicUrl(HOMEWORK_BUCKET, path),
+          name: file.name, size: file.size, type: file.type, at: Date.now()
+        });
+      } else {
+        let msg = `HTTP ${xhr.status}`;
+        try{ const j = JSON.parse(xhr.responseText); msg = j.message || j.error || msg; }
+        catch(e){ if(xhr.responseText) msg = xhr.responseText.slice(0, 120); }
+        reject(new Error(msg));
+      }
+    };
+    xhr.onerror = () => reject(new Error("Network error"));
+    xhr.send(file);
+  });
+}
+
+function handleFileSelect(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const MAX = 20 * 1024 * 1024;
+  if(file.size > MAX){
+    toast("ไฟล์ใหญ่เกินไป (สูงสุด 20 MB)", "i-alert");
+    input.value = "";
+    return;
+  }
+  pendingFile = file;
+  pendingRemoveFile = false;
+  const preview = document.getElementById("hwFilePreview");
+  if(preview) preview.innerHTML = renderFilePreview(file);
+}
+
+function clearPendingFile(){
+  pendingFile = null;
+  const input = document.getElementById("hwFileInput");
+  if(input) input.value = "";
+  const preview = document.getElementById("hwFilePreview");
+  if(!preview) return;
+  const ep = FLAT.find(x => x.id === currentLessonEpId);
+  const existing = ep ? (state.homework[ep.id] && state.homework[ep.id].file) : null;
+  preview.innerHTML = (existing && !pendingRemoveFile) ? renderExistingFile(existing) : "";
+}
+
+function removeExistingFile(){
+  pendingRemoveFile = true;
+  pendingFile = null;
+  const input = document.getElementById("hwFileInput");
+  if(input) input.value = "";
+  const preview = document.getElementById("hwFilePreview");
+  if(preview) preview.innerHTML = "";
+  toast("จะลบไฟล์แนบเมื่อกดส่งอีกครั้ง", "i-trash");
+}
+
+function renderFilePreview(file){
+  const sizeStr = formatSize(file.size);
+  const iconName = fileIconFor(file.type, file.name);
+  return `
+    <div class="hw-file-info">
+      <div class="fi-ico">${ico(iconName)}</div>
+      <div class="fi-meta">
+        <div class="fi-name">${esc(file.name)}</div>
+        <div class="fi-size">${sizeStr} · พร้อมอัพโหลด</div>
+      </div>
+      <button class="hw-file-remove" onclick="clearPendingFile()" title="ยกเลิก">
+        <svg><use href="#i-x"/></svg>
+      </button>
+    </div>`;
+}
+
+function renderExistingFile(file){
+  const sizeStr = formatSize(file.size || 0);
+  const iconName = fileIconFor(file.type, file.name);
+  return `
+    <div class="hw-file-info">
+      <div class="fi-ico">${ico(iconName)}</div>
+      <div class="fi-meta">
+        <div class="fi-name"><a href="${file.url}" target="_blank" rel="noopener">${esc(file.name)}</a></div>
+        <div class="fi-size">${sizeStr} · แนบไว้แล้ว</div>
+      </div>
+      <button class="hw-file-remove" onclick="removeExistingFile()" title="ลบไฟล์">
+        <svg><use href="#i-x"/></svg>
+      </button>
+    </div>`;
+}
+
+/* LESSON SHEET */
+function playerControls(){
+  return `
+  <div class="vbar" id="vBar">
+    <div class="vbar-track" id="vTrack">
+      <div class="vbar-buf" id="vBuf"></div>
+      <div class="vbar-fill" id="vFill"></div>
+      <div class="vbar-thumb" id="vThumb"></div>
+    </div>
+    <div class="vbar-times">
+      <span id="vCur">00:00</span>
+      <span class="v-remain" id="vRemain">เหลืออีก --:--</span>
+      <span id="vDur">00:00</span>
+    </div>
+    <div class="vbar-tools">
+      <div class="vbtns">
+        <button class="vbtn" onclick="seekRel(-10)" aria-label="ย้อน 10 วินาที"><svg><use href="#i-rewind"/></svg></button>
+        <button class="vbtn vbtn-play" id="vPlayBtn" onclick="togglePlay()" aria-label="เล่น/หยุด"><svg><use href="#i-play"/></svg></button>
+        <button class="vbtn" onclick="seekRel(10)" aria-label="ไปข้างหน้า 10 วินาที"><svg><use href="#i-forward"/></svg></button>
+        <button class="vbtn" id="vMuteBtn" onclick="toggleMute()" aria-label="เสียง"><svg><use href="#i-volume"/></svg></button>
+      </div>
+      <div class="vbtns">
+        <div class="speeds">
+          <button class="spd active" data-rate="1" onclick="setRate(1)">1x</button>
+          <button class="spd" data-rate="1.25" onclick="setRate(1.25)">1.25x</button>
+          <button class="spd" data-rate="1.5" onclick="setRate(1.5)">1.5x</button>
+          <button class="spd" data-rate="2" onclick="setRate(2)">2x</button>
+        </div>
+        <button class="vbtn" id="vShotBtn" onclick="captureScreenshot()" aria-label="แคปจอ" title="แคปจอ"><svg><use href="#i-camera"/></svg></button>
+        <button class="vbtn" id="vFsBtn" onclick="toggleFullscreen()" aria-label="เต็มจอ"><svg><use href="#i-expand"/></svg></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function lessonDynamicHTML(ep){
+  const watched = isWatched(ep);
+  const hw = state.homework[ep.id] || {};
+  const hwText = hw.text || "";
+  const hwFile = hw.file || null;
+  const hwAt = hw.at;
+
+  return `
+    <div class="chips">
+      <span class="chip">${ico('i-calendar')} เดือนที่ ${ep.month}</span>
+      <span class="chip">${ico('i-calendar')} สัปดาห์ที่ ${ep.week}</span>
+      <span class="chip ${watched ? "green" : "gold"}">${ico(watched ? 'i-check-circle' : 'i-play')} ${watched ? "เรียนแล้ว" : "ยังไม่เรียน"}</span>
+    </div>
+
+    <div class="hw-card">
+      <div class="hw-head">${ico('i-clipboard')} การบ้านประจำบท</div>
+      <div class="hw-task">${esc(hwTaskFor(ep))}</div>
+      <textarea id="hwText" placeholder="พิมพ์คำตอบของคุณที่นี่..." ${watched ? "" : "disabled"}>${esc(hwText)}</textarea>
+
+      ${watched ? `
+        <div class="hw-file-row">
+          <label class="hw-file-btn" for="hwFileInput">
+            ${ico('i-upload')} แนบไฟล์ (ไม่บังคับ)
+          </label>
+          <input type="file" id="hwFileInput" style="display:none"
+            accept="image/*,audio/*,application/pdf,.doc,.docx,.txt"
+            onchange="handleFileSelect(this)">
+          <div id="hwFilePreview">${hwFile ? renderExistingFile(hwFile) : ""}</div>
+          <div id="hwUploadStatus"></div>
+        </div>
+      ` : ""}
+
+      <button class="btn btn-block ${watched ? "btn-primary" : "btn-disabled"}" id="hwSubmit"
+        style="margin-top:12px" onclick="submitHomework('${ep.id}')">
+        ${hwAt
+          ? ico('i-check-circle') + " ส่งแล้ว — อัปเดตคำตอบ"
+          : ico('i-pen') + " ส่งการบ้าน"}
+      </button>
+      ${hwAt ? `<div class="hw-status">${ico('i-check-circle')} ส่งเมื่อ ${new Date(hwAt).toLocaleString("th-TH")}</div>` : ""}
+      ${watched ? "" : `<div class="hw-hint">กรุณาดูวิดีโอจนจบ (หรือกด "ฟังจบแล้ว") ก่อน จึงจะส่งการบ้านได้</div>`}
+    </div>
+
+    <div class="action-stack">
+      ${watched
+        ? `<button class="btn btn-ghost btn-block" onclick="closeSheet()">${ico('i-arrow-right')} กลับไปหน้าคอร์ส</button>`
+        : `<button class="btn btn-gold btn-block" onclick="markWatched('${ep.id}')">${ico('i-check-circle')} ฟังจบแล้ว — ปลดล็อก Ep. ถัดไป</button>`}
+    </div>`;
+}
+
+function refreshLessonUI(ep){
+  const box = document.getElementById("lessonDynamic");
+  if(box) box.innerHTML = lessonDynamicHTML(ep);
+}
+
+function openLesson(id, scrollToHW){
+  const ep = FLAT.find(x => x.id === id);
+  if(!ep) return;
+
+  destroyPlayer();
+  currentLessonEpId = id;
+  pendingFile = null;
+  pendingRemoveFile = false;
+  controlsVisible = true;
+
+  const st = epStatus(ep);
+  const locked = st === "locked";
+
+  sheet.innerHTML = `
+    <div class="sheet-head">
+      <button class="back-btn" onclick="closeSheet()" aria-label="กลับ">
+        <svg viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
+      </button>
+      <div class="sh-info">
+        <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
+        <small>เดือนที่ ${ep.month} · สัปดาห์ที่ ${ep.week}</small>
+      </div>
+    </div>
+
+    <div class="sheet-body">
+      ${locked ? `
+        <div class="video-locked" style="border-radius:20px;aspect-ratio:16/9;display:grid;place-items:center;
+             background:linear-gradient(135deg,#1e3a8a,#0b2e6f);color:#fff;text-align:center;padding:24px">
+          <div>
+            <svg class="ico" style="width:38px;height:38px;stroke:#93c5fd;margin-bottom:10px"><use href="#i-lock"/></svg>
+            <p style="margin:0;font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.7">
+              บทนี้ยังไม่เปิดให้เรียน<br>กรุณาเรียนบทก่อนหน้าให้จบก่อนนะ
+            </p>
+          </div>
+        </div>
+      ` : `
+        <div class="player-card" id="playerCard">
+          <div class="video-holder" id="videoHolder">
+            <div id="ytHolder"></div>
+            <div class="v-loading" id="vLoading">
+              <svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
+              <div>กำลังโหลดวิดีโอ…</div>
+            </div>
+            <div class="buffering-indicator" id="buffering"><div class="spin"></div></div>
+            <div class="seek-feedback left" id="seekLeft">
+              <svg><use href="#i-rewind"/></svg><span>10 วิ</span>
+            </div>
+            <div class="seek-feedback right" id="seekRight">
+              <svg><use href="#i-forward"/></svg><span>10 วิ</span>
+            </div>
+            <div class="shot-flash" id="shotFlash"></div>
+            <button class="center-play hidden" id="centerPlay"
+              onclick="event.stopPropagation(); togglePlay()" aria-label="เล่น">
+              <svg><use href="#i-play"/></svg>
+            </button>
+          </div>
+          ${playerControls()}
+        </div>
+      `}
+
+      <h1 class="lesson-title">${esc(ep.title)}</h1>
+      <p class="lesson-desc">${esc(ep.desc)}</p>
+
+      <div id="lessonDynamic">${locked ? "" : lessonDynamicHTML(ep)}</div>
+
+      ${locked ? `<div class="action-stack"><button class="btn btn-ghost btn-block" onclick="closeSheet()">${ico('i-chevron-left')} กลับ</button></div>` : ""}
+    </div>`;
+
+  sheet.classList.add("open");
+  document.body.style.overflow = "hidden";
+  sheet.scrollTop = 0;
+
+  if(!locked){
+    setupPlayer(ep);
+    attachTrackDrag();
+    attachHoverShow();
+    updateFullscreenIcon();
+    updateMuteIcon();
+  }
+
+  if(scrollToHW && isWatched(ep)){
+    setTimeout(()=>{
+      const el = document.querySelector(".hw-card");
+      if(el) el.scrollIntoView({ behavior:"smooth", block:"center" });
+    }, 420);
+  }
+}
+
+function closeSheet(){
+  destroyPlayer();
+  currentLessonEpId = null;
+  pendingFile = null;
+  pendingRemoveFile = false;
+  sheet.classList.remove("open");
+  sheet.classList.remove("no-transform");
+  document.body.style.overflow = "";
+  setTimeout(()=>{ sheet.innerHTML = ""; }, 400);
+  render();
+}
+
+function markWatched(id){
+  const ep = FLAT.find(x => x.id === id);
+  if(!ep || state.watched[id]) return;
+  state.watched[id] = Date.now();
+  save();
+  toast(ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)], "i-sparkle");
+  refreshLessonUI(ep);
+  render();
+  // Trigger milestone check + celebration
+  setTimeout(checkMilestones, 800);
+}
+
+async function submitHomework(id){
+  const ep = FLAT.find(x => x.id === id);
+  const ta = document.getElementById("hwText");
+  if(!ta || !ep) return;
+  if(!isWatched(ep)){ toast("ต้องดูวิดีโอจนจบก่อนนะ", "i-lock"); return; }
+
+  const text = ta.value.trim();
+  const existing = state.homework[id] || {};
+  const existingFile = existing.file || null;
+
+  const hasContent = text || pendingFile || (existingFile && !pendingRemoveFile);
+  if(!hasContent){
+    toast("กรุณาพิมพ์คำตอบหรือแนบไฟล์ก่อนนะ", "i-pen");
+    return;
+  }
+
+  const btn = document.getElementById("hwSubmit");
+  const status = document.getElementById("hwUploadStatus");
+  if(btn){ btn.disabled = true; btn.textContent = "กำลังส่ง..."; }
+
+  try{
+    let fileObj = existingFile;
+    if(pendingRemoveFile && !pendingFile) fileObj = null;
+
+    if(pendingFile){
+      if(status){
+        status.className = "hw-upload-status";
+        status.innerHTML = `<div class="spin-mini"></div><div>กำลังอัพโหลด... 0%</div>`;
+      }
+      fileObj = await uploadHomeworkFile(pendingFile, id, (pct) => {
+        if(status){
+          status.innerHTML = `<div class="spin-mini"></div><div>กำลังอัพโหลด... ${pct}%</div>`;
+        }
+      });
+      pendingFile = null;
+    }
+    pendingRemoveFile = false;
+
+    state.homework[id] = { text, file: fileObj, at: Date.now() };
+    save();
+    toast("ส่งการบ้านเรียบร้อย เก่งมาก!", "i-check-circle");
+    refreshLessonUI(ep);
+    render();
+  } catch(err){
+    console.error("Homework submit error:", err);
+    toast("อัพโหลดไม่สำเร็จ กรุณาลองอีกครั้ง", "i-alert");
+    if(status){
+      status.className = "hw-upload-status err";
+      status.innerHTML = `${ico('i-alert')} ${esc(err.message || "อัพโหลดไม่สำเร็จ")}`;
+    }
+    if(btn){
+      btn.disabled = false;
+      btn.innerHTML = existing.at
+        ? ico('i-check-circle') + " อัปเดตคำตอบ"
+        : ico('i-pen') + " ส่งการบ้าน";
+    }
+  }
+}
+
+/* PROFILE ACTIONS */
+function renameUser(){
+  const n = prompt("ชื่อที่ต้องการแสดง:", state.name);
+  if(n && n.trim()){
+    state.name = n.trim().slice(0,24);
+    save(); render();
+    toast("เปลี่ยนชื่อเรียบร้อย", "i-sparkle");
+  }
+}
+function resetAll(){
+  if(confirm("ต้องการรีเซ็ตข้อมูลการเรียนทั้งหมดหรือไม่?")){
+    state = JSON.parse(JSON.stringify(DEFAULTS));
+    state.name = "ผู้เรียน";
+    save();
+    openMonths = new Set();
+    render();
+    toast("รีเซ็ตข้อมูลแล้ว เริ่มต้นใหม่กันเลย!", "i-trash");
+  }
+}
+
+/* INIT */
+normalizeWatched();
+initMilestones();
+render();
+window.addEventListener("beforeunload", save);
 </script>
 </body>
 </html>
-
-
 
