@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>landahouse — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Prompt',sans-serif;background:#eef4ff;color:#4a3226}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  h1{font-size:20px;color:#1e3a8a;margin:6px 0 4px}
+  .sub{font-size:12px;color:#9b8272;margin-bottom:18px}
+  .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(37,99,235,.1);margin-bottom:14px}
+  .card h2{font-size:14px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  .badge{background:#dbeafe;color:#1d4ed8;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-size:11px;color:#9b8272;padding:6px 4px;border-bottom:1px solid #eef4ff}
+  td{padding:8px 4px;border-bottom:1px solid #f4f8ff;vertical-align:middle}
+  .status{font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700}
+  .s-approved{background:#ecfdf5;color:#047857}
+  .s-pending{background:#fffbeb;color:#b45309}
+  .s-rejected{background:#fee2e2;color:#dc2626}
+  .btn{border:none;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:600;
+    cursor:pointer;font-family:inherit;margin-right:4px}
+  .b-ok{background:#10b981;color:#fff}
+  .b-no{background:#fee2e2;color:#dc2626}
+  .b-view{background:#eff6ff;color:#1d4ed8}
+  .empty{text-align:center;padding:28px;color:#b3c0d4;font-size:12.5px}
+  .login{max-width:380px;margin:12vh auto;background:#fff;border-radius:22px;padding:28px;
+    box-shadow:0 20px 60px rgba(37,99,235,.18);text-align:center}
+  .login input{width:100%;padding:12px;border-radius:12px;border:1.5px solid #e2ecff;
+    margin-bottom:10px;font-family:inherit;font-size:13px;outline:none}
+  .login button{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+    color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+  .err{color:#dc2626;font-size:12px;margin-bottom:8px}
+  .note{width:100%;padding:8px;border-radius:9px;border:1.5px solid #e2ecff;
+    font-family:inherit;font-size:12px;margin-top:6px;outline:none}
+  .hw-card{background:#fbfdff;border:1px solid #eef4ff;border-radius:12px;padding:12px;margin-bottom:10px}
+  .hw-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600}
+  .hw-text{font-size:12px;color:#6b4c3b;line-height:1.6;margin:8px 0;white-space:pre-wrap}
+  .hw-meta{font-size:10.5px;color:#9b8272}
+  a{color:#1d4ed8}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+<script>
+const WORKER = "https://landahouse-api.<your-subdomain>.workers.dev"; // ← แก้
+const firebaseConfig = { /* ← วาง config เดียวกับ auth.js */ };
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const app = document.getElementById("app");
+let token = null, profile = null;
+
+function renderLogin(err = "") {
+  app.innerHTML = `
+    <div class="login">
+      <h1 style="margin:0 0 4px">landahouse Admin</h1>
+      <p class="sub">สำหรับผู้จัดเท่านั้น</p>
+      ${err ? `<div class="err">${err}</div>` : ""}
+      <input id="e" type="email" placeholder="อีเมลผู้จัด">
+      <input id="p" type="password" placeholder="รหัสผ่าน">
+      <button onclick="doLogin()">เข้าสู่ระบบ</button>
+    </div>`;
+}
+window.doLogin = async () => {
+  const e = document.getElementById("e").value.trim();
+  const p = document.getElementById("p").value;
+  try {
+    await auth.signInWithEmailAndPassword(e, p);
+  } catch (x) {
+    renderLogin("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+  }
+};
+
+auth.onAuthStateChanged(async (user) => {
+  if (!user) { renderLogin(); return; }
+  token = await user.getIdToken(true);
+  const res = await fetch(`${WORKER}/api/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ idToken: token }),
+  });
+  const r = await res.json();
+  if (!r.ok || r.role !== "admin") {
+    renderLogin("บัญชีนี้ไม่มีสิทธิ์ผู้จัด");
+    await auth.signOut();
+    return;
+  }
+  profile = r;
+  loadDashboard();
+});
+
+async function api(path) {
+  const res = await fetch(`${WORKER}${path}${path.includes("?") ? "&" : "?"}idToken=${token}`);
+  return res.json();
+}
+async function apiPost(path, body) {
+  const res = await fetch(`${WORKER}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...body, idToken: token }),
+  });
+  return res.json();
+}
+
+async function loadDashboard() {
+  app.innerHTML = `
+    <div class="wrap">
+      <h1>landahouse Admin</h1>
+      <p class="sub">ผู้จัด: ${profile.email} · <a href="#" onclick="auth.signOut();return false">ออกจากระบบ</a></p>
+      <div class="card">
+        <h2>👥 ผู้ใช้ <span class="badge" id="uCount">…</span></h2>
+        <div id="users"><div class="empty">กำลังโหลด…</div></div>
+      </div>
+      <div class="card">
+        <h2>📝 การบ้านที่ส่ง <span class="badge" id="hCount">…</span></h2>
+        <div id="homework"><div class="empty">กำลังโหลด…</div></div>
+      </div>
+    </div>`;
+
+  const [u, h] = await Promise.all([
+    api("/api/admin/users"),
+    api("/api/admin/homework"),
+  ]);
+
+  document.getElementById("uCount").textContent = (u.users || []).length;
+  document.getElementById("hCount").textContent = (h.homework || []).length;
+
+  /* ---- Users ---- */
+  const ub = document.getElementById("users");
+  if (!u.ok || !u.users.length) {
+    ub.innerHTML = `<div class="empty">ยังไม่มีผู้ใช้</div>`;
+  } else {
+    ub.innerHTML = `
+      <table>
+        <tr><th>อีเมล</th><th>ชื่อ</th><th>สิทธิ์</th><th>สถานะ</th><th></th></tr>
+        ${u.users.map((x) => `
+          <tr>
+            <td>${x.Email}</td>
+            <td>${x.Name || "-"}</td>
+            <td>${x.Role}</td>
+            <td><span class="status s-${x.Status}">${x.Status}</span></td>
+            <td style="text-align:right;white-space:nowrap">
+              ${x.Status !== "approved" ? `<button class="btn b-ok" onclick="setStatus('${x.Email}','approve')">อนุมัติ</button>` : ""}
+              ${x.Status !== "rejected" ? `<button class="btn b-no" onclick="setStatus('${x.Email}','reject')">ปฏิเสธ</button>` : ""}
+              ${x.Status === "approved" && x.Role !== "admin" ? `<button class="btn b-no" onclick="setStatus('${x.Email}','revoke')">ถอนสิทธิ์</button>` : ""}
+            </td>
+          </tr>`).join("")}
+      </table>`;
+  }
+
+  /* ---- Homework ---- */
+  const hb = document.getElementById("homework");
+  if (!h.ok || !h.homework.length) {
+    hb.innerHTML = `<div class="empty">ยังไม่มีการบ้านส่งเข้ามา</div>`;
+  } else {
+    hb.innerHTML = h.homework.map((x, i) => `
+      <div class="hw-card">
+        <div class="hw-head">
+          <span>${x.Email} · Ep.${x.EpId} ${x.Title || ""}</span>
+          <span class="status s-${x.Status === "reviewed" ? "approved" : "pending"}">${x.Status || "submitted"}</span>
+        </div>
+        <div class="hw-meta">${x.SubmittedAt} ${x.FileUrl ? `· <a href="${x.FileUrl}" target="_blank">ไฟล์แนบ</a>` : ""}</div>
+        <div class="hw-text">${(x.Text || "").replace(/</g, "&lt;")}</div>
+        <input class="note" id="note_${i}" placeholder="บันทึก/คอมเมนต์ให้ผู้เรียน" value="${(x.ReviewNote || "").replace(/"/g, "&quot;")}">
+        <button class="btn b-view" style="margin-top:8px" onclick="markReviewed(${i}, '${x.Email}', '${x.EpId}')">✓ ทำเครื่องหมายว่าตรวจแล้ว</button>
+      </div>`).join("");
+
+    window._hw = h.homework;
+  }
+}
+
+window.setStatus = async (email, action) => {
+  if (!confirm(`ยืนยัน "${action}" สำหรับ ${email} ?`)) return;
+  const r = await apiPost("/api/admin/set-status", { email, action });
+  if (!r.ok) { alert("ล้มเหลว: " + r.error); return; }
+  loadDashboard();
+};
+
+window.markReviewed = async (i, email, epId) => {
+  const note = document.getElementById(`note_${i}`).value.trim();
+  const r = await apiPost("/api/admin/review", { email, epId, status: "reviewed", note });
+  if (!r.ok) { alert("ล้มเหลว: " + r.error); return; }
+  loadDashboard();
+};
+</script>
+</body>
+</html>
