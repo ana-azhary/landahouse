@@ -63,7 +63,7 @@ body.dark .brand b{color:#93c5fd;}
 #guestBanner{display:none;padding:9px 16px;background:linear-gradient(135deg,#fff7ed,#ffedd5);
   border-bottom:1px solid #fed7aa;font-size:11.5px;color:#92400e;
   align-items:center;justify-content:space-between;gap:10px;}
-#guestBanner span{flex:1;font-weight:500;}
+#guestBanner span{flex:1;font-weight:500;display:flex;align-items:center;gap:6px;}
 #guestBanner button{border:none;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;
   padding:6px 12px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;}
 #guestBanner button:active{transform:scale(.95);}
@@ -143,11 +143,7 @@ body.dark .stat .num{color:#93c5fd;}
   box-shadow:0 8px 20px rgba(245,158,11,.3);}
 .btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff;
   box-shadow:0 8px 20px rgba(16,185,129,.3);}
-.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;
-  box-shadow:0 8px 20px rgba(239,68,68,.3);}
-.btn-disabled{background:#eef2f8;color:#b3c0d4;cursor:not-allowed;box-shadow:none;}
 .btn-block{width:100%;}
-.btn-sm{padding:8px 12px;font-size:11.5px;border-radius:10px;}
 .step-num{width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue-700);
   display:inline-grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;}
 
@@ -219,7 +215,6 @@ body.dark .ep.locked{background:#0f172a;}
   transform:translateY(100%);transition:transform .36s cubic-bezier(.4,0,.2,1);
   overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;}
 .sheet.open{transform:translateY(0);}
-.sheet.no-transform{transform:none !important;}
 .sheet-head{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;
   padding:14px 16px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);}
@@ -252,7 +247,6 @@ body.dark .sheet-head{background:rgba(15,23,42,.9);}
 .v-loading .spinner{width:28px;height:28px;stroke:#93c5fd;fill:none;stroke-width:2.5;
   stroke-linecap:round;stroke-dasharray:42;stroke-dashoffset:12;animation:spin 1s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.v-loading a{color:#93c5fd;font-weight:600;text-decoration:underline;}
 .buffering-indicator{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);
   display:flex;align-items:center;justify-content:center;z-index:20;
@@ -286,7 +280,7 @@ body.dark .sheet-head{background:rgba(15,23,42,.9);}
 .center-play.hidden{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.85);}
 .shot-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:25;}
 .shot-flash.show{animation:shotFlash .45s ease-out;}
-@keyframes shotFlash{0%{opacity:0;}20%{opacity:.55;}100%{opacity:0;}}
+@keyframes shotFlash{0%{opacity:0;}20%{opacity:.6;}100%{opacity:0;}}
 .vbar{position:absolute;left:0;right:0;bottom:0;z-index:20;
   background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 42%,
     rgba(0,0,0,.38) 72%,transparent 100%);
@@ -339,7 +333,6 @@ body.dark .sheet-head{background:rgba(15,23,42,.9);}
   background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100);
   display:inline-flex;align-items:center;gap:5px;}
 .chip svg{width:11px;height:11px;stroke-width:2.2;}
-.chip.gold{background:#fffbeb;color:#b45309;border-color:#fde68a;}
 .chip.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
 
 .hw-card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);
@@ -375,14 +368,10 @@ body.dark .hw-file-info{background:#172554;border-color:#1e3a8a;}
   overflow:hidden;text-overflow:ellipsis;}
 .hw-file-info .fi-name a{color:inherit;text-decoration:none;}
 .hw-file-info .fi-size{font-size:10.5px;color:var(--brown-3);margin-top:1px;}
-.hw-file-remove{width:28px;height:28px;border-radius:8px;border:none;background:#fee2e2;
-  color:#dc2626;display:grid;place-items:center;cursor:pointer;flex-shrink:0;}
-.hw-file-remove svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
 .hw-upload-status{display:flex;align-items:center;gap:6px;font-size:11.5px;margin-top:8px;}
 .hw-upload-status:empty{display:none;}
 .hw-upload-status .spin-mini{width:14px;height:14px;border:2px solid #dbeafe;
   border-top-color:var(--blue-600);border-radius:50%;animation:spin .8s linear infinite;}
-.hw-hint{font-size:11.5px;color:var(--brown-3);margin-top:10px;text-align:center;}
 .hw-status{display:flex;align-items:center;gap:7px;font-size:11.5px;
   color:var(--green);font-weight:500;margin-top:10px;}
 .hw-status svg{width:14px;height:14px;stroke-width:2.2;}
@@ -407,20 +396,110 @@ body.dark .hw-file-info{background:#172554;border-color:#1e3a8a;}
 .hw-empty .empty-ico svg{width:56px;height:56px;stroke-width:1.4;}
 .hw-empty p{margin:0;font-size:13px;line-height:1.7;}
 
-.prog-hero{background:linear-gradient(135deg,#ffffff,#f2f8ff);border-radius:26px;
-  padding:22px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--blue-100);}
-body.dark .prog-hero{background:linear-gradient(135deg,#1e293b,#172554);}
-.ring-wrap{position:relative;width:150px;height:150px;margin:0 auto;}
-.ring-wrap svg{transform:rotate(-90deg);}
-.ring-bg{fill:none;stroke:#e6efff;stroke-width:11;}
-body.dark .ring-bg{stroke:#0f172a;}
-.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;
-  transition:stroke-dashoffset 1.4s cubic-bezier(.34,1.3,.64,1);}
-.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;}
-.ring-center .pct{font-size:30px;font-weight:700;color:var(--blue-700);line-height:1;}
-body.dark .ring-center .pct{color:#93c5fd;}
-.ring-center .lbl{font-size:11px;color:var(--brown-3);margin-top:4px;}
+/* ============ NEW: LEVEL HERO ============ */
+.level-hero{display:flex;align-items:center;gap:14px;padding:20px;
+  background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 45%,#dc2626 100%);
+  border-radius:22px;color:#fff;box-shadow:0 14px 30px rgba(245,158,11,.35);
+  position:relative;overflow:hidden;}
+.level-hero::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;
+  background:rgba(255,255,255,.18);top:-70px;right:-50px;}
+.level-hero::before{content:'';position:absolute;width:80px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,.12);bottom:-40px;left:20px;}
+.level-badge{width:64px;height:64px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.55);
+  display:grid;place-items:center;position:relative;z-index:1;}
+.level-badge svg{width:30px;height:30px;color:#fff;stroke-width:2.2;}
+.level-info{flex:1;min-width:0;position:relative;z-index:1;}
+.level-row{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;}
+.level-num{font-size:22px;font-weight:700;}
+.level-name{font-size:12px;opacity:.9;font-weight:500;}
+.level-xp{font-size:10.5px;opacity:.92;display:flex;justify-content:space-between;margin-bottom:6px;
+  gap:6px;}
+.level-xp .maxed{font-weight:700;color:#fef3c7;}
+.level-bar{height:6px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;}
+.level-bar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#fef3c7,#fff);transition:width .8s cubic-bezier(.34,1.3,.64,1);}
+
+/* ============ NEW: STREAK CARD ============ */
+.streak-card{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-top:12px;
+  background:linear-gradient(135deg,#fffbeb,#ffedd5);border:1px solid #fed7aa;
+  border-radius:20px;box-shadow:0 8px 20px rgba(245,158,11,.15);}
+body.dark .streak-card{background:linear-gradient(135deg,#1e293b,#78350f);border-color:#92400e;}
+.streak-flame{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#f97316,#dc2626);
+  display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 12px rgba(245,158,11,.4);}
+.streak-flame svg{width:26px;height:26px;color:#fff;stroke-width:2.2;}
+.streak-info{flex:1;min-width:0;}
+.streak-num{font-size:26px;font-weight:700;color:#b45309;line-height:1;}
+body.dark .streak-num{color:#fbbf24;}
+.streak-lbl{font-size:11px;color:#92400e;margin-top:3px;}
+body.dark .streak-lbl{color:#fcd34d;}
+.streak-best{text-align:right;flex-shrink:0;}
+.best-lbl{font-size:10px;color:var(--brown-3);}
+.best-num{font-size:13px;font-weight:700;color:var(--brown);margin-top:2px;}
+
+/* ============ NEW: HEATMAP ============ */
+.heatmap-wrap{overflow-x:auto;padding:6px 0;-webkit-overflow-scrolling:touch;}
+.heatmap{display:inline-flex;gap:3px;min-width:100%;}
+.heat-week{display:flex;flex-direction:column;gap:3px;}
+.heat-cell{width:14px;height:14px;border-radius:3px;background:#eef4ff;transition:.2s;flex-shrink:0;}
+body.dark .heat-cell{background:#0f172a;}
+.heat-cell.lv0{background:#eef4ff;}
+body.dark .heat-cell.lv0{background:#0f172a;}
+.heat-cell.lv1{background:#dbeafe;}
+body.dark .heat-cell.lv1{background:#1e3a8a;}
+.heat-cell.lv2{background:#93c5fd;}
+body.dark .heat-cell.lv2{background:#3b82f6;}
+.heat-cell.lv3{background:#3b82f6;}
+.heat-cell.lv4{background:#1d4ed8;}
+.heat-cell.today{box-shadow:0 0 0 2px #10b981;}
+.heat-cell.future{background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 2px,#e8eef5 2px,#e8eef5 4px);}
+.heat-legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;
+  font-size:10px;color:var(--brown-3);margin-top:8px;}
+.heat-legend .heat-cell{width:11px;height:11px;}
+
+/* ============ NEW: BADGES ============ */
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.badge-card{background:var(--card);border-radius:16px;padding:14px 8px;text-align:center;
+  box-shadow:var(--shadow);border:2px solid transparent;opacity:.45;transition:.3s;
+  position:relative;overflow:hidden;}
+.badge-card.on{opacity:1;border-color:#fde68a;background:linear-gradient(135deg,#fffdf5,#fffbeb);}
+body.dark .badge-card.on{background:linear-gradient(135deg,#1e293b,#78350f);border-color:#92400e;}
+.badge-icon{width:38px;height:38px;margin:0 auto 6px;border-radius:12px;display:grid;place-items:center;
+  background:var(--blue-50);}
+body.dark .badge-icon{background:#172554;}
+.badge-card.on .badge-icon{background:linear-gradient(135deg,#fbbf24,#f59e0b);
+  box-shadow:0 4px 10px rgba(245,158,11,.35);}
+.badge-icon svg{width:20px;height:20px;color:#7c8ba3;stroke-width:2;}
+.badge-card.on .badge-icon svg{color:#fff;}
+.badge-label{font-size:10.5px;font-weight:600;color:var(--brown-3);line-height:1.25;}
+.badge-card.on .badge-label{color:#b45309;}
+body.dark .badge-card.on .badge-label{color:#fbbf24;}
+
+/* ============ NEW: PERSONAL BESTS ============ */
+.bests-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.best-card{background:var(--card);border-radius:16px;padding:14px;text-align:center;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);}
+body.dark .best-card{border-color:rgba(148,163,184,.12);}
+.best-ico{width:32px;height:32px;margin:0 auto 6px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);}
+body.dark .best-ico{background:linear-gradient(135deg,#1e3a8a,#172554);}
+.best-ico svg{width:16px;height:16px;color:var(--blue-600);}
+.best-val{font-size:20px;font-weight:700;color:var(--blue-700);line-height:1;}
+body.dark .best-val{color:#93c5fd;}
+.best-cap{font-size:10.5px;color:var(--brown-3);margin-top:4px;line-height:1.3;}
+
+/* ============ NEW: MILESTONE TEASER ============ */
+.milestone-teaser{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:12px;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;
+  border-radius:16px;}
+body.dark .milestone-teaser{background:linear-gradient(135deg,#172554,#1e3a8a);border-color:#1e3a8a;}
+.mt-icon{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;flex-shrink:0;}
+body.dark .mt-icon{background:#1e293b;}
+.mt-icon svg{width:20px;height:20px;color:var(--blue-600);}
+.mt-info{flex:1;min-width:0;}
+.mt-info b{font-size:12.5px;font-weight:600;color:var(--brown);display:block;}
+.mt-info span{font-size:11px;color:var(--brown-3);display:block;margin-top:2px;}
+
 .month-prog{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;
   padding:13px 14px;box-shadow:var(--shadow);margin-bottom:9px;}
 .month-prog .mp-num{width:34px;height:34px;border-radius:11px;flex-shrink:0;display:grid;
@@ -433,16 +512,6 @@ body.dark .ring-center .pct{color:#93c5fd;}
 body.dark .mp-bar{background:#0f172a;}
 .mp-bar i{display:block;height:100%;border-radius:99px;
   background:linear-gradient(90deg,#60a5fa,#1d4ed8);transition:width .8s cubic-bezier(.34,1.3,.64,1);}
-.achieve{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;}
-.ach{background:var(--card);border-radius:16px;padding:13px 6px;text-align:center;
-  box-shadow:var(--shadow);opacity:.35;transition:.3s;border:1px solid #fff;position:relative;overflow:hidden;}
-body.dark .ach{border-color:rgba(148,163,184,.12);}
-.ach.on{opacity:1;border-color:#fde68a;background:linear-gradient(135deg,#fffdf5,#fffbeb);}
-body.dark .ach.on{background:linear-gradient(135deg,#1e293b,#78350f);}
-.ach .em{display:block;height:22px;}
-.ach .em svg{width:22px;height:22px;color:#7c8ba3;stroke-width:1.9;margin:0 auto;}
-.ach.on .em svg{color:#f59e0b;}
-.ach .nm{font-size:9.5px;color:var(--brown-3);margin-top:5px;display:block;line-height:1.3;}
 
 .chart-card{background:var(--card);border-radius:18px;padding:14px;
   box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);margin-bottom:12px;}
@@ -479,31 +548,10 @@ body.dark .daily-bar-count{color:#93c5fd;}
 .weekly-bar.today{background:linear-gradient(180deg,#34d399,#059669);box-shadow:0 0 12px rgba(16,185,129,.5);}
 .weekly-bar.empty{background:#e2e8f0;}
 body.dark .weekly-bar.empty{background:#334155;}
-.weekly-bar.future{background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 3px,#e8eef5 3px,#e8eef5 6px);
-  border:1px dashed #e2e8f0;animation:none;}
 .weekly-bar-count{position:absolute;top:-17px;left:50%;transform:translateX(-50%);
   font-size:9.5px;font-weight:700;color:#3b82f6;font-variant-numeric:tabular-nums;line-height:1;}
 .weekly-bar.today .weekly-bar-count{color:#059669;}
 .weekly-bar-label{font-size:8px;color:#9b8272;margin-top:4px;white-space:nowrap;font-weight:500;line-height:1;}
-.goal-card{background:linear-gradient(135deg,#ffffff,#f4f9ff);border-radius:20px;
-  padding:16px;box-shadow:var(--shadow);border:1px solid var(--blue-100);
-  display:flex;align-items:center;gap:16px;margin-top:12px;}
-body.dark .goal-card{background:linear-gradient(135deg,#1e293b,#172554);}
-.goal-ring{width:68px;height:68px;position:relative;flex-shrink:0;}
-.goal-ring svg{transform:rotate(-90deg);display:block;}
-.goal-ring .bg{fill:none;stroke:#e6efff;stroke-width:6;}
-body.dark .goal-ring .bg{stroke:#0f172a;}
-.goal-ring .fg{fill:none;stroke:url(#ringGrad);stroke-width:6;stroke-linecap:round;
-  transition:stroke-dashoffset 1.2s cubic-bezier(.34,1.3,.64,1);}
-.goal-ring .pct{position:absolute;inset:0;display:grid;place-items:center;
-  font-size:13px;font-weight:700;color:var(--blue-700);}
-body.dark .goal-ring .pct{color:#93c5fd;}
-.goal-info{flex:1;min-width:0;}
-.goal-info h3{font-size:13px;font-weight:600;color:var(--brown);margin:0 0 4px;
-  display:flex;align-items:center;gap:6px;}
-.goal-info h3 svg{width:15px;height:15px;color:var(--blue-600);stroke-width:2;}
-.goal-info p{font-size:11.5px;color:var(--brown-3);margin:0;line-height:1.6;}
-.goal-info .goal-done{color:var(--green);font-weight:600;}
 
 .profile-card{background:linear-gradient(135deg,#3b82f6,#1d4ed8 65%,#1e3a8a);
   border-radius:26px;padding:26px 20px;text-align:center;color:#fff;
@@ -565,6 +613,11 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
   stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 ::-webkit-scrollbar{width:0;height:0;}
 
+.bookmark-btn{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg);color:var(--brown-3);display:grid;place-items:center;cursor:pointer;flex-shrink:0;}
+.bookmark-btn.on{color:#f59e0b;background:#fffbeb;border-color:#fde68a;}
+.bookmark-btn svg{width:16px;height:16px;stroke-width:2;}
+
 /* ============ AUTH OVERLAY ============ */
 #lhOverlay{position:fixed;inset:0;z-index:900;display:flex;align-items:center;
   justify-content:center;padding:22px;
@@ -592,16 +645,18 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
 .lh-btn{width:100%;padding:14px;border:none;border-radius:14px;cursor:pointer;
   font-family:inherit;font-size:14px;font-weight:700;color:#fff;
   background:linear-gradient(135deg,#3b82f6,#1d4ed8);
-  box-shadow:0 10px 24px rgba(37,99,235,.32);transition:.18s;}
+  box-shadow:0 10px 24px rgba(37,99,235,.32);transition:.18s;
+  display:flex;align-items:center;justify-content:center;gap:7px;}
 .lh-btn:active{transform:scale(.97);}
 .lh-btn:disabled{opacity:.6;cursor:not-allowed;}
 .lh-btn.ghost{background:none;color:#9b8272;box-shadow:none;font-weight:500;
   font-size:12.5px;padding:10px;margin-top:8px;}
-.lh-btn.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);box-shadow:0 10px 24px rgba(245,158,11,.32);}
 .lh-err{font-size:12px;color:#dc2626;background:#fee2e2;border-radius:11px;
   padding:9px 12px;margin-bottom:10px;display:none;text-align:left;line-height:1.5;}
 .lh-pend{text-align:center;padding:8px 0;}
-.lh-pend .em{font-size:46px;display:block;margin-bottom:10px;}
+.lh-pend .em{width:60px;height:60px;margin:0 auto 10px;border-radius:18px;
+  background:#fef3c7;display:grid;place-items:center;color:#b45309;}
+.lh-pend .em svg{width:32px;height:32px;stroke-width:2;}
 .lh-pend h3{font-size:16px;color:#4a3226;margin:0 0 8px;}
 .lh-pend p{font-size:12.5px;color:#9b8272;line-height:1.7;margin:0 0 16px;}
 .lh-loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0;}
@@ -636,7 +691,6 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
   box-shadow:0 8px 20px rgba(16,185,129,.35);}
 .dm-reload{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;
   box-shadow:0 8px 20px rgba(37,99,235,.35);}
-.dm-retry{background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100);}
 .dm-report-head{display:flex;justify-content:space-between;align-items:center;
   margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e5e7eb;}
 .dm-report-head span{font-size:12px;font-weight:600;color:var(--brown);}
@@ -651,123 +705,25 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
   -webkit-user-select:text;user-select:text;margin:0;}
 #dmReport::-webkit-scrollbar{width:8px;height:8px;}
 #dmReport::-webkit-scrollbar-thumb{background:#334155;border-radius:4px;}
-#dmReport::-webkit-scrollbar-track{background:#1e293b;}
 .dm-tip{font-size:11px;color:var(--brown-3);margin-top:12px;line-height:1.6;
   background:#f8fafc;padding:11px 13px;border-radius:11px;border:1px solid #e2e8f0;}
 .dm-tip b{color:var(--brown);}
 
-/* ============ ADMIN ============ */
-.admin-head{background:linear-gradient(135deg,#1e293b,#0f172a);border-radius:26px;
-  padding:22px 20px;color:#fff;box-shadow:0 16px 34px rgba(15,23,42,.4);
-  position:relative;overflow:hidden;}
-.admin-head::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;
-  background:rgba(245,158,11,.15);top:-90px;right:-60px;}
-.admin-head .badge{display:inline-flex;align-items:center;gap:6px;
-  background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.4);
-  padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:600;color:#fbbf24;
-  position:relative;z-index:1;}
-.admin-head h1{font-size:20px;margin:12px 0 4px;font-weight:600;position:relative;z-index:1;}
-.admin-head p{margin:0;font-size:12px;color:rgba(255,255,255,.7);position:relative;z-index:1;}
-.admin-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:14px 0;
-  background:var(--card);border-radius:14px;box-shadow:var(--shadow);}
-.admin-tab{flex-shrink:0;padding:9px 14px;border:none;border-radius:11px;background:none;
-  font-family:inherit;font-size:12px;font-weight:600;color:var(--brown-3);cursor:pointer;
-  transition:.2s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
-.admin-tab svg{width:14px;height:14px;}
-.admin-tab.on{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;
-  box-shadow:0 4px 12px rgba(37,99,235,.3);}
-.admin-stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
-.admin-stat{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);
-  border-left:4px solid var(--blue-500);}
-.admin-stat.pending{border-left-color:#f59e0b;}
-.admin-stat.success{border-left-color:#10b981;}
-.admin-stat.danger{border-left-color:#ef4444;}
-.admin-stat .as-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
-  background:var(--blue-50);color:var(--blue-600);margin-bottom:8px;}
-.admin-stat.pending .as-ico{background:#fffbeb;color:#b45309;}
-.admin-stat.success .as-ico{background:#ecfdf5;color:#047857;}
-.admin-stat.danger .as-ico{background:#fef2f2;color:#dc2626;}
-.admin-stat .as-ico svg{width:17px;height:17px;}
-.admin-stat .as-num{font-size:22px;font-weight:700;color:var(--brown);line-height:1;}
-.admin-stat .as-lbl{font-size:11px;color:var(--brown-3);margin-top:4px;}
-.admin-user{background:var(--card);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);
-  margin-bottom:9px;display:flex;align-items:center;gap:12px;}
-.admin-user .au-av{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:grid;
-  place-items:center;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:var(--blue-700);
-  font-size:14px;font-weight:700;}
-.admin-user .au-info{flex:1;min-width:0;}
-.admin-user .au-info b{display:block;font-size:13px;font-weight:600;color:var(--brown);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.admin-user .au-info small{font-size:11px;color:var(--brown-3);display:block;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
-.au-status{font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;
-  white-space:nowrap;flex-shrink:0;}
-.au-status.approved{background:#ecfdf5;color:#047857;}
-.au-status.pending{background:#fffbeb;color:#b45309;}
-.au-status.rejected{background:#fef2f2;color:#dc2626;}
-.au-status.admin{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;}
-.au-actions{display:flex;gap:5px;flex-shrink:0;}
-.au-btn{width:30px;height:30px;border-radius:9px;border:none;cursor:pointer;
-  display:grid;place-items:center;transition:.15s;}
-.au-btn:active{transform:scale(.92);}
-.au-btn.approve{background:#ecfdf5;color:#047857;}
-.au-btn.reject{background:#fef2f2;color:#dc2626;}
-.au-btn svg{width:15px;height:15px;stroke-width:2.2;}
-.admin-filter{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;padding:2px;}
-.admin-filter button{padding:7px 13px;border:1px solid var(--line);border-radius:99px;
-  background:var(--card);font-family:inherit;font-size:11.5px;font-weight:500;
-  color:var(--brown-3);cursor:pointer;white-space:nowrap;transition:.15s;}
-.admin-filter button.on{background:var(--blue-600);color:#fff;border-color:var(--blue-600);}
-.admin-hw{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);
-  margin-bottom:10px;border-left:4px solid #f59e0b;}
-.admin-hw.reviewed{border-left-color:#10b981;}
-.admin-hw .ah-head{display:flex;justify-content:space-between;align-items:flex-start;
-  gap:10px;margin-bottom:8px;}
-.admin-hw .ah-head b{font-size:13px;font-weight:600;color:var(--brown);}
-.admin-hw .ah-head small{font-size:11px;color:var(--brown-3);display:block;margin-top:2px;}
-.admin-hw .ah-body{font-size:12px;line-height:1.6;color:var(--brown-2);
-  background:var(--blue-50);border-radius:10px;padding:10px 11px;margin-bottom:8px;}
-.admin-hw .ah-file{font-size:11px;color:var(--blue-700);margin-bottom:8px;}
-.admin-hw .ah-file a{color:var(--blue-700);text-decoration:underline;}
-.admin-hw .ah-review{background:#ecfdf5;border-radius:10px;padding:9px 11px;
-  font-size:11.5px;color:#047857;margin-top:8px;}
-.admin-hw .ah-review b{display:block;margin-bottom:3px;font-size:10.5px;}
-.admin-hw .ah-review-input{margin-top:8px;display:flex;gap:6px;}
-.admin-hw .ah-review-input input{flex:1;padding:8px 11px;border-radius:9px;
-  border:1.5px solid var(--line);font-family:inherit;font-size:11.5px;
-  background:var(--bg);color:var(--brown);outline:none;}
-.admin-hw .ah-review-input input:focus{border-color:var(--blue-400);}
-.admin-hw .ah-review-input button{padding:8px 14px;border:none;border-radius:9px;
-  background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-family:inherit;
-  font-size:11.5px;font-weight:700;cursor:pointer;}
-.admin-empty{text-align:center;padding:40px 20px;color:var(--brown-3);font-size:12.5px;line-height:1.7;}
-.admin-empty svg{width:48px;height:48px;color:#c9d6e8;stroke-width:1.4;margin-bottom:10px;}
-.admin-note{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;
-  border-radius:14px;padding:12px 14px;font-size:11.5px;color:#92400e;line-height:1.6;
-  margin-bottom:12px;}
-.admin-note b{color:#78350f;}
-.note-editor{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);
-  margin-top:6px;}
-.note-editor textarea{width:100%;min-height:100px;resize:vertical;border-radius:12px;
-  border:1.5px solid var(--line);padding:11px 12px;font-family:inherit;font-size:12.5px;
-  color:var(--brown);background:var(--bg);line-height:1.6;outline:none;}
-.note-editor textarea:focus{border-color:var(--blue-400);box-shadow:0 0 0 4px rgba(59,130,246,.1);}
-.bookmark-btn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:9px;
-  background:rgba(255,255,255,.9);border:none;display:grid;place-items:center;cursor:pointer;
-  color:#9b8272;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.1);}
-.bookmark-btn.on{color:#f59e0b;background:#fffbeb;}
-.bookmark-btn svg{width:16px;height:16px;stroke-width:2;}
 .search-bar{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;
   padding:10px 14px;box-shadow:var(--shadow);margin-bottom:12px;}
 .search-bar svg{width:17px;height:17px;color:var(--brown-3);}
 .search-bar input{flex:1;border:none;background:none;font-family:inherit;font-size:13px;
   color:var(--brown);outline:none;}
 .search-bar input::placeholder{color:var(--brown-3);}
+.note-editor{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);}
+.note-editor textarea{width:100%;min-height:90px;resize:vertical;border-radius:12px;
+  border:1.5px solid var(--line);padding:11px 12px;font-family:inherit;font-size:12.5px;
+  color:var(--brown);background:var(--bg);line-height:1.6;outline:none;}
+.note-editor textarea:focus{border-color:var(--blue-400);box-shadow:0 0 0 4px rgba(59,130,246,.1);}
 </style>
 </head>
 <body class="lh-locked">
 
-<!-- SVG SPRITE -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
   <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
@@ -789,7 +745,6 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
 <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3s5 5 5 9a5 5 0 0 1-10 0c0-1.6.8-3 1.6-4 .3 1.5 1.3 2.2 2.2 2.2.8-2.4 1.2-5.2 1.2-7.2z"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 3"/><path d="M17 5h3a3 3 0 0 1-3 3"/><path d="M12 14v4"/><path d="M8.5 20.5h7"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4z"/><path d="M14.5 6.5 17.5 9.5"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20h4"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6 7v13a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 20V7"/></symbol>
 <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -799,11 +754,9 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
 <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M12 10c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 12c0-2.5 1.8-4.5 4.5-4.5 0 2.5-1.8 4.5-4.5 4.5z"/></symbol>
 <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 8 4 3 5-6 5 6 4-3-2 11H5L3 8z"/></symbol>
 <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10 5-3v10l-5-3"/></symbol>
-<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5l2.8 2.8M15.7 15.7l2.8 2.8M18.5 5.5l-2.8 2.8M8.3 15.7l-2.8 2.8"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
 <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 17h6"/><path d="M10 20h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.1 1.4 1.3 2.4h5c.2-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
-<symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="m8 3 4 4 4-4"/></symbol>
 <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M2.5 9 12 4l9.5 5L12 14 2.5 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M21.5 9v6"/></symbol>
 <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.6a7.6 7.6 0 0 0 0-5.2l2-1.5-2-3.4-2.4 1a7.6 7.6 0 0 0-4.5-2.6L12 1h-4l-.5 2.9a7.6 7.6 0 0 0-4.5 2.6l-2.4-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 5.2l-2 1.5 2 3.4 2.4-1a7.6 7.6 0 0 0 4.5 2.6L8 23h4l.5-2.9a7.6 7.6 0 0 0 4.5-2.6l2.4 1 2-3.4-2-1.5z"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></symbol>
@@ -827,10 +780,7 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
 <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21V3z"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5c0-3.8 3-6.2 6.5-6.2s6.5 2.4 6.5 6.2"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.8 0 5 1.8 5 4.8"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
 <symbol id="i-house-fill" viewBox="0 0 32 32">
   <defs><linearGradient id="houseGrad" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/>
@@ -840,18 +790,17 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
 </symbol>
 </svg>
 
-<!-- APP -->
 <div class="app">
   <header class="appbar">
     <div class="logo"><svg viewBox="0 0 32 32"><use href="#i-house-fill"/></svg></div>
     <div class="brand"><b>landahouse</b><span>English Course · 6 เดือน</span></div>
     <div class="spacer"></div>
-    <div class="streak-chip" id="streakChip"><svg><use href="#i-fire"/></svg><span id="streakTxt">3</span> วัน</div>
+    <div class="streak-chip" id="streakChip"><svg><use href="#i-fire"/></svg><span id="streakTxt">0</span> วัน</div>
     <button class="logout-btn" onclick="lhSignOut()" title="ออกจากระบบ"><svg class="ico"><use href="#i-logout"/></svg></button>
   </header>
 
   <div id="guestBanner">
-    <span>🔓 โหมดทดลอง — ข้อมูลจะไม่ถูกบันทึกขึ้น Sheet</span>
+    <span><svg class="ico"><use href="#i-lock"/></svg> โหมดทดลอง — ข้อมูลจะไม่ถูกบันทึกขึ้น Sheet</span>
     <button onclick="lhExitGuest()">เข้าสู่ระบบ</button>
   </div>
 
@@ -868,7 +817,6 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
 
 <div class="sheet" id="sheet"></div>
 
-<!-- AUTH OVERLAY -->
 <div id="lhOverlay">
   <div class="lh-card" id="lhCard">
     <div class="lh-loading">
@@ -879,7 +827,6 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
   </div>
 </div>
 
-<!-- DEBUG MODAL -->
 <div id="debugModal">
   <div class="dm-card">
     <div class="dm-head">
@@ -899,7 +846,7 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
         </button>
       </div>
       <div class="dm-report-head">
-        <span>📋 Debug Report</span>
+        <span>Debug Report</span>
         <button class="dm-copy" onclick="dmCopy()">
           <svg><use href="#i-copy"/></svg>
           <span id="dmCopyText">คัดลอก</span>
@@ -914,7 +861,6 @@ body.dark .nav-item.active .nav-ico{background:#172554;}
   </div>
 </div>
 
-<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
@@ -970,41 +916,26 @@ const LH_DEBUG = {
     L.push("─── CONFIG ───");
     try{
       L.push("projectId:   " + (FIREBASE_CONFIG?.projectId || "MISSING"));
-      L.push("apiKey:      " + (FIREBASE_CONFIG?.apiKey ? String(FIREBASE_CONFIG.apiKey).slice(0,15) + "..." : "MISSING"));
       L.push("authDomain:  " + (FIREBASE_CONFIG?.authDomain || "MISSING"));
-      L.push("appId:       " + (FIREBASE_CONFIG?.appId ? String(FIREBASE_CONFIG.appId).slice(0,20) + "..." : "MISSING"));
     } catch(e) { L.push("config error: " + e.message); }
     L.push("worker:      " + (typeof WORKER_URL !== "undefined" ? WORKER_URL : "MISSING"));
     L.push("");
     L.push("─── SDK CHECK ───");
-    L.push("firebase:    " + (typeof firebase !== "undefined" ? "✅ loaded" : "❌ NOT loaded"));
-    L.push("firebase.auth: " + (typeof firebase !== "undefined" && firebase.auth ? "✅" : "❌"));
+    L.push("firebase:    " + (typeof firebase !== "undefined" ? "loaded" : "NOT loaded"));
+    L.push("firebase.auth: " + (typeof firebase !== "undefined" && firebase.auth ? "ok" : "no"));
     L.push("");
     L.push("─── AUTH STATE ───");
     try{
-      L.push("currentUser: " + (lhAuth?.currentUser ? lhAuth.currentUser.email + " (uid: " + lhAuth.currentUser.uid.slice(0,8) + "...)" : "null"));
+      L.push("currentUser: " + (lhAuth?.currentUser ? lhAuth.currentUser.email : "null"));
     } catch(e) { L.push("currentUser: ERROR " + e.message); }
     L.push("LH.ready:    " + LH.ready);
     L.push("LH.guest:    " + (LH.guest ? "true" : "false"));
-    L.push("LH.profile:  " + JSON.stringify(LH.profile || null));
     L.push("");
     L.push("─── AUTH EVENTS (last " + this.authEvents.length + ") ───");
     this.authEvents.slice(-15).forEach(a => L.push(`[${new Date(a.t).toISOString().slice(11,19)}] ${a.e}`));
     L.push("");
-    L.push("─── NETWORK (last " + this.network.length + ") ───");
-    this.network.slice(-20).forEach(n => {
-      const time = new Date(n.t).toISOString().slice(11,19);
-      L.push(`[${time}] ${String(n.status).padEnd(5)} ${String(n.ms).padStart(5)}ms ${n.url}`);
-    });
-    L.push("");
     L.push("─── ERRORS (" + this.errors.length + ") ───");
     this.errors.slice(-20).forEach(e => L.push(e));
-    L.push("");
-    L.push("─── LOGS (last 40) ───");
-    this.logs.slice(-40).forEach(l => {
-      const time = new Date(l.t).toISOString().slice(11,19);
-      L.push(`[${time}][${l.type}] ${l.msg}${l.data ? " → " + l.data : ""}`);
-    });
     L.push("");
     L.push("═══════════════════════════════════════════════");
     L.push("END OF REPORT · landahouse");
@@ -1101,14 +1032,43 @@ COURSE.forEach(m => {
 });
 const AVAILABLE = FLAT.filter(e => !e.soon);
 const TOTAL = AVAILABLE.length;
+const UNLOCK_PCT = 0.9;  // ต้องดูถึง 90%
 
 const ENCOURAGE = [
-  "เก่งมาก! ทุกบทที่เรียนจบ คือก้าวที่มั่นคงขึ้นอีกก้าว 💪",
-  "สุดยอดเลย! ความสม่ำเสมอคือความลับของคนเก่ง ✨",
-  "เยี่ยม! คุณกำลังทำได้ดีกว่าที่คิดไว้อีกนะ 🌟",
-  "ดีมาก! เรียนวันละนิด ก็ใกล้เป้าหมายขึ้นทุกวัน 🚀",
-  "สำเร็จอีกบท! อย่าลืมส่งการบ้านด้วยนะ 📝",
-  "เก่งจริง ๆ! ภาษาอังกฤษไม่ยาก ถ้าเราไม่หยุด 🏆"
+  "เก่งมาก! ทุกบทที่เรียนจบ คือก้าวที่มั่นคงขึ้นอีกก้าว",
+  "สุดยอดเลย! ความสม่ำเสมอคือความลับของคนเก่ง",
+  "เยี่ยม! คุณกำลังทำได้ดีกว่าที่คิดไว้อีกนะ",
+  "ดีมาก! เรียนวันละนิด ก็ใกล้เป้าหมายขึ้นทุกวัน",
+  "สำเร็จอีกบท! อย่าลืมส่งการบ้านด้วยนะ",
+  "เก่งจริง ๆ! ภาษาอังกฤษไม่ยาก ถ้าเราไม่หยุด"
+];
+
+/* ============================================================
+   LEVEL SYSTEM
+   ============================================================ */
+const LEVELS = [
+  { lv:1, min:0,    name:"Seedling",   icon:"i-sprout" },
+  { lv:2, min:50,   name:"Sprout",     icon:"i-sprout" },
+  { lv:3, min:150,  name:"Growing",    icon:"i-star"   },
+  { lv:4, min:300,  name:"Blooming",   icon:"i-star"   },
+  { lv:5, min:500,  name:"Skilled",    icon:"i-bolt"   },
+  { lv:6, min:800,  name:"Expert",     icon:"i-crown"  },
+  { lv:7, min:1200, name:"Master",     icon:"i-crown"  }
+];
+
+const BADGES = [
+  { id:"first",   icon:"i-sprout",   label:"ก้าวแรก",       cond: () => watchedCount() >= 1 },
+  { id:"five",    icon:"i-star",     label:"5 บท",          cond: () => watchedCount() >= 5 },
+  { id:"ten",     icon:"i-star",     label:"10 บท",         cond: () => watchedCount() >= 10 },
+  { id:"twenty",  icon:"i-bolt",     label:"20 บท",         cond: () => watchedCount() >= 20 },
+  { id:"fifty",   icon:"i-trophy",   label:"50 บท",         cond: () => watchedCount() >= 50 },
+  { id:"all",     icon:"i-crown",    label:"จบคอร์ส",       cond: () => watchedCount() >= TOTAL },
+  { id:"hw1",     icon:"i-pen",      label:"ส่งครั้งแรก",   cond: () => submittedHomework().length >= 1 },
+  { id:"hw10",    icon:"i-pen",      label:"ขยันส่ง",       cond: () => submittedHomework().length >= 10 },
+  { id:"streak3", icon:"i-fire",     label:"3 วันต่อเนื่อง", cond: () => (state.streak || 0) >= 3 },
+  { id:"streak7", icon:"i-fire",     label:"7 วันต่อเนื่อง", cond: () => (state.streak || 0) >= 7 },
+  { id:"streak30",icon:"i-fire",     label:"30 วันต่อเนื่อง",cond: () => (state.streak || 0) >= 30 },
+  { id:"goal",    icon:"i-target",   label:"เป้าหมายสำเร็จ", cond: () => !!state.milestones?.dailyGoalHit }
 ];
 
 /* ============================================================
@@ -1117,8 +1077,8 @@ const ENCOURAGE = [
 const KEY = "landahouse_v6";
 const DEFAULTS = {
   watched:{}, homework:{}, progress:{}, duration:{},
-  name:"ผู้เรียน", streak:3, milestones:{},
-  notes:{}, bookmarks:{}, dark:false, dailyGoal:2
+  name:"ผู้เรียน", streak:0, longestStreak:0, milestones:{},
+  notes:{}, bookmarks:{}, dark:false, dailyGoal:2, lastStudyDate:null
 };
 let state = JSON.parse(JSON.stringify(DEFAULTS));
 try{
@@ -1129,6 +1089,7 @@ if(!state.milestones) state.milestones = {};
 if(!state.notes) state.notes = {};
 if(!state.bookmarks) state.bookmarks = {};
 if(typeof state.dailyGoal !== "number") state.dailyGoal = 2;
+if(typeof state.longestStreak !== "number") state.longestStreak = state.streak || 0;
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 /* ============================================================
@@ -1181,7 +1142,7 @@ function lhShowLogin(mode = "login", errMsg = ""){
       ${mode==="login" ? "เข้าสู่ระบบ" : "สร้างบัญชี"}
     </button>
     <button class="lh-btn ghost" onclick="enterGuestMode()" style="margin-top:12px">
-      🔓 ลองเข้าไปก่อน (โหมดทดลอง)
+      <svg class="ico"><use href="#i-lock"/></svg> ลองเข้าไปก่อน (โหมดทดลอง)
     </button>
   `;
   lhCard.querySelectorAll(".lh-in").forEach(el => {
@@ -1194,7 +1155,7 @@ function lhShowPending(profile){
   lhCard.innerHTML = `
     <div class="lh-logo"><svg viewBox="0 0 32 32"><use href="#i-house-fill"/></svg></div>
     <div class="lh-pend">
-      <span class="em">⏳</span>
+      <div class="em"><svg><use href="#i-clock"/></svg></div>
       <h3>รอผู้จัดอนุมัติ</h3>
       <p>บัญชี <b>${escapeHtml(profile.email)}</b><br>ถูกสร้างแล้ว แต่ยังไม่ได้รับอนุมัติ<br>
         กรุณารอผู้จัดอนุมัติ แล้วกด "ตรวจสอบสถานะอีกครั้ง"</p>
@@ -1207,7 +1168,7 @@ function lhShowRejected(){
   lhCard.innerHTML = `
     <div class="lh-logo"><svg viewBox="0 0 32 32"><use href="#i-house-fill"/></svg></div>
     <div class="lh-pend">
-      <span class="em">🚫</span>
+      <div class="em" style="background:#fee2e2;color:#dc2626"><svg><use href="#i-x"/></svg></div>
       <h3>คำขอไม่ถูกอนุมัติ</h3>
       <p>หากต้องการใช้งาน กรุณาติดต่อผู้จัด<br><b>${ADMIN_EMAIL}</b></p>
       <button class="lh-btn" onclick="lhSignOut()">กลับหน้าเข้าสู่ระบบ</button>
@@ -1232,13 +1193,13 @@ window.dmCopy = async function(){
   const btn = document.getElementById("dmCopyText");
   try{
     await navigator.clipboard.writeText(text);
-    btn.textContent = "คัดลอกแล้ว ✓";
+    btn.textContent = "คัดลอกแล้ว";
     setTimeout(() => { btn.textContent = "คัดลอก"; }, 2000);
   } catch(e){
     const ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); btn.textContent = "คัดลอกแล้ว ✓"; setTimeout(()=>{btn.textContent="คัดลอก";},2000); }
+    try{ document.execCommand("copy"); btn.textContent = "คัดลอกแล้ว"; setTimeout(()=>{btn.textContent="คัดลอก";},2000); }
     catch(_){ btn.textContent = "คัดลอกไม่ได้"; }
     document.body.removeChild(ta);
   }
@@ -1257,7 +1218,6 @@ window.enterGuestMode = function(){
   if(banner) banner.style.display = "flex";
   try{ render(); }catch(e){ console.error("render in guest mode:", e); }
   toast("เข้าโหมดทดลองแล้ว — ใช้งานได้ตามปกติ", "i-check-circle");
-  LH_DEBUG.authEvent("entered guest mode");
   try{ localStorage.setItem("lh_guest", "1"); }catch(e){}
 };
 
@@ -1269,7 +1229,6 @@ window.lhExitGuest = function(){
   document.body.classList.add("lh-locked");
   lhOverlay.classList.remove("hide");
   lhShowLogin("login");
-  LH_DEBUG.authEvent("exited guest mode → login");
 };
 
 /* ============================================================
@@ -1298,10 +1257,8 @@ window.lhSubmit = async function(mode){
       if(pass.length < 6) throw new Error("รหัสผ่านต้องอย่างน้อย 6 ตัวอักษร");
       const cred = await lhAuth.createUserWithEmailAndPassword(email, pass);
       if(name) await cred.user.updateProfile({ displayName: name });
-      LH_DEBUG.authEvent("signup success: " + email);
     } else {
       await lhAuth.signInWithEmailAndPassword(email, pass);
-      LH_DEBUG.authEvent("login success: " + email);
     }
   } catch(e){
     LH_DEBUG.err("submit failed", e);
@@ -1342,13 +1299,11 @@ window.lhRecheck = async function(){
 async function lhRegisterAndCheck(){
   const user = lhAuth.currentUser;
   if(!user) throw new Error("not logged in");
-  LH_DEBUG.authEvent("registerAndCheck start: " + user.email);
 
   const idToken = await user.getIdToken(true);
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), 10000);
   let res, data;
-  const t0 = performance.now();
   try{
     res = await fetch(`${WORKER_URL}/api/register`, {
       method:"POST",
@@ -1356,12 +1311,9 @@ async function lhRegisterAndCheck(){
       body:JSON.stringify({ idToken }),
       signal: ctrl.signal
     });
-    const ms = Math.round(performance.now() - t0);
-    LH_DEBUG.net(`${WORKER_URL}/api/register`, res.status, ms);
     clearTimeout(tid);
   } catch(e){
     clearTimeout(tid);
-    LH_DEBUG.net(`${WORKER_URL}/api/register`, "ERR", Math.round(performance.now() - t0));
     if(e.name === "AbortError") throw new Error("เซิร์ฟเวอร์ใช้เวลานานเกินไป (timeout 10s)");
     throw new Error("เชื่อมต่อ worker ไม่ได้: " + (e.message || "unknown"));
   }
@@ -1373,7 +1325,6 @@ async function lhRegisterAndCheck(){
 
   LH.user = user;
   LH.profile = { email:data.email, name:data.name, role:data.role, status:data.status };
-  LH_DEBUG.authEvent("register ok: " + JSON.stringify(LH.profile));
 
   if(data.status === "approved"){
     lhOverlay.classList.add("hide");
@@ -1381,11 +1332,10 @@ async function lhRegisterAndCheck(){
     LH.ready = true;
     if(data.name){ state.name = data.name; save(); }
     try{ render(); }catch(e){ console.error("render error:", e); }
-    LH_DEBUG.authEvent("✅ approved → entering app");
     return;
   }
-  if(data.status === "pending"){ lhShowPending(LH.profile); LH_DEBUG.authEvent("⏳ pending"); return; }
-  if(data.status === "rejected"){ lhShowRejected(); LH_DEBUG.authEvent("🚫 rejected"); return; }
+  if(data.status === "pending"){ lhShowPending(LH.profile); return; }
+  if(data.status === "rejected"){ lhShowRejected(); return; }
   lhShowPending(LH.profile);
 }
 
@@ -1394,7 +1344,6 @@ async function lhRegisterAndCheck(){
    ============================================================ */
 (async function lhInit(){
   if(typeof firebase === "undefined" || !firebase.initializeApp){
-    LH_DEBUG.err("Firebase SDK not loaded", new Error("firebase undefined"));
     showDebugModal("โหลด Firebase SDK ไม่สำเร็จ",
       "CDN gstatic.com อาจถูกบล็อก — ลองปิด AdBlocker / เปลี่ยนเน็ต / รีโหลดหน้า",
       new Error("firebase SDK missing"));
@@ -1428,7 +1377,6 @@ async function lhRegisterAndCheck(){
     lhAuth.onAuthStateChanged(async (user) => {
       lhAuthFired = true;
       if(lhAuthTimeout){ clearTimeout(lhAuthTimeout); lhAuthTimeout = null; }
-      LH_DEBUG.authEvent("onAuthStateChanged: " + (user ? user.email : "null"));
       try{
         if(!user){
           LH.user = null; LH.profile = null; LH.ready = false;
@@ -1440,12 +1388,10 @@ async function lhRegisterAndCheck(){
         lhShowLoading("กำลังตรวจสอบสิทธิ์…", user.email);
         try{ await lhRegisterAndCheck(); }
         catch(e){
-          LH_DEBUG.err("register failed", e);
           showDebugModal("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้",
             e.message || "Worker ไม่ตอบสนอง — ตรวจ URL / Sheet ID / การแชร์", e);
         }
       } catch(e){
-        LH_DEBUG.err("auth callback error", e);
         showDebugModal("เกิดข้อผิดพลาด", e.message || "unknown", e);
       }
     });
@@ -1468,11 +1414,9 @@ async function lhApiPost(path, body){
       signal: ctrl.signal
     });
     clearTimeout(tid);
-    LH_DEBUG.net(`${WORKER_URL}${path}`, res.status, 0);
     return await res.json();
   } catch(e){
     clearTimeout(tid);
-    LH_DEBUG.net(`${WORKER_URL}${path}`, "ERR", 0);
     LH_DEBUG.err("api post failed: " + path, e);
     return null;
   }
@@ -1487,58 +1431,53 @@ window.LH_pushHomework = async function(ep, text, fileUrl){
   await lhApiPost("/api/homework", { epId:ep.id, title:ep.title, text:text||"", fileUrl:fileUrl||"" });
 };
 
-/* Admin API helpers */
-async function adminApiGet(path){
-  if(!lhAuth || !lhAuth.currentUser) return { ok:false, error:"ไม่ได้เข้าสู่ระบบ" };
-  const idToken = await lhAuth.currentUser.getIdToken();
-  try{
-    const res = await fetch(`${WORKER_URL}${path}?idToken=${encodeURIComponent(idToken)}`);
-    LH_DEBUG.net(`${WORKER_URL}${path}`, res.status, 0);
-    const text = await res.text();
-    try{ return JSON.parse(text); }
-    catch(_){ return { ok:false, error:`HTTP ${res.status}: ${text.slice(0,100)}` }; }
-  } catch(e){
-    LH_DEBUG.err("adminGet failed: " + path, e);
-    return { ok:false, error:e.message || "network error" };
+/* ============================================================
+   SUPABASE UPLOAD
+   ============================================================ */
+async function uploadHomeworkToSupabase(file, epId){
+  const uid = (LH.user?.uid || "guest").replace(/[^a-zA-Z0-9]/g, "");
+  const safeName = (file.name || "file").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 60);
+  const path = `${uid}/${epId}_${Date.now()}_${safeName}`;
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${HOMEWORK_BUCKET}/${path}`, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": file.type || "application/octet-stream",
+      "x-upsert": "true"
+    },
+    body: file
+  });
+  if(!res.ok){
+    const errText = await res.text();
+    throw new Error(`Supabase upload ${res.status}: ${errText.slice(0, 200)}`);
   }
+  return publicUrl(HOMEWORK_BUCKET, path);
 }
-async function adminApiPost(path, body){
-  if(!lhAuth || !lhAuth.currentUser) return { ok:false, error:"ไม่ได้เข้าสู่ระบบ" };
+
+async function uploadHomeworkViaWorker(file, epId){
+  if(!lhAuth || !lhAuth.currentUser) throw new Error("not logged in");
   const idToken = await lhAuth.currentUser.getIdToken();
-  try{
-    const res = await fetch(`${WORKER_URL}${path}`, {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({ idToken, ...body })
-    });
-    LH_DEBUG.net(`${WORKER_URL}${path}`, res.status, 0);
-    const text = await res.text();
-    try{ return JSON.parse(text); }
-    catch(_){ return { ok:false, error:`HTTP ${res.status}: ${text.slice(0,100)}` }; }
-  } catch(e){
-    LH_DEBUG.err("adminPost failed: " + path, e);
-    return { ok:false, error:e.message || "network error" };
-  }
+  const form = new FormData();
+  form.append("file", file);
+  form.append("epId", epId);
+  const res = await fetch(`${WORKER_URL}/api/upload-homework`, {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + idToken },
+    body: form
+  });
+  const data = await res.json();
+  if(!data || !data.ok || !data.url) throw new Error(data?.error || "worker upload failed");
+  return data.url;
 }
 
 /* ============================================================
-   APP LOGIC
+   APP LOGIC HELPERS
    ============================================================ */
 const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ico = (name, style="") => `<svg class="ico"${style?` style="${style}"`:''}><use href="#${name}"/></svg>`;
 const indexOf = ep => FLAT.findIndex(x => x.id === ep.id);
 const isWatched = ep => !!state.watched[ep.id];
 
-function normalizeWatched(){
-  let changed = false;
-  for(const id in state.watched){
-    const v = state.watched[id];
-    if(v === true || v === 1 || (typeof v === "string" && (v === "true" || v === "1"))){
-      state.watched[id] = Date.now(); changed = true;
-    }
-  }
-  if(changed) save();
-}
 function getWatchedTs(id){
   const v = state.watched[id];
   if(!v) return 0;
@@ -1591,11 +1530,6 @@ function formatSize(bytes){
   if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
   return (bytes/(1024*1024)).toFixed(1) + " MB";
 }
-function fileIconFor(type, name){
-  if(type && type.startsWith("image/")) return "i-image";
-  if(type && type.startsWith("audio/")) return "i-audio";
-  return "i-file";
-}
 function toast(msg, iconName="i-check-circle"){
   const t = document.createElement("div");
   t.className = "toast";
@@ -1606,46 +1540,46 @@ function toast(msg, iconName="i-check-circle"){
 }
 
 /* ============================================================
-   CHART HELPERS
+   XP / LEVEL / HEATMAP / STATS HELPERS
    ============================================================ */
-const THAI_DAYS = ["อา","จ","อ","พ","พฤ","ศ","ส"];
-
+function calcXP(){
+  const w = watchedCount();
+  const hw = submittedHomework().length;
+  const streakBonus = Math.min(state.streak || 0, 30) * 2;
+  return w * 10 + hw * 5 + streakBonus;
+}
+function getLevelInfo(){
+  const xp = calcXP();
+  let cur = LEVELS[0];
+  for(const l of LEVELS){ if(xp >= l.min) cur = l; }
+  const next = LEVELS.find(l => l.lv === cur.lv + 1);
+  const pct = next ? Math.round((xp - cur.min) / (next.min - cur.min) * 100) : 100;
+  return { xp, cur, next, pct: Math.max(0, Math.min(100, pct)) };
+}
 function getDailyCounts(days=7){
   const result = [];
-  const now = new Date();
-  now.setHours(0,0,0,0);
+  const now = new Date(); now.setHours(0,0,0,0);
   for(let i = days-1; i >= 0; i--){
-    const d = new Date(now);
-    d.setDate(d.getDate() - i);
+    const d = new Date(now); d.setDate(d.getDate() - i);
     const key = d.toISOString().slice(0,10);
     let count = 0;
     for(const id in state.watched){
       const ts = getWatchedTs(id);
       if(ts && new Date(ts).toISOString().slice(0,10) === key) count++;
     }
-    result.push({
-      date: d, key, count,
-      label: THAI_DAYS[d.getDay()],
-      isToday: i === 0
-    });
+    result.push({ date: d, key, count, label: ["อา","จ","อ","พ","พฤ","ศ","ส"][d.getDay()], isToday: i === 0 });
   }
   return result;
 }
-
 function getWeeklyCounts(weeks=8){
   const result = [];
-  const now = new Date();
-  now.setHours(0,0,0,0);
-  // Find Monday of current week
+  const now = new Date(); now.setHours(0,0,0,0);
   const day = now.getDay();
   const diff = now.getDate() - day + (day === 0 ? -6 : 1);
-  const monday = new Date(now);
-  monday.setDate(diff);
+  const monday = new Date(now); monday.setDate(diff);
   for(let i = weeks-1; i >= 0; i--){
-    const start = new Date(monday);
-    start.setDate(start.getDate() - i*7);
-    const end = new Date(start);
-    end.setDate(end.getDate() + 7);
+    const start = new Date(monday); start.setDate(start.getDate() - i*7);
+    const end = new Date(start); end.setDate(end.getDate() + 7);
     let count = 0;
     for(const id in state.watched){
       const ts = getWatchedTs(id);
@@ -1656,82 +1590,109 @@ function getWeeklyCounts(weeks=8){
     }
     const wStart = String(start.getDate()).padStart(2,"0");
     const mStart = String(start.getMonth()+1).padStart(2,"0");
-    result.push({
-      start, count,
-      label: `${wStart}/${mStart}`,
-      isToday: i === 0,
-      isFuture: false
-    });
+    result.push({ start, count, label: `${wStart}/${mStart}`, isToday: i === 0 });
   }
   return result;
 }
-
-function renderDailyChart(){
-  const days = getDailyCounts(7);
-  const maxCount = Math.max(...days.map(d => d.count), 1);
-  const total = days.reduce((s, d) => s + d.count, 0);
+function getMaxDailyCount(){
+  const counts = {};
+  for(const id in state.watched){
+    const ts = getWatchedTs(id);
+    if(!ts) continue;
+    const key = new Date(ts).toISOString().slice(0,10);
+    counts[key] = (counts[key] || 0) + 1;
+  }
+  return Math.max(0, ...Object.values(counts));
+}
+function getTotalStudyMinutes(){
+  // Estimate: 10 min per watched lesson + 3 min per homework
+  return watchedCount() * 10 + submittedHomework().length * 3;
+}
+function getHeatmapData(weeks=12){
+  const now = new Date(); now.setHours(0,0,0,0);
+  const today = new Date(now);
+  const startOfWeek = new Date(today);
+  startOfWeek.setDate(today.getDate() - today.getDay());
+  const start = new Date(startOfWeek);
+  start.setDate(startOfWeek.getDate() - (weeks - 1) * 7);
+  const result = [];
+  for(let w = 0; w < weeks; w++){
+    const week = [];
+    for(let d = 0; d < 7; d++){
+      const date = new Date(start);
+      date.setDate(start.getDate() + w * 7 + d);
+      const key = date.toISOString().slice(0,10);
+      let count = 0;
+      for(const id in state.watched){
+        const ts = getWatchedTs(id);
+        if(ts && new Date(ts).toISOString().slice(0,10) === key) count++;
+      }
+      week.push({
+        date, key, count,
+        isFuture: date > today,
+        isToday: date.getTime() === today.getTime()
+      });
+    }
+    result.push(week);
+  }
+  return result;
+}
+function renderHeatmap(){
+  const weeks = getHeatmapData(12);
+  const totalDays = weeks.flat().filter(d => d.count > 0 && !d.isFuture).length;
   return `
     <div class="chart-card">
       <div class="chart-title">
-        <span>การเข้าเรียน 7 วันล่าสุด</span>
-        <span class="chart-total">รวม ${total} บท</span>
+        <span>ปฏิทินการเรียน 12 สัปดาห์</span>
+        <span class="chart-total">${totalDays} วันที่เรียน</span>
       </div>
-      <div class="daily-chart">
-        ${days.map(d => {
-          const h = d.count > 0 ? Math.max(4, Math.round(d.count / maxCount * 100)) : 3;
-          return `
-            <div class="daily-bar-wrap">
-              <div class="daily-bar ${d.isToday ? 'today' : ''} ${d.count === 0 ? 'empty' : ''}"
-                   style="height:${h}%">
-                ${d.count > 0 ? `<span class="daily-bar-count">${d.count}</span>` : ''}
-              </div>
-              <div class="daily-bar-label">${d.label}</div>
-            </div>`;
-        }).join('')}
+      <div class="heatmap-wrap">
+        <div class="heatmap">
+          ${weeks.map(week => `
+            <div class="heat-week">
+              ${week.map(d => {
+                const lv = d.count === 0 ? 0 : d.count === 1 ? 1 : d.count === 2 ? 2 : d.count <= 4 ? 3 : 4;
+                const cls = d.isFuture ? 'future' : (d.isToday ? 'today' : `lv${lv}`);
+                return `<div class="heat-cell ${cls}" title="${d.key}: ${d.count} บท"></div>`;
+              }).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="heat-legend">
+        <span>น้อย</span>
+        <div class="heat-cell lv0"></div>
+        <div class="heat-cell lv1"></div>
+        <div class="heat-cell lv2"></div>
+        <div class="heat-cell lv3"></div>
+        <div class="heat-cell lv4"></div>
+        <span>มาก</span>
       </div>
     </div>`;
 }
-
-function renderWeeklyChart(){
-  const weeks = getWeeklyCounts(8);
-  const maxCount = Math.max(...weeks.map(w => w.count), 1);
-  const total = weeks.reduce((s, w) => s + w.count, 0);
-  return `
-    <div class="chart-card">
-      <div class="chart-title">
-        <span>การเรียนรู้ 8 สัปดาห์ล่าสุด</span>
-        <span class="chart-total">รวม ${total} บท</span>
-      </div>
-      <div class="weekly-chart">
-        ${weeks.map(w => {
-          const h = w.count > 0 ? Math.max(4, Math.round(w.count / maxCount * 100)) : 3;
-          return `
-            <div class="weekly-bar-wrap">
-              <div class="weekly-bar ${w.isToday ? 'today' : ''} ${w.count === 0 ? 'empty' : ''}"
-                   style="height:${h}%">
-                ${w.count > 0 ? `<span class="weekly-bar-count">${w.count}</span>` : ''}
-              </div>
-              <div class="weekly-bar-label">${w.label}</div>
-            </div>`;
-        }).join('')}
-      </div>
-    </div>`;
+function getNextMilestone(){
+  const streak = state.streak || 0;
+  const ms = [3, 7, 14, 30, 60, 100];
+  for(const m of ms){
+    if(streak < m) return { target: m - streak, type: "streak", label: `${m} วันติดต่อกัน`, icon: "i-fire" };
+  }
+  const watched = watchedCount();
+  const counts = [5, 10, 20, 50, TOTAL];
+  for(const c of counts){
+    if(watched < c) return { target: c - watched, type: "count", label: `${c} บทเรียน`, icon: "i-book" };
+  }
+  return null;
 }
 
 /* ============================================================
-   NAVIGATION STATE
+   NAV STATE
    ============================================================ */
 let currentScreen = "home";
-let adminTab = "dashboard";
 let openMonths = new Set();
 let currentEp = null;
-let adminCache = { users:null, homework:null, stats:null };
-let adminFilter = "all";
-let adminHwFilter = "all";
 
 function switchScreen(screen){
   currentScreen = screen;
-  if(screen !== "admin") adminTab = "dashboard";
   document.querySelectorAll('.nav-item').forEach(el => {
     el.classList.toggle('active', el.dataset.screen === screen);
   });
@@ -1740,22 +1701,10 @@ function switchScreen(screen){
 }
 
 /* ============================================================
-   ADMIN DETECTION
-   ============================================================ */
-function isAdmin(){
-  if(!LH.profile) return false;
-  const email = (LH.profile.email || "").toLowerCase();
-  return LH.profile.role === "admin" || email === ADMIN_EMAIL.toLowerCase();
-}
-
-/* ============================================================
-   MAIN RENDER
+   RENDER MAIN
    ============================================================ */
 function render(){
-  normalizeWatched();
-  // Apply dark mode
   document.body.classList.toggle("dark", !!state.dark);
-  // Update theme color
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if(metaTheme) metaTheme.setAttribute("content", state.dark ? "#0f172a" : "#2563eb");
 
@@ -1768,11 +1717,9 @@ function render(){
     case "homework": html = renderHomework(); break;
     case "progress": html = renderProgress(); break;
     case "profile": html = renderProfile(); break;
-    case "admin": html = renderAdmin(); break;
     default: html = renderHome();
   }
   main.innerHTML = html;
-  // Update nav badge
   const dot = document.getElementById("hwDot");
   if(dot){
     const pending = pendingHomework().length;
@@ -1780,8 +1727,7 @@ function render(){
     dot.classList.toggle("show", pending > 0);
   }
   const streakTxt = document.getElementById("streakTxt");
-  if(streakTxt) streakTxt.textContent = state.streak;
-  // Re-bind nav
+  if(streakTxt) streakTxt.textContent = state.streak || 0;
   document.querySelectorAll('.nav-item').forEach(el => {
     el.classList.toggle('active', el.dataset.screen === currentScreen);
   });
@@ -1815,7 +1761,7 @@ function renderHome(){
       </div>
       <div class="txt">
         <b>${watchedCount()} / ${TOTAL} บทเรียน</b>
-        ${pending > 0 ? `มีการบ้านค้างส่ง ${pending} รายการ` : "ไม่มีการบ้านค้าง สุดยอด!"}
+        ${pending > 0 ? `มีการบ้านค้างส่ง ${pending} รายการ` : "ไม่มีการบ้านค้าง ยอดเยี่ยม!"}
       </div>
     </div>
   </section>
@@ -1834,7 +1780,7 @@ function renderHome(){
   ` : `
     <div class="card" style="text-align:center;padding:28px 20px">
       <div style="color:var(--gold);margin-bottom:6px;display:inline-block">
-        <svg class="ico" style="width:38px;height:38px;stroke-width:1.6"><use href="#i-trophy"/></svg>
+        ${ico('i-trophy','width:38px;height:38px;stroke-width:1.6')}
       </div>
       <h3 style="margin:10px 0 6px;font-size:15px">เรียนครบทุกบทแล้ว!</h3>
       <p style="margin:0;font-size:12.5px;color:var(--brown-3);line-height:1.7">
@@ -1846,44 +1792,44 @@ function renderHome(){
   <div class="stats">
     <div class="stat"><div class="ico-wrap">${ico('i-book')}</div><div class="num">${watchedCount()}</div><div class="cap">บทที่เรียนแล้ว</div></div>
     <div class="stat"><div class="ico-wrap">${ico('i-clipboard')}</div><div class="num">${pending}</div><div class="cap">การบ้านค้างส่ง</div></div>
-    <div class="stat"><div class="ico-wrap">${ico('i-fire')}</div><div class="num">${state.streak}</div><div class="cap">สตรีคต่อเนื่อง</div></div>
+    <div class="stat"><div class="ico-wrap">${ico('i-fire')}</div><div class="num">${state.streak || 0}</div><div class="cap">สตรีคต่อเนื่อง</div></div>
   </div>
 
-  <div class="sec-title"><h2>${ico('i-target')} ภารกิจวันนี้</h2></div>
+  <div class="sec-title"><h2>${ico('i-target')} เป้าหมายวันนี้</h2></div>
   <div class="card">
-    <div class="goal-card" style="margin-top:0;padding:0;box-shadow:none;border:none;background:none">
-      <div class="goal-ring">
-        <svg viewBox="0 0 68 68" width="68" height="68">
-          <circle class="bg" cx="34" cy="34" r="29"/>
-          <circle class="fg" cx="34" cy="34" r="29"
-            stroke-dasharray="${2*Math.PI*29}"
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="goal-ring" style="width:68px;height:68px;position:relative">
+        <svg viewBox="0 0 68 68" width="68" height="68" style="transform:rotate(-90deg)">
+          <circle cx="34" cy="34" r="29" fill="none" stroke="#e6efff" stroke-width="6"/>
+          <circle cx="34" cy="34" r="29" fill="none" stroke="url(#ringGrad)" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="${2*Math.PI*29}"
             stroke-dashoffset="${2*Math.PI*29*(1 - Math.min(1, todayCount/goal))}"/>
         </svg>
-        <div class="pct">${Math.min(100, Math.round(todayCount/goal*100))}%</div>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--blue-700)">${Math.min(100, Math.round(todayCount/goal*100))}%</div>
       </div>
-      <div class="goal-info">
-        <h3>${ico('i-target')} เป้าหมายวันนี้</h3>
-        <p>${todayCount >= goal
-          ? `<span class="goal-done">✓ ครบเป้าหมายแล้ว! (${todayCount}/${goal} บท)</span>`
-          : `เรียนไปแล้ว ${todayCount}/${goal} บท — อีก ${goal - todayCount} บทก็ครบเป้า`}</p>
+      <div style="flex:1;min-width:0">
+        <h3 style="font-size:13px;font-weight:600;color:var(--brown);margin:0 0 4px;display:flex;align-items:center;gap:6px">
+          ${ico('i-target')} ${todayCount >= goal ? "ครบเป้าแล้ว!" : `อีก ${goal - todayCount} บทจะครบเป้า`}
+        </h3>
+        <p style="font-size:11.5px;color:var(--brown-3);margin:0;line-height:1.6">
+          วันนี้เรียนไปแล้ว <b>${todayCount}</b> / <b>${goal}</b> บท
+        </p>
       </div>
     </div>
     ${cur ? `
       <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6;margin-top:14px">
-        <span class="step-num">1</span><div>ดูวิดีโอ <b>Ep. ${cur.no}</b> ให้จบ</div>
+        <span class="step-num">1</span><div>ดูวิดีโอ <b>Ep. ${cur.no}</b> ให้ถึง <b>90%</b> เพื่อปลดล็อกบทถัดไป</div>
       </div>
       <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6;margin-top:11px">
-        <span class="step-num">2</span><div>แตะเพื่อแสดง/ซ่อนเครื่องมือ · แตะสองครั้งซ้าย/ขวาเพื่อเลื่อน ±10 วิ</div>
+        <span class="step-num">2</span><div>แตะเพื่อซ่อน/แสดงแถบเครื่องมือ · แตะสองครั้งซ้าย/ขวาเลื่อน ±10 วิ</div>
       </div>
       <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6;margin-top:11px">
-        <span class="step-num">3</span><div>ทำการบ้าน + แนบไฟล์ แล้วกดส่งให้เรียบร้อย</div>
+        <span class="step-num">3</span><div>ทำการบ้าน + แนบไฟล์ แล้วกดส่ง</div>
       </div>
       <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="openLesson('${cur.id}')">
         เริ่มเรียนเลย ${ico('i-arrow-right')}
       </button>
-    ` : `<div style="text-align:center;font-size:13px;color:var(--brown-3);line-height:1.7;margin-top:14px">
-        วันนี้คุณทำครบทุกภารกิจแล้ว พักผ่อนให้เต็มที่นะ
-      </div>`}
+    ` : ``}
   </div>
 
   <div class="quote">
@@ -2000,7 +1946,7 @@ function handleEpClick(id){
   const st = epStatus(ep);
   if(st === "locked"){
     const prev = FLAT[indexOf(ep)-1];
-    toast(`ต้องเรียน Ep. ${prev.no} ให้จบก่อนนะ`, "i-lock");
+    toast(`ต้องเรียน Ep. ${prev.no} ให้ถึง 90% ก่อนนะ`, "i-lock");
     return;
   }
   if(st === "soon"){ toast("บทนี้ยังไม่เปิดให้เรียน รอติดตามนะ", "i-clock"); return; }
@@ -2041,14 +1987,13 @@ function renderHomework(){
     </div>
     ${done.map(ep => {
       const hw = state.homework[ep.id];
-      const review = hw.review || "";
       const preview = (hw.text || "").slice(0, 60);
       return `
         <div class="hw-item done" onclick="openLesson('${ep.id}')">
           <div class="hw-ico">${ico('i-check-circle')}</div>
           <div class="hw-info">
             <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
-            <small>${review ? "✅ ตรวจแล้ว: " + esc(review.slice(0,40)) : (preview || "ส่งไฟล์แนบ")}</small>
+            <small>${preview || "ส่งไฟล์แนบ"}</small>
           </div>
           ${ico('i-chevron-right')}
         </div>`;
@@ -2071,33 +2016,87 @@ function renderHomework(){
 }
 
 /* ============================================================
-   PROGRESS (no charts — moved to Profile)
+   PROGRESS — EXCITING NEW VERSION
    ============================================================ */
 function renderProgress(){
-  const pct = progressPct();
-  const c = 2 * Math.PI * 62;
-  const offset = c * (1 - pct/100);
-  const milestones = [
-    { key:"first", label:"บทแรก", icon:"i-sprout", cond: watchedCount() >= 1 },
-    { key:"ten", label:"10 บท", icon:"i-star", cond: watchedCount() >= 10 },
-    { key:"half", label:"ครึ่งทาง", icon:"i-bolt", cond: pct >= 50 },
-    { key:"all", label:"จบคอร์ส", icon:"i-crown", cond: pct >= 100 }
-  ];
+  const levelInfo = getLevelInfo();
+  const nextMs = getNextMilestone();
+  const bestStreak = state.longestStreak || state.streak || 0;
+
   return `
-  <div class="prog-hero">
-    <div class="ring-wrap">
-      <svg viewBox="0 0 150 150" width="150" height="150">
-        <circle class="ring-bg" cx="75" cy="75" r="62"/>
-        <circle class="ring-fg" cx="75" cy="75" r="62"
-          stroke-dasharray="${c}" stroke-dashoffset="${offset}"/>
-      </svg>
-      <div class="ring-center">
-        <div class="pct">${pct}%</div>
-        <div class="lbl">ความคืบหน้า</div>
+  <section class="level-hero">
+    <div class="level-badge">${ico(levelInfo.cur.icon)}</div>
+    <div class="level-info">
+      <div class="level-row">
+        <span class="level-num">Lv. ${levelInfo.cur.lv}</span>
+        <span class="level-name">${levelInfo.cur.name}</span>
       </div>
+      <div class="level-xp">
+        <span>${levelInfo.xp} XP</span>
+        ${levelInfo.next ? `<span>→ ${levelInfo.next.min} XP</span>` : `<span class="maxed">MAX LEVEL</span>`}
+      </div>
+      <div class="level-bar"><i style="width:${levelInfo.pct}%"></i></div>
     </div>
-    <div style="margin-top:12px;font-size:13px;color:var(--brown-2);line-height:1.6">
-      เรียนไปแล้ว <b>${watchedCount()}</b> จาก <b>${TOTAL}</b> บท
+  </section>
+
+  <div class="streak-card">
+    <div class="streak-flame">${ico('i-fire')}</div>
+    <div class="streak-info">
+      <div class="streak-num">${state.streak || 0}</div>
+      <div class="streak-lbl">วันติดต่อกัน</div>
+    </div>
+    <div class="streak-best">
+      <div class="best-lbl">สถิติสูงสุด</div>
+      <div class="best-num">${bestStreak} วัน</div>
+    </div>
+  </div>
+
+  ${nextMs ? `
+  <div class="milestone-teaser">
+    <div class="mt-icon">${ico(nextMs.icon)}</div>
+    <div class="mt-info">
+      <b>อีก ${nextMs.target} ${nextMs.type === "streak" ? "วัน" : "บท"} → ${nextMs.label}</b>
+      <span>สะสมต่อไป ปลดล็อกเหรียญรางวัลใหม่</span>
+    </div>
+  </div>
+  ` : ""}
+
+  <div class="sec-title"><h2>${ico('i-calendar')} ปฏิทินการเรียน</h2></div>
+  ${renderHeatmap()}
+
+  <div class="sec-title"><h2>${ico('i-trophy')} เหรียญรางวัล</h2></div>
+  <div class="badge-grid">
+    ${BADGES.map(b => {
+      const unlocked = b.cond();
+      return `
+        <div class="badge-card ${unlocked ? 'on' : ''}">
+          <div class="badge-icon">${ico(b.icon)}</div>
+          <div class="badge-label">${b.label}</div>
+        </div>`;
+    }).join('')}
+  </div>
+
+  <div class="sec-title"><h2>${ico('i-bolt')} สถิติส่วนตัว</h2></div>
+  <div class="bests-grid">
+    <div class="best-card">
+      <div class="best-ico">${ico('i-fire')}</div>
+      <div class="best-val">${bestStreak}</div>
+      <div class="best-cap">วันที่ต่อเนื่องสูงสุด</div>
+    </div>
+    <div class="best-card">
+      <div class="best-ico">${ico('i-bolt')}</div>
+      <div class="best-val">${getMaxDailyCount()}</div>
+      <div class="best-cap">เรียนมากสุด/วัน</div>
+    </div>
+    <div class="best-card">
+      <div class="best-ico">${ico('i-clock')}</div>
+      <div class="best-val">${getTotalStudyMinutes()}</div>
+      <div class="best-cap">นาทีที่ใช้เรียน</div>
+    </div>
+    <div class="best-card">
+      <div class="best-ico">${ico('i-pen')}</div>
+      <div class="best-val">${submittedHomework().length}</div>
+      <div class="best-cap">การบ้านที่ส่ง</div>
     </div>
   </div>
 
@@ -2116,60 +2115,17 @@ function renderProgress(){
         </div>
       </div>`;
   }).join("")}
-
-  <div class="sec-title"><h2>${ico('i-trophy')} ความสำเร็จ</h2></div>
-  <div class="achieve">
-    ${milestones.map(ms => `
-      <div class="ach ${ms.cond ? 'on' : ''}">
-        <span class="em">${ico(ms.icon)}</span>
-        <span class="nm">${ms.label}</span>
-      </div>
-    `).join("")}
-  </div>
-
-  <div class="sec-title"><h2>${ico('i-star')} บทเรียนที่ Bookmark</h2></div>
-  ${(() => {
-    const bms = AVAILABLE.filter(e => state.bookmarks[e.id]);
-    if(bms.length === 0) return `<div class="card" style="text-align:center;padding:24px;font-size:12.5px;color:var(--brown-3);line-height:1.7">ยังไม่มี Bookmark — กดไอคอนดาวที่บทเรียนเพื่อบันทึก</div>`;
-    return bms.map(ep => `
-      <div class="hw-item" onclick="openLesson('${ep.id}')" style="border-left-color:#f59e0b">
-        <div class="hw-ico" style="background:#fffbeb">${ico('i-star')}</div>
-        <div class="hw-info">
-          <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
-          <small>เดือน ${ep.month} · สัปดาห์ ${ep.week}</small>
-        </div>
-        ${ico('i-chevron-right')}
-      </div>
-    `).join("");
-  })()}
-
-  <div class="sec-title"><h2>${ico('i-pen')} บันทึกของฉัน</h2></div>
-  ${(() => {
-    const notes = Object.entries(state.notes).filter(([_, v]) => v && v.trim());
-    if(notes.length === 0) return `<div class="card" style="text-align:center;padding:24px;font-size:12.5px;color:var(--brown-3);line-height:1.7">ยังไม่มีบันทึก — เปิดบทเรียนแล้วพิมพ์โน้ตได้ในแท็บด้านล่าง</div>`;
-    return notes.map(([id, text]) => {
-      const ep = FLAT.find(e => e.id === id);
-      if(!ep) return "";
-      return `
-        <div class="hw-item" onclick="openLesson('${ep.id}')" style="border-left-color:var(--blue-500)">
-          <div class="hw-ico" style="background:var(--blue-50)">${ico('i-pen')}</div>
-          <div class="hw-info">
-            <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
-            <small>${esc(text.slice(0, 70))}${text.length > 70 ? "…" : ""}</small>
-          </div>
-          ${ico('i-chevron-right')}
-        </div>`;
-    }).join("");
-  })()}`;
+  `;
 }
 
 /* ============================================================
-   PROFILE (with charts!)
+   PROFILE
    ============================================================ */
 function renderProfile(){
   const pct = progressPct();
-  const admin = isAdmin();
+  const admin = LH.profile && ((LH.profile.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase() || LH.profile.role === "admin");
   const totalToday = getDailyCounts(1)[0].count;
+  const goal = state.dailyGoal || 2;
   return `
   <div class="profile-card">
     <div class="avatar">${ico('i-user','width:42px;height:42px')}</div>
@@ -2185,19 +2141,25 @@ function renderProfile(){
   ${renderDailyChart()}
   ${renderWeeklyChart()}
 
-  <div class="goal-card">
-    <div class="goal-ring">
-      <svg viewBox="0 0 68 68" width="68" height="68">
-        <circle class="bg" cx="34" cy="34" r="29"/>
-        <circle class="fg" cx="34" cy="34" r="29"
-          stroke-dasharray="${2*Math.PI*29}"
-          stroke-dashoffset="${2*Math.PI*29*(1 - Math.min(1, totalToday/(state.dailyGoal||2)))}"/>
-      </svg>
-      <div class="pct">${Math.min(100, Math.round(totalToday/(state.dailyGoal||2)*100))}%</div>
-    </div>
-    <div class="goal-info">
-      <h3>${ico('i-target')} เป้าหมายวันนี้</h3>
-      <p>${totalToday} / ${state.dailyGoal||2} บท — ${totalToday >= (state.dailyGoal||2) ? '<span class="goal-done">✓ ครบแล้ว!</span>' : 'สู้ต่อไป!'}</p>
+  <div class="card" style="margin-top:12px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="goal-ring" style="width:68px;height:68px;position:relative">
+        <svg viewBox="0 0 68 68" width="68" height="68" style="transform:rotate(-90deg)">
+          <circle cx="34" cy="34" r="29" fill="none" stroke="#e6efff" stroke-width="6"/>
+          <circle cx="34" cy="34" r="29" fill="none" stroke="url(#ringGrad)" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="${2*Math.PI*29}"
+            stroke-dashoffset="${2*Math.PI*29*(1 - Math.min(1, totalToday/goal))}"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--blue-700)">${Math.min(100, Math.round(totalToday/goal*100))}%</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <h3 style="font-size:13px;font-weight:600;color:var(--brown);margin:0 0 4px;display:flex;align-items:center;gap:6px">
+          ${ico('i-target')} เป้าหมายวันนี้
+        </h3>
+        <p style="font-size:11.5px;color:var(--brown-3);margin:0;line-height:1.6">
+          ${totalToday} / ${goal} บท
+        </p>
+      </div>
     </div>
   </div>
 
@@ -2233,7 +2195,7 @@ function renderProfile(){
   ${admin ? `
     <div class="sec-title"><h2>${ico('i-shield')} การจัดการ</h2></div>
     <div class="menu-list">
-      <button class="menu-row admin" onclick="switchScreen('admin')">
+      <button class="menu-row admin" onclick="openAdminPanel()">
         <span class="mi">${ico('i-shield')}</span>
         <span class="mt">Admin Panel</span>
         <span class="ma">${ico('i-chevron-right')}</span>
@@ -2246,6 +2208,10 @@ function renderProfile(){
     <p>${ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)]}</p>
   </div>`;
 }
+
+window.openAdminPanel = function(){
+  window.location.href = "admin.html";
+};
 
 window.toggleDarkMode = function(){
   state.dark = !state.dark;
@@ -2292,370 +2258,58 @@ window.clearLocalData = function(){
 };
 
 /* ============================================================
-   ADMIN SCREENS
+   DAILY/WEEKLY CHARTS (used in profile)
    ============================================================ */
-async function loadAdminData(tab){
-  if(tab === "users" && !adminCache.users){
-    adminCache.users = await adminApiGet("/api/admin/users");
-  }
-  if(tab === "homework" && !adminCache.homework){
-    adminCache.homework = await adminApiGet("/api/admin/homework");
-  }
-  if(tab === "dashboard" && !adminCache.stats){
-    adminCache.stats = await adminApiGet("/api/admin/stats");
-  }
-}
-
-function renderAdmin(){
-  if(!isAdmin()){
-    return `<div class="card" style="text-align:center;padding:40px 20px">
-      <div style="color:var(--red);margin-bottom:8px">${ico('i-lock','width:40px;height:40px')}</div>
-      <h3 style="margin:0 0 6px;font-size:15px">ไม่มีสิทธิ์เข้าถึง</h3>
-      <p style="margin:0;font-size:12.5px;color:var(--brown-3);line-height:1.7">
-        เฉพาะผู้ดูแลระบบ (${ADMIN_EMAIL}) เท่านั้น
-      </p>
-    </div>`;
-  }
-  const tabs = [
-    { key:"dashboard", label:"ภาพรวม", icon:"i-grid" },
-    { key:"users", label:"ผู้ใช้", icon:"i-users" },
-    { key:"homework", label:"ตรวจการบ้าน", icon:"i-clipboard" },
-    { key:"analytics", label:"วิเคราะห์", icon:"i-chart" }
-  ];
+function renderDailyChart(){
+  const days = getDailyCounts(7);
+  const maxCount = Math.max(...days.map(d => d.count), 1);
+  const total = days.reduce((s, d) => s + d.count, 0);
   return `
-  <div class="admin-head">
-    <div class="badge">${ico('i-shield')} ADMIN</div>
-    <h1>แผงควบคุมผู้ดูแล</h1>
-    <p>${esc(LH.profile.email)} · จัดการผู้ใช้ ตรวจการบ้าน และดูสถิติ</p>
-    <button class="btn btn-ghost btn-sm" style="margin-top:12px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.2)"
-      onclick="switchScreen('profile')">
-      ${ico('i-chevron-left')} กลับโปรไฟล์
-    </button>
-  </div>
-  <div class="admin-tabs">
-    ${tabs.map(t => `
-      <button class="admin-tab ${adminTab===t.key?'on':''}" onclick="setAdminTab('${t.key}')">
-        ${ico(t.icon)} ${t.label}
-      </button>`).join("")}
-  </div>
-  <div id="adminContent">${renderAdminContent()}</div>`;
-}
-
-window.setAdminTab = async function(tab){
-  adminTab = tab;
-  adminFilter = "all";
-  adminHwFilter = "all";
-  render();
-  // Trigger async load
-  try{
-    await loadAdminData(tab);
-    const el = document.getElementById("adminContent");
-    if(el) el.innerHTML = renderAdminContent();
-  }catch(e){ console.error("admin load:", e); }
-};
-
-function renderAdminContent(){
-  switch(adminTab){
-    case "dashboard": return renderAdminDashboard();
-    case "users": return renderAdminUsers();
-    case "homework": return renderAdminHomework();
-    case "analytics": return renderAdminAnalytics();
-    default: return "";
-  }
-}
-
-function renderAdminDashboard(){
-  const s = adminCache.stats;
-  if(!s){
-    return `<div class="admin-empty">
-      ${ico('i-refresh')}
-      <p>กำลังโหลดข้อมูล…</p>
-    </div>`;
-  }
-  if(!s.ok){
-    return `<div class="admin-note">
-      <b>⚠️ ไม่สามารถโหลดข้อมูลได้</b><br>
-      ${esc(s.error || "กรุณาตรวจสอบว่า Worker รองรับ /api/admin/stats")}
-    </div>
-    <button class="btn btn-primary btn-block" onclick="setAdminTab('dashboard')">
-      ${ico('i-refresh')} ลองอีกครั้ง
-    </button>`;
-  }
-  const d = s.data || s;
-  return `
-  <div class="admin-stat-grid">
-    <div class="admin-stat">
-      <div class="as-ico">${ico('i-users')}</div>
-      <div class="as-num">${d.totalUsers || 0}</div>
-      <div class="as-lbl">ผู้ใช้ทั้งหมด</div>
-    </div>
-    <div class="admin-stat success">
-      <div class="as-ico">${ico('i-check-circle')}</div>
-      <div class="as-num">${d.approvedUsers || 0}</div>
-      <div class="as-lbl">อนุมัติแล้ว</div>
-    </div>
-    <div class="admin-stat pending">
-      <div class="as-ico">${ico('i-clock')}</div>
-      <div class="as-num">${d.pendingUsers || 0}</div>
-      <div class="as-lbl">รออนุมัติ</div>
-    </div>
-    <div class="admin-stat">
-      <div class="as-ico">${ico('i-clipboard')}</div>
-      <div class="as-num">${d.totalHomework || 0}</div>
-      <div class="as-lbl">การบ้านที่ส่ง</div>
-    </div>
-    <div class="admin-stat pending">
-      <div class="as-ico">${ico('i-pen')}</div>
-      <div class="as-num">${d.pendingReviews || 0}</div>
-      <div class="as-lbl">รอตรวจ</div>
-    </div>
-    <div class="admin-stat">
-      <div class="as-ico">${ico('i-book')}</div>
-      <div class="as-num">${d.totalProgress || 0}</div>
-      <div class="as-lbl">บทที่เรียนทั้งหมด</div>
-    </div>
-  </div>
-  <div class="sec-title"><h2>${ico('i-bolt')} ทางลัด</h2></div>
-  <div class="menu-list">
-    <button class="menu-row" onclick="setAdminTab('users')">
-      <span class="mi">${ico('i-users')}</span>
-      <span class="mt">จัดการผู้ใช้</span>
-      <span class="ma">${ico('i-chevron-right')}</span>
-    </button>
-    <button class="menu-row" onclick="setAdminTab('homework')">
-      <span class="mi">${ico('i-clipboard')}</span>
-      <span class="mt">ตรวจการบ้าน</span>
-      <span class="ma">${ico('i-chevron-right')}</span>
-    </button>
-    <button class="menu-row" onclick="refreshAdmin()">
-      <span class="mi">${ico('i-refresh')}</span>
-      <span class="mt">รีเฟรชข้อมูล</span>
-      <span class="ma">${ico('i-chevron-right')}</span>
-    </button>
-  </div>`;
-}
-
-function renderAdminUsers(){
-  const res = adminCache.users;
-  if(!res){
-    return `<div class="admin-empty">${ico('i-refresh')}<p>กำลังโหลดรายชื่อผู้ใช้…</p></div>`;
-  }
-  if(!res.ok){
-    return `<div class="admin-note">
-      <b>⚠️ ไม่สามารถโหลดรายชื่อผู้ใช้ได้</b><br>
-      ${esc(res.error || "กรุณาตรวจสอบว่า Worker รองรับ /api/admin/users")}
-    </div>
-    <button class="btn btn-primary btn-block" onclick="refreshAdmin()">
-      ${ico('i-refresh')} ลองอีกครั้ง
-    </button>`;
-  }
-  const users = (res.data && res.data.users) || res.users || [];
-  const filters = [
-    { k:"all", label:"ทั้งหมด", n:users.length },
-    { k:"pending", label:"รออนุมัติ", n:users.filter(u => u.status === "pending").length },
-    { k:"approved", label:"อนุมัติแล้ว", n:users.filter(u => u.status === "approved").length },
-    { k:"rejected", label:"ปฏิเสธ", n:users.filter(u => u.status === "rejected").length }
-  ];
-  const filtered = adminFilter === "all" ? users : users.filter(u => u.status === adminFilter);
-  return `
-  <div class="admin-filter">
-    ${filters.map(f => `
-      <button class="${adminFilter===f.k?'on':''}" onclick="setAdminFilter('${f.k}')">
-        ${f.label} (${f.n})
-      </button>`).join("")}
-  </div>
-  ${filtered.length === 0 ? `
-    <div class="admin-empty">${ico('i-users')}<p>ไม่มีผู้ใช้ในหมวดนี้</p></div>
-  ` : filtered.map(u => {
-    const initial = (u.name || u.email || "?").charAt(0).toUpperCase();
-    const isAdm = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase() || u.role === "admin";
-    const statusLabel = isAdm ? "admin" : (u.status || "pending");
-    const statusText = isAdm ? "ADMIN" : u.status === "approved" ? "อนุมัติ" : u.status === "rejected" ? "ปฏิเสธ" : "รอ";
-    return `
-      <div class="admin-user">
-        <div class="au-av">${esc(initial)}</div>
-        <div class="au-info">
-          <b>${esc(u.name || "ไม่มีชื่อ")}</b>
-          <small>${esc(u.email || "")}</small>
-        </div>
-        <span class="au-status ${statusLabel}">${statusText}</span>
-        ${!isAdm ? `
-          <div class="au-actions">
-            ${u.status !== "approved" ? `
-              <button class="au-btn approve" title="อนุมัติ" onclick="adminUserAction('${esc(u.uid || u.email)}','approve')">
-                ${ico('i-check-circle')}
-              </button>` : ""}
-            ${u.status !== "rejected" ? `
-              <button class="au-btn reject" title="ปฏิเสธ" onclick="adminUserAction('${esc(u.uid || u.email)}','reject')">
-                ${ico('i-x')}
-              </button>` : ""}
-          </div>
-        ` : ""}
-      </div>`;
-  }).join("")}
-  <button class="btn btn-ghost btn-block" style="margin-top:12px" onclick="refreshAdmin()">
-    ${ico('i-refresh')} รีเฟรช
-  </button>`;
-}
-
-window.setAdminFilter = function(f){ adminFilter = f; render(); };
-window.setAdminHwFilter = function(f){ adminHwFilter = f; render(); };
-
-window.adminUserAction = async function(uid, action){
-  const label = action === "approve" ? "อนุมัติ" : "ปฏิเสธ";
-  if(!confirm(`${label}ผู้ใช้นี้?`)) return;
-  const res = await adminApiPost("/api/admin/user-action", { uid, action });
-  if(res && res.ok){
-    toast(`✅ ${label}สำเร็จ`, "i-check-circle");
-    adminCache.users = null;
-    await loadAdminData("users");
-    render();
-  } else {
-    toast(`❌ ${label}ไม่สำเร็จ: ${res?.error || "unknown"}`, "i-alert");
-  }
-};
-
-function renderAdminHomework(){
-  const res = adminCache.homework;
-  if(!res){
-    return `<div class="admin-empty">${ico('i-refresh')}<p>กำลังโหลดการบ้าน…</p></div>`;
-  }
-  if(!res.ok){
-    return `<div class="admin-note">
-      <b>⚠️ ไม่สามารถโหลดการบ้านได้</b><br>
-      ${esc(res.error || "กรุณาตรวจสอบว่า Worker รองรับ /api/admin/homework")}
-    </div>
-    <button class="btn btn-primary btn-block" onclick="refreshAdmin()">
-      ${ico('i-refresh')} ลองอีกครั้ง
-    </button>`;
-  }
-  const subs = (res.data && res.data.submissions) || res.submissions || [];
-  const filters = [
-    { k:"all", label:"ทั้งหมด", n:subs.length },
-    { k:"unreviewed", label:"รอตรวจ", n:subs.filter(s => !s.review).length },
-    { k:"reviewed", label:"ตรวจแล้ว", n:subs.filter(s => s.review).length }
-  ];
-  const filtered = adminHwFilter === "all" ? subs :
-    adminHwFilter === "unreviewed" ? subs.filter(s => !s.review) :
-    subs.filter(s => s.review);
-  return `
-  <div class="admin-filter">
-    ${filters.map(f => `
-      <button class="${adminHwFilter===f.k?'on':''}" onclick="setAdminHwFilter('${f.k}')">
-        ${f.label} (${f.n})
-      </button>`).join("")}
-  </div>
-  ${filtered.length === 0 ? `
-    <div class="admin-empty">${ico('i-clipboard')}<p>ไม่มีการบ้านในหมวดนี้</p></div>
-  ` : filtered.map(s => {
-    const key = `${s.uid || s.email}_${s.epId}`;
-    const t = s.submittedAt ? new Date(s.submittedAt).toLocaleDateString('th-TH') : "";
-    return `
-      <div class="admin-hw ${s.review ? 'reviewed' : ''}">
-        <div class="ah-head">
-          <div>
-            <b>${esc(s.name || s.email || "ผู้เรียน")}</b>
-            <small>${esc(s.epId)} · ${esc(s.title || "")} · ${t}</small>
-          </div>
-        </div>
-        ${s.text ? `<div class="ah-body">${esc(s.text)}</div>` : ""}
-        ${s.fileUrl ? `<div class="ah-file">📎 <a href="${esc(s.fileUrl)}" target="_blank" rel="noopener">ดูไฟล์แนบ</a></div>` : ""}
-        ${s.review ? `
-          <div class="ah-review">
-            <b>✓ ตรวจแล้ว</b>
-            ${esc(s.review)}
-          </div>
-        ` : `
-          <div class="ah-review-input">
-            <input type="text" id="rev_${key}" placeholder="พิมพ์ความเห็น/คะแนน…">
-            <button onclick="reviewHomework('${esc(s.uid || s.email)}','${esc(s.epId)}','rev_${key}')">ส่ง</button>
-          </div>
-        `}
-      </div>`;
-  }).join("")}
-  <button class="btn btn-ghost btn-block" style="margin-top:12px" onclick="refreshAdmin()">
-    ${ico('i-refresh')} รีเฟรช
-  </button>`;
-}
-
-window.reviewHomework = async function(uid, epId, inputId){
-  const input = document.getElementById(inputId);
-  const text = input ? input.value.trim() : "";
-  if(!text){ toast("กรุณาพิมพ์ความเห็น/คะแนนก่อนส่ง", "i-alert"); return; }
-  const res = await adminApiPost("/api/admin/homework-review", { uid, epId, review:text });
-  if(res && res.ok){
-    toast("✅ ส่งความเห็นแล้ว", "i-check-circle");
-    adminCache.homework = null;
-    await loadAdminData("homework");
-    render();
-  } else {
-    toast("❌ ส่งไม่สำเร็จ: " + (res?.error || "unknown"), "i-alert");
-  }
-};
-
-function renderAdminAnalytics(){
-  const s = adminCache.stats;
-  if(!s || !s.ok){
-    return `<div class="admin-note">
-      <b>ℹ️ ต้องโหลดข้อมูลภาพรวมก่อน</b><br>
-      <button class="btn btn-primary btn-block" style="margin-top:10px" onclick="setAdminTab('dashboard')">
-        ${ico('i-grid')} ไปหน้าภาพรวม
-      </button>
-    </div>`;
-  }
-  const d = s.data || s;
-  const completion = d.totalUsers > 0 ? Math.round((d.approvedUsers || 0) / d.totalUsers * 100) : 0;
-  return `
-  <div class="chart-card">
-    <div class="chart-title">
-      <span>อัตราการอนุมัติผู้ใช้</span>
-      <span class="chart-total">${completion}%</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:14px;margin-top:8px">
-      <div class="goal-ring">
-        <svg viewBox="0 0 68 68" width="68" height="68">
-          <circle class="bg" cx="34" cy="34" r="29"/>
-          <circle class="fg" cx="34" cy="34" r="29"
-            stroke-dasharray="${2*Math.PI*29}"
-            stroke-dashoffset="${2*Math.PI*29*(1 - completion/100)}"/>
-        </svg>
-        <div class="pct">${completion}%</div>
+    <div class="chart-card">
+      <div class="chart-title">
+        <span>การเข้าเรียน 7 วันล่าสุด</span>
+        <span class="chart-total">รวม ${total} บท</span>
       </div>
-      <div style="flex:1;font-size:12px;color:var(--brown-2);line-height:1.7">
-        อนุมัติแล้ว <b>${d.approvedUsers||0}</b> จาก <b>${d.totalUsers||0}</b> ผู้ใช้<br>
-        รออนุมัติ <b style="color:#b45309">${d.pendingUsers||0}</b> ราย
+      <div class="daily-chart">
+        ${days.map(d => {
+          const h = d.count > 0 ? Math.max(4, Math.round(d.count / maxCount * 100)) : 3;
+          return `
+            <div class="daily-bar-wrap">
+              <div class="daily-bar ${d.isToday ? 'today' : ''} ${d.count === 0 ? 'empty' : ''}"
+                   style="height:${h}%">
+                ${d.count > 0 ? `<span class="daily-bar-count">${d.count}</span>` : ''}
+              </div>
+              <div class="daily-bar-label">${d.label}</div>
+            </div>`;
+        }).join('')}
       </div>
-    </div>
-  </div>
-
-  <div class="chart-card">
-    <div class="chart-title">
-      <span>อัตราการตรวจการบ้าน</span>
-      <span class="chart-total">${d.totalHomework > 0 ? Math.round((d.totalHomework - (d.pendingReviews||0)) / d.totalHomework * 100) : 0}%</span>
-    </div>
-    <div style="font-size:12px;color:var(--brown-2);line-height:1.7;margin-top:6px">
-      ส่งทั้งหมด <b>${d.totalHomework||0}</b> รายการ<br>
-      รอตรวจ <b style="color:#b45309">${d.pendingReviews||0}</b> รายการ<br>
-      ตรวจแล้ว <b style="color:#047857">${(d.totalHomework||0) - (d.pendingReviews||0)}</b> รายการ
-    </div>
-  </div>
-
-  <div class="admin-note">
-    <b>💡 คำแนะนำ:</b> ข้อมูลเชิงลึกเพิ่มเติม (เช่น ผู้ใช้ที่ active รายวัน, บทเรียนยอดนิยม)
-    ต้องเพิ่ม endpoint ใน Worker — เช่น <code>/api/admin/analytics</code>
-  </div>
-
-  <button class="btn btn-ghost btn-block" onclick="refreshAdmin()">
-    ${ico('i-refresh')} รีเฟรช
-  </button>`;
+    </div>`;
 }
-
-window.refreshAdmin = async function(){
-  adminCache = { users:null, homework:null, stats:null };
-  toast("กำลังรีเฟรช…", "i-refresh");
-  await loadAdminData(adminTab);
-  render();
-};
+function renderWeeklyChart(){
+  const weeks = getWeeklyCounts(8);
+  const maxCount = Math.max(...weeks.map(w => w.count), 1);
+  const total = weeks.reduce((s, w) => s + w.count, 0);
+  return `
+    <div class="chart-card">
+      <div class="chart-title">
+        <span>การเรียนรู้ 8 สัปดาห์ล่าสุด</span>
+        <span class="chart-total">รวม ${total} บท</span>
+      </div>
+      <div class="weekly-chart">
+        ${weeks.map(w => {
+          const h = w.count > 0 ? Math.max(4, Math.round(w.count / maxCount * 100)) : 3;
+          return `
+            <div class="weekly-bar-wrap">
+              <div class="weekly-bar ${w.isToday ? 'today' : ''} ${w.count === 0 ? 'empty' : ''}"
+                   style="height:${h}%">
+                ${w.count > 0 ? `<span class="weekly-bar-count">${w.count}</span>` : ''}
+              </div>
+              <div class="weekly-bar-label">${w.label}</div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
 
 /* ============================================================
    LESSON SHEET + PLAYER
@@ -2667,18 +2321,11 @@ function openLesson(id){
   const sheet = document.getElementById("sheet");
   sheet.innerHTML = renderLessonSheet(ep);
   sheet.classList.add("open");
-  // Init video after DOM insert
   setTimeout(() => initPlayer(ep), 80);
-  // Check bookmark button state
-  updateBookmarkBtn(ep);
 }
 
 function closeSheet(){
   const sheet = document.getElementById("sheet");
-  if(currentEp && currentEp.id){
-    state.progress[currentEp.id] = state.progress[currentEp.id] || 0;
-    save();
-  }
   sheet.classList.remove("open");
   setTimeout(() => { sheet.innerHTML = ""; }, 380);
   currentEp = null;
@@ -2709,7 +2356,7 @@ function renderLessonSheet(ep){
       <div class="player-card" id="playerCard">
         <div class="video-holder" id="videoHolder">
           <div id="ytHolder">
-            <video id="videoEl" playsinline webkit-playsinline preload="metadata"></video>
+            <video id="videoEl" playsinline webkit-playsinline preload="metadata" crossorigin="anonymous"></video>
           </div>
           <div class="v-loading" id="vLoading">
             <svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>
@@ -2748,10 +2395,11 @@ function renderLessonSheet(ep){
               <div class="speeds">
                 ${[0.75, 1, 1.25, 1.5].map(r => `
                   <button class="spd ${r===1?'active':''}" data-rate="${r}" onclick="playerSetSpeed(${r})">${r}x</button>
-                `).join("")}
+                `).join('')}
               </div>
               <div class="vbtns">
                 <button class="vbtn" id="btnMute" onclick="playerToggleMute()">${ico('i-volume')}</button>
+                <button class="vbtn" id="btnShot" onclick="captureScreenshot()" title="แคปหน้าจอ">${ico('i-camera')}</button>
                 <button class="vbtn" id="btnFs" onclick="playerFullscreen()">${ico('i-expand')}</button>
               </div>
             </div>
@@ -2778,19 +2426,15 @@ function renderLessonSheet(ep){
     </div>
 
     <div class="action-stack">
-      ${!watched && url ? `
-        <button class="btn btn-success btn-block" onclick="markWatched('${ep.id}')">
-          ${ico('i-check-circle')} ทำเครื่องหมายว่าเรียนจบแล้ว
-        </button>
-      ` : ""}
       ${prevEp && !prevEp.soon ? `
         <button class="btn btn-ghost btn-block" onclick="openLesson('${prevEp.id}')">
           ${ico('i-chevron-left')} บทก่อนหน้า: Ep. ${prevEp.no}
         </button>
       ` : ""}
       ${nextEp && !nextEp.soon ? `
-        <button class="btn btn-primary btn-block" onclick="openLesson('${nextEp.id}')">
-          บทถัดไป: Ep. ${nextEp.no} ${ico('i-chevron-right')}
+        <button class="btn ${watched ? 'btn-primary' : 'btn-disabled'} btn-block"
+                onclick="${watched ? `openLesson('${nextEp.id}')` : 'toast(\'ต้องดูวิดีโอให้ถึง 90% ก่อนนะ\', \'i-lock\')'}">
+          ${watched ? `บทถัดไป: Ep. ${nextEp.no} ${ico('i-chevron-right')}` : `${ico('i-lock')} ต้องดู 90% เพื่อปลดล็อก`}
         </button>
       ` : ""}
     </div>
@@ -2841,11 +2485,11 @@ function renderLessonSheet(ep){
 }
 
 /* ============================================================
-   PLAYER LOGIC
+   PLAYER
    ============================================================ */
 let player = {
-  video:null, ep:null, hideTimer:null, tapTimer:null,
-  lastTap:0, lastTapX:0, dragging:false
+  video:null, ep:null, hideTimer:null,
+  lastTap:0, lastTapX:0, dragging:false, watchedMarked:false
 };
 
 function initPlayer(ep){
@@ -2855,8 +2499,9 @@ function initPlayer(ep){
   if(!video) return;
   player.video = video;
   player.ep = ep;
+  player.watchedMarked = isWatched(ep);
   video.src = url;
-  // Restore saved position
+
   const savedT = state.progress[ep.id] || 0;
   if(savedT > 5) video.currentTime = savedT;
 
@@ -2869,32 +2514,37 @@ function initPlayer(ep){
     const durEl = document.getElementById("vDur");
     if(durEl) durEl.textContent = fmt(video.duration);
     if(loading) loading.classList.add("hide");
-    // Auto mark watched if saved position close to end
-    if(video.duration && video.currentTime / video.duration > 0.9 && !isWatched(ep)){
+    if(video.duration && video.currentTime / video.duration >= UNLOCK_PCT && !isWatched(ep)){
       markWatchedInternal(ep);
+      player.watchedMarked = true;
     }
   });
   video.addEventListener("timeupdate", () => {
     state.progress[ep.id] = video.currentTime;
     updateProgressUI();
-    if(video.duration && video.currentTime / video.duration >= 0.95 && !isWatched(ep)){
+    if(video.duration && video.currentTime / video.duration >= UNLOCK_PCT && !player.watchedMarked){
+      player.watchedMarked = true;
       markWatchedInternal(ep);
+      // Refresh chips
+      const ep2 = FLAT.find(x => x.id === ep.id);
+      const sheet = document.getElementById("sheet");
+      if(sheet && ep2){
+        // Just update the chips, avoid full re-render
+        const chipsEl = sheet.querySelector('.chips');
+        if(chipsEl && !chipsEl.querySelector('.chip.green')){
+          chipsEl.innerHTML += `<span class="chip green">${ico('i-check-circle')} เรียนจบแล้ว</span>`;
+        }
+      }
     }
   });
-  video.addEventListener("play", () => {
-    updatePlayBtn(true);
-    startHideTimer();
-  });
-  video.addEventListener("pause", () => {
-    updatePlayBtn(false);
-  });
+  video.addEventListener("play", () => { updatePlayBtn(true); startHideTimer(); });
+  video.addEventListener("pause", () => { updatePlayBtn(false); });
   video.addEventListener("waiting", () => buffering?.classList.add("show"));
   video.addEventListener("playing", () => buffering?.classList.remove("show"));
   video.addEventListener("error", () => {
-    if(loading) loading.innerHTML = `<div>❌ โหลดวิดีโอไม่ได้</div><div style="font-size:11px">ตรวจสอบอินเทอร์เน็ต หรือลองรีเฟรช</div>`;
+    if(loading) loading.innerHTML = `<div>${ico('i-alert')} โหลดวิดีโอไม่ได้</div><div style="font-size:11px;margin-top:6px">ตรวจสอบอินเทอร์เน็ต หรือลองรีเฟรช</div>`;
   });
 
-  // Seek bar
   const track = document.getElementById("vbarTrack");
   if(track){
     const onPointer = (e) => {
@@ -2903,39 +2553,28 @@ function initPlayer(ep){
       const pct = Math.max(0, Math.min(1, x / rect.width));
       if(video.duration) video.currentTime = pct * video.duration;
     };
-    track.addEventListener("pointerdown", (e) => {
-      player.dragging = true;
-      onPointer(e);
-      e.preventDefault();
-    });
-    track.addEventListener("pointermove", (e) => {
-      if(player.dragging) onPointer(e);
-    });
+    track.addEventListener("pointerdown", (e) => { player.dragging = true; onPointer(e); e.preventDefault(); });
+    track.addEventListener("pointermove", (e) => { if(player.dragging) onPointer(e); });
     track.addEventListener("pointerup", () => { player.dragging = false; });
     track.addEventListener("pointercancel", () => { player.dragging = false; });
   }
 
-  // Double-tap seek on video holder
   const holder = document.getElementById("videoHolder");
   if(holder){
     holder.addEventListener("click", (e) => {
+      if(e.target.closest(".vbtn, .vbtn-play, .vbar-track, .center-play, .spd, #btnShot")) return;
       const now = Date.now();
       const x = e.clientX;
       if(now - player.lastTap < 300 && Math.abs(x - player.lastTapX) < 60){
-        // Double tap
         const rect = holder.getBoundingClientRect();
         const relX = x - rect.left;
-        if(relX < rect.width / 2) playerSeek(-10);
-        else playerSeek(10);
+        if(relX < rect.width / 2) playerSeek(-10); else playerSeek(10);
         player.lastTap = 0;
       } else {
         player.lastTap = now;
         player.lastTapX = x;
-        // Single tap - toggle bar visibility
         const vbar = document.getElementById("vbar");
-        if(vbar){
-          vbar.classList.toggle("hidden");
-        }
+        if(vbar) vbar.classList.toggle("hidden");
       }
     });
   }
@@ -2944,20 +2583,14 @@ function initPlayer(ep){
 window.playerToggle = function(){
   const v = player.video;
   if(!v) return;
-  if(v.paused){ v.play().catch(()=>{}); }
-  else v.pause();
+  if(v.paused) v.play().catch(()=>{}); else v.pause();
 };
 window.playerSeek = function(delta){
   const v = player.video;
   if(!v) return;
   v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + delta));
-  // Feedback
   const el = delta < 0 ? document.getElementById("seekLeft") : document.getElementById("seekRight");
-  if(el){
-    el.classList.remove("show");
-    void el.offsetWidth;
-    el.classList.add("show");
-  }
+  if(el){ el.classList.remove("show"); void el.offsetWidth; el.classList.add("show"); }
   startHideTimer();
 };
 window.playerSetSpeed = function(rate){
@@ -2985,6 +2618,71 @@ window.playerFullscreen = function(){
   }
 };
 
+/* ============================================================
+   SCREENSHOT CAPTURE
+   ============================================================ */
+window.captureScreenshot = function(){
+  const v = player.video;
+  if(!v){ toast("วิดีโอยังไม่พร้อม", "i-alert"); return; }
+  if(!v.videoWidth || !v.videoHeight){
+    toast("วิดีโอยังโหลดไม่เสร็จ", "i-alert");
+    return;
+  }
+  try{
+    const canvas = document.createElement("canvas");
+    canvas.width = v.videoWidth;
+    canvas.height = v.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+
+    // Flash effect
+    const flash = document.getElementById("shotFlash");
+    if(flash){
+      flash.classList.remove("show");
+      void flash.offsetWidth;
+      flash.classList.add("show");
+    }
+
+    canvas.toBlob(async (blob) => {
+      if(!blob){ toast("ไม่สามารถแคปได้", "i-alert"); return; }
+      const epNo = player.ep ? String(player.ep.no).padStart(2,"0") : "00";
+      const curT = v.currentTime || 0;
+      const ts = `${Math.floor(curT/60)}m${String(Math.floor(curT%60)).padStart(2,'0')}s`;
+      const filename = `landahouse_ep${epNo}_${ts}.png`;
+
+      // Try Web Share API on mobile
+      try{
+        const file = new File([blob], filename, { type: "image/png" });
+        if(navigator.canShare && navigator.canShare({ files: [file] })){
+          await navigator.share({ files: [file], title: "landahouse", text: "ภาพจากบทเรียน" });
+          toast("แชร์ภาพหน้าจอแล้ว", "i-camera");
+          return;
+        }
+      } catch(shareErr){
+        // User cancelled — fall through to download
+      }
+
+      // Fallback: download
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("บันทึกภาพหน้าจอแล้ว", "i-camera");
+    }, "image/png");
+  } catch(e){
+    LH_DEBUG.err("screenshot failed", e);
+    if(e.name === "SecurityError" || String(e.message).includes("tainted")){
+      toast("แคปไม่ได้ — วิดีโอมีข้อจำกัด CORS", "i-alert");
+    } else {
+      toast("แคปหน้าจอไม่สำเร็จ", "i-alert");
+    }
+  }
+};
+
 function updatePlayBtn(playing){
   const btn = document.getElementById("btnPlay");
   if(btn) btn.innerHTML = ico(playing ? 'i-pause' : 'i-play');
@@ -3005,7 +2703,7 @@ function updateProgressUI(){
   if(thumb) thumb.style.left = pct + "%";
   if(curEl) curEl.textContent = fmt(cur);
   if(remEl) remEl.textContent = "เหลือ " + fmt(dur - cur);
-  if(fill) fill.classList.toggle("done", dur > 0 && cur / dur >= 0.95);
+  if(fill) fill.classList.toggle("done", dur > 0 && cur / dur >= UNLOCK_PCT);
 }
 function startHideTimer(){
   const vbar = document.getElementById("vbar");
@@ -3021,55 +2719,53 @@ function startHideTimer(){
    WATCHED / BOOKMARK / NOTES / HOMEWORK
    ============================================================ */
 function markWatchedInternal(ep){
+  const wasWatched = isWatched(ep);
   state.watched[ep.id] = Date.now();
   save();
   LH_pushProgress(ep);
-  // Update streak
+
+  // Streak
   const today = new Date().toISOString().slice(0,10);
-  const lastDate = state.lastStudyDate;
-  if(lastDate !== today){
+  if(state.lastStudyDate !== today){
     const yest = new Date(Date.now() - 86400000).toISOString().slice(0,10);
-    state.streak = lastDate === yest ? (state.streak || 0) + 1 : 1;
+    if(state.lastStudyDate === yest){
+      state.streak = (state.streak || 0) + 1;
+    } else {
+      state.streak = 1;
+    }
     state.lastStudyDate = today;
+    if(state.streak > (state.longestStreak || 0)){
+      state.longestStreak = state.streak;
+    }
     save();
   }
-  // Refresh UI if sheet open
-  if(currentEp && currentEp.id === ep.id){
-    const el = document.querySelector('.sheet .chips');
-    if(el){
-      // just re-render sheet
-      const sheet = document.getElementById("sheet");
-      if(sheet) sheet.innerHTML = renderLessonSheet(ep);
-      setTimeout(() => initPlayer(ep), 60);
+
+  // Daily goal check
+  const todayCount = getDailyCounts(1)[0].count;
+  if(todayCount >= (state.dailyGoal || 2)){
+    if(!state.milestones.dailyGoalHit){
+      state.milestones.dailyGoalHit = true;
+      save();
     }
   }
-  toast("🎉 เรียนจบ Ep. " + ep.no + " แล้ว!", "i-check-circle");
+
+  if(!wasWatched){
+    toast(`เรียนจบ Ep. ${ep.no} แล้ว!`, "i-check-circle");
+  }
 }
 
-window.markWatched = function(id){
-  const ep = FLAT.find(x => x.id === id);
-  if(!ep) return;
-  if(isWatched(ep)) return;
-  markWatchedInternal(ep);
-  const sheet = document.getElementById("sheet");
-  if(sheet){
-    sheet.innerHTML = renderLessonSheet(ep);
-    setTimeout(() => initPlayer(ep), 60);
-  }
-};
+function updateBookmarkBtn(ep){
+  const btn = document.getElementById("bookmarkBtn");
+  if(btn) btn.classList.toggle("on", !!state.bookmarks[ep.id]);
+}
 
 window.toggleBookmark = function(id){
   state.bookmarks[id] = !state.bookmarks[id];
   save();
   const btn = document.getElementById("bookmarkBtn");
   if(btn) btn.classList.toggle("on", !!state.bookmarks[id]);
-  toast(state.bookmarks[id] ? "⭐ บันทึก Bookmark แล้ว" : "ลบ Bookmark", "i-star");
+  toast(state.bookmarks[id] ? "บันทึก Bookmark แล้ว" : "ลบ Bookmark", "i-star");
 };
-
-function updateBookmarkBtn(ep){
-  const btn = document.getElementById("bookmarkBtn");
-  if(btn) btn.classList.toggle("on", !!state.bookmarks[ep.id]);
-}
 
 window.saveNote = function(id, text){
   state.notes[id] = text;
@@ -3083,7 +2779,7 @@ window.onHwFile = function(input){
   pendingFile = f;
   const status = document.getElementById("hwUploadStatus");
   if(status){
-    status.innerHTML = `<div class="spin-mini"></div> <span>เลือกไฟล์แล้ว: ${esc(f.name)} (${formatSize(f.size)}) — รออัปโหลด</span>`;
+    status.innerHTML = `<div class="spin-mini"></div> <span>เลือกไฟล์แล้ว: ${esc(f.name)} (${formatSize(f.size)})</span>`;
   }
 };
 
@@ -3098,31 +2794,34 @@ window.submitHomework = async function(id){
   }
   const status = document.getElementById("hwUploadStatus");
   let fileUrl = "";
-  if(pendingFile && !LH.guest){
+
+  if(pendingFile){
     if(status) status.innerHTML = `<div class="spin-mini"></div> <span>กำลังอัปโหลด…</span>`;
+    let uploaded = false;
+    // Try Supabase direct first
     try{
-      const form = new FormData();
-      form.append("file", pendingFile);
-      form.append("epId", ep.id);
-      // Try supabase public upload via worker
-      const idToken = await lhAuth.currentUser.getIdToken();
-      const res = await fetch(`${WORKER_URL}/api/upload-homework`, {
-        method:"POST",
-        headers:{ "Authorization": "Bearer " + idToken },
-        body: form
-      });
-      const data = await res.json();
-      if(data && data.ok && data.url) fileUrl = data.url;
-      else { toast("อัปโหลดไฟล์ไม่สำเร็จ: " + (data?.error||""), "i-alert"); if(status) status.innerHTML=""; return; }
+      fileUrl = await uploadHomeworkToSupabase(pendingFile, ep.id);
+      uploaded = true;
     } catch(e){
-      toast("อัปโหลดไฟล์ไม่สำเร็จ", "i-alert");
+      LH_DEBUG.err("supabase upload failed", e);
+    }
+    // Fallback to worker
+    if(!uploaded){
+      try{
+        fileUrl = await uploadHomeworkViaWorker(pendingFile, ep.id);
+        uploaded = true;
+      } catch(e2){
+        LH_DEBUG.err("worker upload failed", e2);
+      }
+    }
+    if(!uploaded){
+      toast("อัปโหลดไฟล์ไม่สำเร็จ — ลองใหม่อีกครั้ง", "i-alert");
       if(status) status.innerHTML = "";
       return;
     }
   }
-  state.homework[ep.id] = {
-    text, fileUrl, submittedAt: Date.now()
-  };
+
+  state.homework[ep.id] = { text, fileUrl, submittedAt: Date.now() };
   save();
   LH_pushHomework(ep, text, fileUrl);
   pendingFile = null;
@@ -3131,7 +2830,7 @@ window.submitHomework = async function(id){
     sheet.innerHTML = renderLessonSheet(ep);
     setTimeout(() => initPlayer(ep), 60);
   }
-  toast("✅ ส่งการบ้านแล้ว!", "i-check-circle");
+  toast("ส่งการบ้านแล้ว!", "i-check-circle");
 };
 
 /* ============================================================
@@ -3141,7 +2840,6 @@ document.querySelectorAll('.nav-item').forEach(el => {
   el.addEventListener('click', () => switchScreen(el.dataset.screen));
 });
 
-/* Expose */
 window.switchScreen = switchScreen;
 window.openLesson = openLesson;
 window.closeSheet = closeSheet;
@@ -3149,17 +2847,10 @@ window.toggleMonth = toggleMonth;
 window.handleEpClick = handleEpClick;
 window.onSearchInput = onSearchInput;
 
-/* Global error handlers */
-window.addEventListener("error", (e) => {
-  LH_DEBUG.err("global error", e.error || e.message);
-});
-window.addEventListener("unhandledrejection", (e) => {
-  LH_DEBUG.err("unhandled rejection", e.reason);
-});
+window.addEventListener("error", (e) => { LH_DEBUG.err("global error", e.error || e.message); });
+window.addEventListener("unhandledrejection", (e) => { LH_DEBUG.err("unhandled rejection", e.reason); });
 
-/* Render on load if already authed/guest */
 if(LH.ready) render();
-
 </script>
 </body>
 </html>
