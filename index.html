@@ -18,16 +18,14 @@
   --line:rgba(37,99,235,.10);--shadow:0 8px 24px rgba(37,99,235,.10);
 }
 html,body{height:100%;}
-body{margin:0;font-family:'Prompt',system-ui,-apple-system,"Segoe UI",sans-serif;
+body{margin:0;font-family:'Prompt',system-ui,-apple-system,sans-serif;
   background:radial-gradient(1000px 500px at 10% 0%,#dbeafe 0%,transparent 60%),
              radial-gradient(900px 500px at 100% 10%,#e0ecff 0%,transparent 55%),#eaf2ff;
   color:var(--brown);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 button{font-family:inherit;}
 .ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;flex-shrink:0;}
-
 body.lh-locked .app,body.lh-locked .bottomnav{display:none !important;}
-
 .app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);
   position:relative;display:flex;flex-direction:column;box-shadow:0 0 70px rgba(37,99,235,.14);}
 .appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:11px;
@@ -50,17 +48,14 @@ body.lh-locked .app,body.lh-locked .bottomnav{display:none !important;}
 .logout-btn{width:34px;height:34px;border-radius:11px;border:1px solid var(--blue-100);
   background:var(--blue-50);color:var(--blue-700);display:grid;place-items:center;cursor:pointer;flex-shrink:0;}
 .logout-btn:active{transform:scale(.94);}
-
 #guestBanner{display:none;padding:9px 16px;background:linear-gradient(135deg,#fff7ed,#ffedd5);
   border-bottom:1px solid #fed7aa;font-size:11.5px;color:#92400e;
   align-items:center;justify-content:space-between;gap:10px;}
 #guestBanner span{flex:1;font-weight:500;}
 #guestBanner button{border:none;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;
   padding:6px 12px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;}
-
 main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
-
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;
   background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 58%,#1e3a8a 100%);
   color:#fff;box-shadow:0 16px 34px rgba(37,99,235,.30);}
@@ -82,12 +77,10 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .hero-mini-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;}
 .hero-foot .txt{font-size:12px;line-height:1.5;color:rgba(255,255,255,.9);}
 .hero-foot .txt b{font-size:15px;display:block;color:#fff;font-weight:600;}
-
 .sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 11px;}
 .sec-title h2{font-size:15px;margin:0;font-weight:600;color:var(--brown);
   display:flex;align-items:center;gap:7px;}
 .sec-title h2 svg{width:16px;height:16px;color:var(--blue-600);}
-
 .card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);
   border:1px solid rgba(255,255,255,.9);}
 .next-card{display:flex;gap:14px;align-items:center;cursor:pointer;
@@ -101,7 +94,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .next-info small{font-size:11.5px;color:var(--brown-3);display:block;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .next-card > svg{color:var(--blue-500);}
-
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
 .stat{background:#fff;border-radius:18px;padding:14px 8px;text-align:center;
   box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);}
@@ -109,14 +101,12 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .stat .ico-wrap svg{width:22px;height:22px;color:var(--blue-600);}
 .stat .num{font-size:19px;font-weight:700;color:var(--blue-700);margin-top:6px;line-height:1.1;}
 .stat .cap{font-size:10.5px;color:var(--brown-3);margin-top:2px;}
-
 .quote{margin-top:14px;display:flex;gap:12px;align-items:flex-start;
   background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;
   border-radius:18px;padding:15px 16px;}
 .quote .q-ico{color:#f59e0b;flex-shrink:0;}
 .quote .q-ico svg{width:20px;height:20px;stroke-width:2;}
 .quote p{margin:0;font-size:12.5px;line-height:1.65;color:#92400e;}
-
 .btn{border:none;cursor:pointer;font-family:inherit;border-radius:14px;font-weight:600;
   font-size:13.5px;padding:13px 18px;transition:.18s;display:inline-flex;
   align-items:center;justify-content:center;gap:7px;}
@@ -131,7 +121,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .btn-block{width:100%;}
 .step-num{width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue-700);
   display:inline-grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;}
-
 .month{background:#fff;border-radius:22px;margin-bottom:12px;box-shadow:var(--shadow);
   overflow:hidden;border:1px solid rgba(255,255,255,.9);}
 .month-head{width:100%;display:flex;align-items:center;gap:13px;padding:15px 16px;
@@ -155,7 +144,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
   color:var(--blue-700);margin:12px 6px 8px;}
 .week-title::before{content:'';width:4px;height:14px;border-radius:99px;
   background:linear-gradient(180deg,#60a5fa,#1d4ed8);}
-
 .ep{width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;margin-bottom:7px;
   background:#fbfdff;border:1px solid #eef4ff;border-radius:15px;cursor:pointer;
   text-align:left;font-family:inherit;position:relative;overflow:hidden;
@@ -186,7 +174,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .ep.soon{opacity:.5;cursor:not-allowed;background:#f7f9fd;}
 .ep.soon .ep-title{font-style:italic;}
 .ep.soon .ep-mark svg{color:#b3c0d4;}
-
 .sheet{position:fixed;inset:0;z-index:120;max-width:520px;margin:0 auto;background:var(--bg);
   transform:translateY(100%);transition:transform .36s cubic-bezier(.4,0,.2,1);
   overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;}
@@ -204,8 +191,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sheet-head .sh-info small{font-size:11px;color:var(--brown-3);}
 .sheet-body{padding:16px 16px 40px;}
-
-/* PLAYER */
 .player-card{position:relative;width:100%;aspect-ratio:16/9;background:#000;
   border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
   border:1px solid var(--blue-100);isolation:isolate;}
@@ -304,7 +289,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 }
 .player-card:fullscreen .vbar,.player-card:-webkit-full-screen .vbar{
   padding:50px 20px max(16px,env(safe-area-inset-bottom));}
-
 .lesson-title{font-size:18px;font-weight:600;margin:18px 0 6px;color:var(--brown);line-height:1.4;}
 .lesson-desc{font-size:13px;color:var(--brown-2);line-height:1.7;margin:0 0 4px;font-weight:300;}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px;}
@@ -314,7 +298,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .chip svg{width:11px;height:11px;stroke-width:2.2;}
 .chip.gold{background:#fffbeb;color:#b45309;border-color:#fde68a;}
 .chip.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
-
 .hw-card{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);
   margin-top:6px;border:1px solid rgba(255,255,255,.9);}
 .hw-card .hw-head{display:flex;align-items:center;gap:8px;font-size:13.5px;
@@ -356,7 +339,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
   color:var(--green);font-weight:500;margin-top:10px;}
 .hw-status svg{width:14px;height:14px;stroke-width:2.2;}
 .action-stack{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
-
 .hw-item{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;
   padding:14px;box-shadow:var(--shadow);margin-bottom:10px;border-left:4px solid #fbbf24;cursor:pointer;}
 .hw-item.done{border-left-color:var(--green);}
@@ -375,7 +357,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .hw-empty .empty-ico{color:#c9d6e8;margin-bottom:12px;display:inline-block;}
 .hw-empty .empty-ico svg{width:56px;height:56px;stroke-width:1.4;}
 .hw-empty p{margin:0;font-size:13px;line-height:1.7;}
-
 .prog-hero{background:linear-gradient(135deg,#ffffff,#f2f8ff);border-radius:26px;
   padding:22px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--blue-100);}
 .ring-wrap{position:relative;width:150px;height:150px;margin:0 auto;}
@@ -406,7 +387,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .ach .em svg{width:22px;height:22px;color:#7c8ba3;stroke-width:1.9;margin:0 auto;}
 .ach.on .em svg{color:#f59e0b;}
 .ach .nm{font-size:9.5px;color:var(--brown-3);margin-top:5px;display:block;line-height:1.3;}
-
 .chart-card{background:#fff;border-radius:18px;padding:14px;
   box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);}
 .chart-title{display:flex;justify-content:space-between;align-items:center;
@@ -460,7 +440,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .goal-info h3 svg{width:15px;height:15px;color:var(--blue-600);stroke-width:2;}
 .goal-info p{font-size:11.5px;color:var(--brown-3);margin:0;line-height:1.6;}
 .goal-info .goal-done{color:var(--green);font-weight:600;}
-
 .profile-card{background:linear-gradient(135deg,#3b82f6,#1d4ed8 65%,#1e3a8a);
   border-radius:26px;padding:26px 20px;text-align:center;color:#fff;
   box-shadow:0 16px 34px rgba(37,99,235,.3);position:relative;overflow:hidden;}
@@ -486,7 +465,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .menu-row .mt{flex:1;font-size:13px;font-weight:500;color:var(--brown);}
 .menu-row .ma{font-size:12px;color:var(--brown-3);display:flex;align-items:center;gap:4px;}
 .menu-row .ma svg{width:14px;height:14px;stroke-width:2;}
-
 .bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;
   max-width:520px;z-index:60;display:flex;justify-content:space-around;align-items:flex-end;
   padding:8px 6px calc(8px + env(safe-area-inset-bottom));
@@ -505,7 +483,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
   padding:0 4px;background:#ef4444;color:#fff;border-radius:99px;font-size:9.5px;
   font-weight:700;line-height:16px;box-shadow:0 2px 6px rgba(239,68,68,.4);display:none;}
 .nav-dot.show{display:block;}
-
 .toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);
   background:linear-gradient(135deg,#1e3a8a,#0b2e6f);color:#fff;padding:13px 20px;
   border-radius:16px;font-size:13px;line-height:1.5;box-shadow:0 14px 34px rgba(11,46,111,.4);
@@ -515,7 +492,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .toast-ico{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 ::-webkit-scrollbar{width:0;height:0;}
-
 #lhOverlay{position:fixed;inset:0;z-index:900;display:flex;align-items:center;
   justify-content:center;padding:22px;
   background:radial-gradient(900px 500px at 20% 0%,#dbeafe,transparent 60%),
@@ -559,7 +535,6 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 @keyframes lhSpin{to{transform:rotate(360deg);}}
 .lh-loading p{font-size:12.5px;color:#9b8272;margin:0;}
 .lh-loading small{font-size:10.5px;color:#c4b8a8;margin:0;}
-
 #debugModal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;
   justify-content:center;padding:16px;background:rgba(11,46,111,.92);
   backdrop-filter:blur(10px);font-family:'Prompt',sans-serif;}
@@ -580,10 +555,8 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 .dm-btn:active{transform:scale(.96);}
 .dm-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round;}
-.dm-guest{background:linear-gradient(135deg,#10b981,#059669);color:#fff;
-  box-shadow:0 8px 20px rgba(16,185,129,.35);}
-.dm-reload{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;
-  box-shadow:0 8px 20px rgba(37,99,235,.35);}
+.dm-guest{background:linear-gradient(135deg,#10b981,#059669);color:#fff;}
+.dm-reload{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;}
 .dm-report-head{display:flex;justify-content:space-between;align-items:center;
   margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e5e7eb;}
 .dm-report-head span{font-size:12px;font-weight:600;color:var(--brown);}
@@ -592,12 +565,8 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
   display:inline-flex;align-items:center;gap:5px;}
 .dm-copy svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;}
 #dmReport{background:#0f172a;color:#93c5fd;padding:14px;border-radius:12px;
-  font-family:'SF Mono','Monaco','Consolas',monospace;font-size:10.5px;
-  line-height:1.55;overflow-x:auto;white-space:pre;max-height:340px;overflow-y:auto;
-  -webkit-user-select:text;user-select:text;margin:0;}
-#dmReport::-webkit-scrollbar{width:8px;height:8px;}
-#dmReport::-webkit-scrollbar-thumb{background:#334155;border-radius:4px;}
-#dmReport::-webkit-scrollbar-track{background:#1e293b;}
+  font-family:'SF Mono',monospace;font-size:10.5px;line-height:1.55;
+  overflow-x:auto;white-space:pre;max-height:340px;overflow-y:auto;margin:0;}
 .dm-tip{font-size:11px;color:var(--brown-3);margin-top:12px;line-height:1.6;
   background:#f8fafc;padding:11px 13px;border-radius:11px;border:1px solid #e2e8f0;}
 .dm-tip b{color:var(--brown);}
@@ -616,6 +585,7 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="4" y="4.4" width="16" height="17.6" rx="3.2"/><path d="M9 4.4h6v2.8H9z"/><path d="M8.4 12.6 10.8 15l4.8-4.8"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11.5"/><path d="M9.4 20V4.5"/><path d="M14.8 20v-6"/><path d="M20.2 20V8"/><path d="M2.6 20h18.8"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6c0-4.2 3.4-6.8 7.6-6.8s7.6 2.6 7.6 6.8"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><circle cx="17" cy="8" r="3"/><path d="M22 21c0-3-2-5-5-5"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M11 6 4 12l7 6V6z" fill="currentColor" stroke="none"/><path d="M20 6l-7 6 7 6V6z" fill="currentColor" stroke="none"/></symbol>
@@ -655,6 +625,7 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13.5" r="3.8"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></symbol>
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v14"/><path d="m6 13 6 6 6-6"/><path d="M4 21h16"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
 <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
@@ -718,12 +689,10 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
     <div class="dm-body">
       <div class="dm-actions">
         <button class="dm-btn dm-guest" onclick="enterGuestMode()">
-          <svg><use href="#i-play"/></svg>
-          ลองเข้าไปก่อน
+          <svg><use href="#i-play"/></svg> ลองเข้าไปก่อน
         </button>
         <button class="dm-btn dm-reload" onclick="location.reload()">
-          <svg><use href="#i-refresh"/></svg>
-          ลองอีกครั้ง
+          <svg><use href="#i-refresh"/></svg> ลองอีกครั้ง
         </button>
       </div>
       <div class="dm-report-head">
@@ -735,8 +704,7 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
       </div>
       <pre id="dmReport">กำลังรวบรวมข้อมูล…</pre>
       <div class="dm-tip">
-        <b>วิธีแก้:</b> คัดลอก report ด้านบน ส่งให้ผู้พัฒนาหรือวางในแชท
-        — หรือกด <b>"ลองเข้าไปก่อน"</b> เพื่อใช้งานแบบออฟไลน์
+        <b>วิธีแก้:</b> คัดลอก report ด้านบน ส่งให้ผู้พัฒนา — หรือกด <b>"ลองเข้าไปก่อน"</b> เพื่อใช้งานแบบออฟไลน์
       </div>
     </div>
   </div>
@@ -746,12 +714,9 @@ main{flex:1;padding:16px 16px 118px;animation:fade .28s ease;}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
-/* ============================================================
-   DEBUG SYSTEM
-   ============================================================ */
+/* ============ DEBUG ============ */
 const LH_DEBUG = {
-  logs: [], errors: [], network: [], authEvents: [],
-  startTime: Date.now(),
+  logs: [], errors: [], network: [], authEvents: [], startTime: Date.now(),
   _add(type, msg, data){
     const entry = { t: Date.now(), type, msg: String(msg || ""), data: data ? String(data).slice(0, 300) : "" };
     this.logs.push(entry);
@@ -783,76 +748,32 @@ const LH_DEBUG = {
   },
   report(){
     const L = [];
-    L.push("╔══════════════════════════════════════════════");
-    L.push("║  landahouse DEBUG REPORT");
-    L.push("╚══════════════════════════════════════════════");
-    L.push("");
-    L.push("⏱ Time:      " + new Date().toISOString());
-    L.push("⏳ Uptime:    " + Math.round((Date.now() - this.startTime) / 1000) + "s");
-    L.push("🌐 URL:       " + location.href);
-    L.push("📱 Platform:  " + (navigator.platform || "unknown"));
-    L.push("🧭 Lang:      " + (navigator.language || "unknown"));
-    L.push("🔍 UA:        " + navigator.userAgent);
-    L.push("📶 Online:    " + (navigator.onLine ? "yes" : "no"));
-    L.push("");
+    L.push("╔═══ landahouse DEBUG REPORT ═══╗");
+    L.push("⏱ " + new Date().toISOString() + " · up " + Math.round((Date.now()-this.startTime)/1000) + "s");
+    L.push("🌐 " + location.href);
+    L.push("🔍 " + navigator.userAgent);
     L.push("─── CONFIG ───");
-    try{
-      L.push("projectId:   " + (FIREBASE_CONFIG?.projectId || "MISSING"));
-      L.push("apiKey:      " + (FIREBASE_CONFIG?.apiKey ? String(FIREBASE_CONFIG.apiKey).slice(0,15) + "..." : "MISSING"));
-      L.push("authDomain:  " + (FIREBASE_CONFIG?.authDomain || "MISSING"));
-      L.push("worker:      " + (typeof WORKER_URL !== "undefined" ? WORKER_URL : "MISSING"));
-    } catch(e) { L.push("config error: " + e.message); }
-    L.push("");
-    L.push("─── SDK CHECK ───");
-    L.push("firebase:    " + (typeof firebase !== "undefined" ? "✅ loaded" : "❌ NOT loaded"));
-    L.push("firebase.auth: " + (typeof firebase !== "undefined" && firebase.auth ? "✅" : "❌"));
-    L.push("");
-    L.push("─── AUTH STATE ───");
-    try{ L.push("currentUser: " + (lhAuth?.currentUser ? lhAuth.currentUser.email : "null")); }
-    catch(e) { L.push("currentUser: ERROR " + e.message); }
-    L.push("LH.ready:    " + LH.ready);
-    L.push("LH.guest:    " + (LH.guest ? "true" : "false"));
-    L.push("LH.profile:  " + JSON.stringify(LH.profile || null));
-    L.push("");
-    L.push("─── AUTH EVENTS (last " + this.authEvents.length + ") ───");
-    this.authEvents.slice(-15).forEach(a => L.push(`[${new Date(a.t).toISOString().slice(11,19)}] ${a.e}`));
-    L.push("");
-    L.push("─── NETWORK (last " + this.network.length + ") ───");
-    this.network.slice(-20).forEach(n => {
-      const time = new Date(n.t).toISOString().slice(11,19);
-      L.push(`[${time}] ${String(n.status).padEnd(5)} ${String(n.ms).padStart(5)}ms ${n.url}`);
-    });
-    L.push("");
+    try{ L.push("project: " + FIREBASE_CONFIG.projectId + " · worker: " + WORKER_URL); }catch(e){}
+    L.push("─── STATE ───");
+    try{ L.push("user: " + (lhAuth?.currentUser?.email || "null") + " · ready: " + LH.ready + " · guest: " + LH.guest); }catch(e){}
+    L.push("─── AUTH EVENTS ───");
+    this.authEvents.slice(-10).forEach(a => L.push(`[${new Date(a.t).toISOString().slice(11,19)}] ${a.e}`));
+    L.push("─── NETWORK ───");
+    this.network.slice(-15).forEach(n => L.push(`[${new Date(n.t).toISOString().slice(11,19)}] ${n.status} ${n.ms}ms ${n.url}`));
     L.push("─── ERRORS (" + this.errors.length + ") ───");
-    this.errors.slice(-20).forEach(e => L.push(e));
-    L.push("");
-    L.push("─── LOGS (last 40) ───");
-    this.logs.slice(-40).forEach(l => {
-      const time = new Date(l.t).toISOString().slice(11,19);
-      L.push(`[${time}][${l.type}] ${l.msg}${l.data ? " → " + l.data : ""}`);
-    });
-    L.push("");
-    L.push("═══════════════════════════════════════════════");
-    L.push("END OF REPORT · landahouse");
+    this.errors.slice(-15).forEach(e => L.push(e));
     return L.join("\n");
   }
 };
-
 (function(){
-  const _log = console.log.bind(console);
-  const _warn = console.warn.bind(console);
-  const _err = console.error.bind(console);
+  const _log = console.log.bind(console), _warn = console.warn.bind(console), _err = console.error.bind(console);
   console.log = (...a) => { LH_DEBUG._add("info", a.map(x => String(x)).join(" ")); _log(...a); };
   console.warn = (...a) => { LH_DEBUG._add("warn", a.map(x => String(x)).join(" ")); _warn(...a); };
   console.error = (...a) => { LH_DEBUG._add("error", a.map(x => String(x)).join(" ")); _err(...a); };
 })();
-LH_DEBUG.add("info", "debug system initialized");
 
-/* ============================================================
-   CONFIG
-   ============================================================ */
+/* ============ CONFIG ============ */
 const WORKER_URL = "https://landahouse.bangcairot.workers.dev";
-
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBzEyR7uBVdtimX7OMC74BYfqBikSDBV0c",
   authDomain: "landahouse.firebaseapp.com",
@@ -861,7 +782,6 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "856147939387",
   appId: "1:856147939387:web:9740370c07e49f004fcc1e"
 };
-
 const SUPABASE_URL = "https://gkdeddpwfjhgtacbgkmc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WO5kNj565G-52Qf7IHX1bQ_PcAH1hYE";
 const VIDEO_BUCKET = "videos";
@@ -873,9 +793,7 @@ const MONTH1_VIDEOS = Array.from({ length: 16 }, (_, i) => {
   return publicUrl(VIDEO_BUCKET, `${VIDEO_MONTH1_PATH}/ep${ep}.mp4`);
 });
 
-/* ============================================================
-   DATA
-   ============================================================ */
+/* ============ DATA ============ */
 const COURSE = [
   { month:1, tag:"ปูพื้นฐาน", sub:"Parts of Speech → Present Simple", weeks:[
     { week:1, eps:[["Self Introduction","แนะนำตัวผู้สอนและผู้เรียน"],["เกี่ยวกับโปรแกรมและภาพรวมภาษาอังกฤษ","ภาพรวมเส้นทางการเรียน 6 เดือน"],["Parts of Speech","ชนิดของคำในภาษาอังกฤษ"],["Pronoun /pron./","Parts of Speech 1"]]},
@@ -936,49 +854,35 @@ const ENCOURAGE = [
   "สำเร็จอีกบท! อย่าลืมส่งการบ้านด้วยนะ 📝",
   "เก่งจริง ๆ! ภาษาอังกฤษไม่ยาก ถ้าเราไม่หยุด 🏆"
 ];
-
-/* MILESTONES */
 const MILESTONES = [
-  { key:'first', at:1, icon:'🌱', title:'เริ่มต้นแล้ว!', msg:'ก้าวแรกของความสำเร็จ\nเริ่มต้นได้ดีมาก รักษาจังหวะนี้ไว้นะ' },
-  { key:'five', at:5, icon:'🔥', title:'5 บทแรก!', msg:'ไฟแรงมาก!\nเรียนวันละนิด เดี๋ยวก็เก่งเอง' },
-  { key:'ten', at:10, icon:'⚡', title:'10 บท!', msg:'10 บทแล้ว!\nคุณกำลังไปได้สวยเลย' },
-  { key:'quarter', at:Math.ceil(TOTAL/4), icon:'⭐', title:'ผ่าน 1/4 แล้ว!', msg:'ผ่านไป 25% ของคอร์สแล้ว!\nเส้นทางอีกยาว แต่คุณทำได้' },
-  { key:'month1', at:16, icon:'👑', title:'จบเดือน 1!', msg:'จบเดือนแรกได้แล้ว!\nพื้นฐานแน่นแล้ว ลุยต่อได้เลย' },
-  { key:'halfway', at:Math.ceil(TOTAL/2), icon:'🎯', title:'ครึ่งทาง!', msg:'ครึ่งทางแล้ว!\nเก่งมาก อย่าเพิ่งหยุดนะ' },
-  { key:'fifty', at:50, icon:'💎', title:'50 บท!', msg:'50 บทแล้ว!\nคุณทำได้เกินครึ่งทางแล้ว' },
-  { key:'all', at:TOTAL, icon:'🏆', title:'จบคอร์ส!', msg:'คุณเรียนจบทุกบทแล้ว!\nเป็นความสำเร็จที่น่าภาคภูมิใจมาก' }
+  { key:'first', at:1, icon:'🌱', title:'เริ่มต้นแล้ว!', msg:'ก้าวแรกของความสำเร็จ' },
+  { key:'five', at:5, icon:'🔥', title:'5 บทแรก!', msg:'ไฟแรงมาก!' },
+  { key:'ten', at:10, icon:'⚡', title:'10 บท!', msg:'คุณกำลังไปได้สวยเลย' },
+  { key:'quarter', at:Math.ceil(TOTAL/4), icon:'⭐', title:'ผ่าน 1/4 แล้ว!', msg:'ผ่านไป 25% ของคอร์สแล้ว' },
+  { key:'month1', at:16, icon:'👑', title:'จบเดือน 1!', msg:'พื้นฐานแน่นแล้ว ลุยต่อได้เลย' },
+  { key:'halfway', at:Math.ceil(TOTAL/2), icon:'🎯', title:'ครึ่งทาง!', msg:'เก่งมาก อย่าเพิ่งหยุดนะ' },
+  { key:'fifty', at:50, icon:'💎', title:'50 บท!', msg:'คุณทำได้เกินครึ่งทางแล้ว' },
+  { key:'all', at:TOTAL, icon:'🏆', title:'จบคอร์ส!', msg:'คุณเรียนจบทุกบทแล้ว!' }
 ];
 
-/* ============================================================
-   STATE
-   ============================================================ */
+/* ============ STATE ============ */
 const KEY = "landahouse_v6";
 const DEFAULTS = { watched:{}, homework:{}, progress:{}, duration:{}, name:"ผู้เรียน", streak:3, milestones:{}, generation:"" };
 let state = JSON.parse(JSON.stringify(DEFAULTS));
-try{
-  const raw = localStorage.getItem(KEY);
-  if(raw) state = Object.assign(state, JSON.parse(raw));
-}catch(e){}
+try{ const raw = localStorage.getItem(KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){}
 if(!state.milestones) state.milestones = {};
 if(!state.generation) state.generation = "";
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
-/* ============================================================
-   FIREBASE INIT
-   ============================================================ */
+/* ============ FIREBASE ============ */
 const lhOverlay = document.getElementById("lhOverlay");
 const lhCard = document.getElementById("lhCard");
 const debugModal = document.getElementById("debugModal");
-
 const LH = { user: null, profile: null, ready: false, guest: false };
 window.LH = LH;
-
-let lhAuth = null;
-let lhAuthFired = false;
-let lhAuthTimeout = null;
+let lhAuth = null, lhAuthFired = false, lhAuthTimeout = null;
 
 function escapeHtml(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-
 function lhLogoHTML(){
   return `<div class="lh-logo">
     <svg viewBox="0 0 32 32">
@@ -990,16 +894,9 @@ function lhLogoHTML(){
     </svg>
   </div>`;
 }
-
 function lhShowLoading(msg, hint){
-  lhCard.innerHTML = `
-    <div class="lh-loading">
-      <div class="spin"></div>
-      <p>${msg || "กำลังตรวจสอบสิทธิ์…"}</p>
-      ${hint ? `<small>${hint}</small>` : ""}
-    </div>`;
+  lhCard.innerHTML = `<div class="lh-loading"><div class="spin"></div><p>${msg || "กำลังตรวจสอบสิทธิ์…"}</p>${hint ? `<small>${hint}</small>` : ""}</div>`;
 }
-
 function lhShowLogin(mode = "login", errMsg = ""){
   lhCard.innerHTML = `
     ${lhLogoHTML()}
@@ -1013,47 +910,38 @@ function lhShowLogin(mode = "login", errMsg = ""){
     <input class="lh-in" id="lhEmail" type="email" placeholder="อีเมล" autocomplete="email">
     <input class="lh-in" id="lhPass" type="password" placeholder="รหัสผ่าน (≥ 6 ตัว)" autocomplete="${mode==="signup"?"new-password":"current-password"}">
     ${mode==="signup" ? `<input class="lh-in" id="lhName" type="text" placeholder="ชื่อที่ใช้แสดง">` : ``}
-    ${mode==="signup" ? `<input class="lh-in" id="lhGen" type="text" placeholder="รุ่น (เช่น 1/2025, A1)" maxlength="30">` : ``}
-    <button class="lh-btn" id="lhGo" onclick="lhSubmit('${mode}')">
-      ${mode==="login" ? "เข้าสู่ระบบ" : "สร้างบัญชี"}
-    </button>
-    <button class="lh-btn ghost" onclick="enterGuestMode()" style="margin-top:12px">
-      🔓 ลองเข้าไปก่อน (โหมดทดลอง)
-    </button>
+    ${mode==="signup" ? `<input class="lh-in" id="lhGen" type="text" placeholder="รุ่นที่ (ตัวเลข เช่น 1, 2, 3)" maxlength="20" inputmode="numeric">` : ``}
+    <button class="lh-btn" id="lhGo" onclick="lhSubmit('${mode}')">${mode==="login" ? "เข้าสู่ระบบ" : "สร้างบัญชี"}</button>
+    <button class="lh-btn ghost" onclick="enterGuestMode()" style="margin-top:12px">🔓 ลองเข้าไปก่อน (โหมดทดลอง)</button>
   `;
   lhCard.querySelectorAll(".lh-in").forEach(el => {
     el.addEventListener("keydown", (e) => { if(e.key === "Enter") lhSubmit(mode); });
   });
   setTimeout(() => { const f = document.getElementById("lhEmail"); if(f) f.focus(); }, 80);
 }
-
 function lhShowPending(profile){
   lhCard.innerHTML = `
     ${lhLogoHTML()}
     <div class="lh-pend">
       <span class="em">⏳</span>
       <h3>รอผู้จัดอนุมัติ</h3>
-      <p>บัญชี <b>${escapeHtml(profile.email)}</b><br>ถูกสร้างแล้ว แต่ยังไม่ได้รับอนุมัติ<br>
-        กรุณารอผู้จัดอนุมัติ แล้วกด "ตรวจสอบสถานะอีกครั้ง"</p>
+      <p>บัญชี <b>${escapeHtml(profile.email)}</b><br>ถูกสร้างแล้ว แต่ยังไม่ได้รับอนุมัติ</p>
       <button class="lh-btn" id="lhRecheck" onclick="lhRecheck()">ตรวจสอบสถานะอีกครั้ง</button>
       <button class="lh-btn ghost" onclick="lhSignOut()">ออกจากระบบ</button>
     </div>`;
 }
-
 function lhShowRejected(){
   lhCard.innerHTML = `
     ${lhLogoHTML()}
     <div class="lh-pend">
       <span class="em">🚫</span>
       <h3>คำขอไม่ถูกอนุมัติ</h3>
-      <p>หากต้องการใช้งาน กรุณาติดต่อผู้จัด<br><b>hem8426@gmail.com</b></p>
+      <p>ติดต่อผู้จัด <b>hem8426@gmail.com</b></p>
       <button class="lh-btn" onclick="lhSignOut()">กลับหน้าเข้าสู่ระบบ</button>
     </div>`;
 }
-
 function lhShowError(msg){ lhShowLogin("login", msg); }
 
-/* ============ DEBUG MODAL ============ */
 function showDebugModal(title, subtitle, errorObj){
   try{
     document.getElementById("dmTitle").textContent = title || "ไม่สามารถเข้าใช้งานได้";
@@ -1061,11 +949,7 @@ function showDebugModal(title, subtitle, errorObj){
     if(errorObj) LH_DEBUG.err(subtitle || title, errorObj);
     document.getElementById("dmReport").textContent = LH_DEBUG.report();
     debugModal.classList.add("show");
-    LH_DEBUG.add("info", "debug modal shown: " + title);
-  } catch(e){
-    console.error("showDebugModal failed:", e);
-    alert("Error: " + title + "\n" + (errorObj?.message || ""));
-  }
+  } catch(e){ console.error("showDebugModal failed:", e); }
 }
 function hideDebugModal(){ debugModal.classList.remove("show"); }
 window.dmCopy = async function(){
@@ -1085,7 +969,6 @@ window.dmCopy = async function(){
   }
 };
 
-/* ============ GUEST MODE ============ */
 window.enterGuestMode = function(){
   LH.guest = true; LH.ready = true; LH.user = null;
   LH.profile = { email: "guest@local", name: state.name || "ผู้เยี่ยมชม", role: "guest", status: "guest", generation: "" };
@@ -1095,11 +978,10 @@ window.enterGuestMode = function(){
   const banner = document.getElementById("guestBanner");
   if(banner) banner.style.display = "flex";
   try{ render(); }catch(e){ console.error("render in guest:", e); }
-  toast("เข้าโหมดทดลองแล้ว — ใช้งานได้ตามปกติ", "i-check-circle");
+  toast("เข้าโหมดทดลองแล้ว", "i-check-circle");
   LH_DEBUG.authEvent("entered guest mode");
   try{ localStorage.setItem("lh_guest", "1"); }catch(e){}
 };
-
 window.lhExitGuest = function(){
   LH.guest = false; LH.ready = false;
   try{ localStorage.removeItem("lh_guest"); }catch(e){}
@@ -1108,12 +990,23 @@ window.lhExitGuest = function(){
   document.body.classList.add("lh-locked");
   lhOverlay.classList.remove("hide");
   lhShowLogin("login");
-  LH_DEBUG.authEvent("exited guest mode → login");
 };
-
-/* ============ AUTH ACTIONS ============ */
 window.lhSetMode = function(mode){ lhShowLogin(mode); };
 
+/* ============ GENERATION HELPERS ============ */
+function normalizeGenInput(input){
+  let s = String(input || '').trim();
+  s = s.replace(/^รุ่น(?:ที่)?\s*/i, '').trim();
+  return s;
+}
+function formatGen(gen){
+  if(!gen) return "";
+  const s = String(gen).trim();
+  if(/^\d+$/.test(s)) return `รุ่นที่ ${s}`;
+  return s;
+}
+
+/* ============ AUTH ACTIONS ============ */
 window.lhSubmit = async function(mode){
   const emailEl = document.getElementById("lhEmail");
   const passEl = document.getElementById("lhPass");
@@ -1121,17 +1014,13 @@ window.lhSubmit = async function(mode){
   const genEl  = document.getElementById("lhGen");
   const errEl  = document.getElementById("lhErr");
   const btn    = document.getElementById("lhGo");
-
   const email = (emailEl?.value || "").trim();
   const pass  = passEl?.value || "";
   const name  = (nameEl?.value || "").trim();
-  const generation = (genEl?.value || "").trim();
-
+  const generation = normalizeGenInput(genEl?.value || "");
   if(errEl) errEl.style.display = "none";
   if(btn){ btn.disabled = true; btn.textContent = "กำลังดำเนินการ…"; }
-
   LH_DEBUG.authEvent("submit " + mode + " " + email);
-
   try{
     if(!email || !pass) throw new Error("กรุณากรอกอีเมลและรหัสผ่าน");
     if(!lhAuth) throw new Error("Firebase Auth ยังไม่พร้อม");
@@ -1157,7 +1046,7 @@ window.lhSubmit = async function(mode){
       "invalid-credential": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
       "user-not-found": "ไม่พบบัญชีนี้ — กดสมัครใหม่",
       "too-many-requests": "ลองบ่อยเกินไป รอสัก 1 นาทีก่อนลองใหม่",
-      "network-request-failed": "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ — ตรวจอินเทอร์เน็ต",
+      "network-request-failed": "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้",
       "operation-not-allowed": "ยังไม่เปิด Email/Password ใน Firebase Console"
     };
     for(const k in map){ if(msg.includes(k)){ msg = map[k]; break; } }
@@ -1165,7 +1054,6 @@ window.lhSubmit = async function(mode){
     if(btn){ btn.disabled = false; btn.textContent = mode === "login" ? "เข้าสู่ระบบ" : "สร้างบัญชี"; }
   }
 };
-
 window.lhSignOut = async function(){
   try{ await lhAuth.signOut(); }catch(e){}
   LH.guest = false; LH.ready = false; LH.user = null; LH.profile = null;
@@ -1174,7 +1062,6 @@ window.lhSignOut = async function(){
   if(banner) banner.style.display = "none";
   LH_DEBUG.authEvent("signed out");
 };
-
 window.lhRecheck = async function(){
   const btn = document.getElementById("lhRecheck");
   if(btn){ btn.disabled = true; btn.textContent = "กำลังตรวจสอบ…"; }
@@ -1182,27 +1069,22 @@ window.lhRecheck = async function(){
   catch(e){ LH_DEBUG.err("recheck failed", e); showDebugModal("ตรวจสอบสถานะไม่สำเร็จ", "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้", e); }
 };
 
-/* ============ PULL DATA FROM SHEET ============ */
+/* ============ PULL DATA ============ */
 async function lhPullDataFromSheet(){
   try{
     const user = lhAuth.currentUser;
     if(!user) return;
     const idToken = await user.getIdToken();
     const res = await fetch(`${WORKER_URL}/api/pull-data`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ idToken })
     });
     const data = await res.json();
     if(!data.ok) return;
-
     let mergedProgress = 0, mergedHw = 0;
     for(const p of (data.progress || [])){
       const epId = p.EpId;
-      if(epId && !state.watched[epId]){
-        state.watched[epId] = Number(p.WatchedAt) || Date.now();
-        mergedProgress++;
-      }
+      if(epId && !state.watched[epId]){ state.watched[epId] = Number(p.WatchedAt) || Date.now(); mergedProgress++; }
     }
     for(const h of (data.homework || [])){
       const epId = h.EpId;
@@ -1217,37 +1099,27 @@ async function lhPullDataFromSheet(){
     }
     if(mergedProgress > 0 || mergedHw > 0){
       save();
-      LH_DEBUG.add("info", `pulled from sheet: ${mergedProgress} progress, ${mergedHw} homework`);
-      toast(`ซิงก์ข้อมูลจากเซิร์ฟเวอร์แล้ว (${mergedProgress} บท, ${mergedHw} การบ้าน)`, "i-check-circle");
+      LH_DEBUG.add("info", `pulled: ${mergedProgress} progress, ${mergedHw} hw`);
+      toast(`ซิงก์จากเซิร์ฟเวอร์ (${mergedProgress} บท, ${mergedHw} การบ้าน)`, "i-check-circle");
       render();
       setTimeout(checkMilestones, 800);
-    } else {
-      LH_DEBUG.add("info", "pull-data: no new items to merge");
     }
-  } catch(e){
-    LH_DEBUG.err("pull data failed", e);
-  }
+  } catch(e){ LH_DEBUG.err("pull data failed", e); }
 }
 
 /* ============ REGISTER + CHECK ============ */
 async function lhRegisterAndCheck(){
   const user = lhAuth.currentUser;
   if(!user) throw new Error("not logged in");
-
   LH_DEBUG.authEvent("registerAndCheck start: " + user.email);
-
   const idToken = await user.getIdToken(true);
-  LH_DEBUG.add("info", "got idToken (len=" + idToken.length + ")");
-
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), 10000);
-
   let res, data;
   const t0 = performance.now();
   try{
     res = await fetch(`${WORKER_URL}/api/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         idToken,
         generation: window._pendingGeneration || state.generation || ""
@@ -1259,18 +1131,14 @@ async function lhRegisterAndCheck(){
     clearTimeout(tid);
   } catch(e){
     clearTimeout(tid);
-    const ms = Math.round(performance.now() - t0);
-    LH_DEBUG.net(`${WORKER_URL}/api/register`, "ERR", ms);
+    LH_DEBUG.net(`${WORKER_URL}/api/register`, "ERR", Math.round(performance.now() - t0));
     if(e.name === "AbortError") throw new Error("เซิร์ฟเวอร์ใช้เวลานานเกินไป (timeout 10s)");
     throw new Error("เชื่อมต่อ worker ไม่ได้: " + (e.message || "unknown"));
   }
-
   const text = await res.text();
   try{ data = JSON.parse(text); }
   catch(_){ throw new Error("worker ตอบกลับไม่ถูกต้อง (HTTP " + res.status + "): " + text.slice(0, 100)); }
-
   if(!res.ok || !data.ok) throw new Error(data.error || `worker HTTP ${res.status}`);
-
   LH.user = user;
   LH.profile = {
     email: data.email, name: data.name, role: data.role,
@@ -1278,9 +1146,7 @@ async function lhRegisterAndCheck(){
   };
   if(data.generation){ state.generation = data.generation; save(); }
   window._pendingGeneration = null;
-
-  LH_DEBUG.authEvent("register ok: " + JSON.stringify(LH.profile));
-
+  LH_DEBUG.authEvent("register ok");
   if(data.status === "approved"){
     lhOverlay.classList.add("hide");
     document.body.classList.remove("lh-locked");
@@ -1291,92 +1157,74 @@ async function lhRegisterAndCheck(){
     LH_DEBUG.authEvent("✅ approved → entering app");
     return;
   }
-  if(data.status === "pending"){ lhShowPending(LH.profile); LH_DEBUG.authEvent("⏳ pending"); return; }
-  if(data.status === "rejected"){ lhShowRejected(); LH_DEBUG.authEvent("🚫 rejected"); return; }
+  if(data.status === "pending"){ lhShowPending(LH.profile); return; }
+  if(data.status === "rejected"){ lhShowRejected(); return; }
   lhShowPending(LH.profile);
 }
 
 /* ============ INIT ============ */
 (async function lhInit(){
-  LH_DEBUG.add("info", "starting auth init");
-
   if(typeof firebase === "undefined" || !firebase.initializeApp){
-    LH_DEBUG.err("Firebase SDK not loaded", new Error("firebase undefined"));
-    showDebugModal("โหลด Firebase SDK ไม่สำเร็จ",
-      "CDN gstatic.com อาจถูกบล็อก — ลองปิด AdBlocker / เปลี่ยนเน็ต / รีโหลดหน้า",
-      new Error("firebase SDK missing"));
+    showDebugModal("โหลด Firebase SDK ไม่สำเร็จ", "ตรวจอินเทอร์เน็ต / ปิด AdBlocker", new Error("sdk missing"));
     return;
   }
-  LH_DEBUG.add("info", "Firebase SDK loaded");
-
   if(!FIREBASE_CONFIG.apiKey || String(FIREBASE_CONFIG.apiKey).indexOf("REPLACE") === 0){
-    LH_DEBUG.err("Firebase config not set");
-    showDebugModal("ยังไม่ได้ตั้งค่า Firebase",
-      "แก้ FIREBASE_CONFIG ในโค้ดให้เป็นค่าจริงจาก Firebase Console",
-      new Error("config missing"));
+    showDebugModal("ยังไม่ได้ตั้งค่า Firebase", "แก้ FIREBASE_CONFIG", new Error("config missing"));
     return;
   }
-  LH_DEBUG.add("info", "config looks valid");
-
-  if(localStorage.getItem("lh_guest") === "1"){
-    LH_DEBUG.add("info", "restoring guest mode from previous session");
-    enterGuestMode();
-    return;
-  }
-
+  if(localStorage.getItem("lh_guest") === "1"){ enterGuestMode(); return; }
   try{
     firebase.initializeApp(FIREBASE_CONFIG);
     lhAuth = firebase.auth();
-    LH_DEBUG.add("info", "firebase.auth() created · projectId=" + FIREBASE_CONFIG.projectId);
   } catch(e){
-    LH_DEBUG.err("firebase.initializeApp failed", e);
-    showDebugModal("เริ่มต้น Firebase ไม่สำเร็จ", e.message || "unknown", e);
-    return;
+    showDebugModal("เริ่มต้น Firebase ไม่สำเร็จ", e.message, e); return;
   }
-
   lhAuthTimeout = setTimeout(() => {
     if(!lhAuthFired){
-      LH_DEBUG.err("onAuthStateChanged timeout after 8s");
-      showDebugModal("Firebase ไม่ตอบสนอง",
-        "อาจเกิดจาก AdBlocker, network ช้า, หรือ Firebase project ยังไม่เปิด Email/Password",
-        new Error("auth timeout 8s"));
+      showDebugModal("Firebase ไม่ตอบสนอง", "ลองปิด AdBlocker / เปลี่ยนเน็ต", new Error("timeout 8s"));
     }
   }, 8000);
-
-  try{
-    lhAuth.onAuthStateChanged(async (user) => {
-      lhAuthFired = true;
-      if(lhAuthTimeout){ clearTimeout(lhAuthTimeout); lhAuthTimeout = null; }
-
-      LH_DEBUG.authEvent("onAuthStateChanged: " + (user ? user.email : "null"));
-
-      try{
-        if(!user){
-          LH.user = null; LH.profile = null; LH.ready = false;
-          document.body.classList.add("lh-locked");
-          lhOverlay.classList.remove("hide");
-          lhShowLogin("login");
-          return;
-        }
-        lhShowLoading("กำลังตรวจสอบสิทธิ์…", user.email);
-        try{ await lhRegisterAndCheck(); }
-        catch(e){
-          LH_DEBUG.err("register failed", e);
-          showDebugModal("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้",
-            e.message || "Worker ไม่ตอบสนอง — ตรวจ URL / Sheet ID / การแชร์", e);
-        }
-      } catch(e){
-        LH_DEBUG.err("auth callback error", e);
-        showDebugModal("เกิดข้อผิดพลาด", e.message || "unknown", e);
+  lhAuth.onAuthStateChanged(async (user) => {
+    lhAuthFired = true;
+    if(lhAuthTimeout){ clearTimeout(lhAuthTimeout); lhAuthTimeout = null; }
+    LH_DEBUG.authEvent("authStateChanged: " + (user ? user.email : "null"));
+    try{
+      if(!user){
+        LH.user = null; LH.profile = null; LH.ready = false;
+        document.body.classList.add("lh-locked");
+        lhOverlay.classList.remove("hide");
+        lhShowLogin("login");
+        return;
       }
-    });
-  } catch(e){
-    LH_DEBUG.err("onAuthStateChanged setup failed", e);
-    showDebugModal("ตั้งค่า auth listener ไม่สำเร็จ", e.message || "unknown", e);
-  }
+      lhShowLoading("กำลังตรวจสอบสิทธิ์…", user.email);
+      try{ await lhRegisterAndCheck(); }
+      catch(e){
+        LH_DEBUG.err("register failed", e);
+        showDebugModal("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้", e.message, e);
+      }
+    } catch(e){ LH_DEBUG.err("auth callback error", e); showDebugModal("เกิดข้อผิดพลาด", e.message, e); }
+  });
+  setupAutoLogout();
 })();
 
-/* ============ WORKER API HELPERS ============ */
+/* ============ AUTO-LOGOUT 1HR ============ */
+const AUTO_LOGOUT_MS = 60 * 60 * 1000;
+let _lastActivity = Date.now();
+function _resetActivity(){ _lastActivity = Date.now(); }
+function setupAutoLogout(){
+  ['click', 'keydown', 'touchstart'].forEach(evt => {
+    document.addEventListener(evt, _resetActivity, { passive: true });
+  });
+  setInterval(() => {
+    if(LH.user && !LH.guest && (Date.now() - _lastActivity) > AUTO_LOGOUT_MS){
+      LH_DEBUG.authEvent("auto-logout after 1h inactivity");
+      toast('ออโต้ล็อกเอาท์เนื่องจากไม่ใช้งาน 1 ชั่วโมง', 'i-clock');
+      lhSignOut();
+    }
+  }, 60000);
+}
+
+/* ============ WORKER API ============ */
 async function lhApiPost(path, body){
   if(!lhAuth || !lhAuth.currentUser) return null;
   const idToken = await lhAuth.currentUser.getIdToken();
@@ -1385,10 +1233,8 @@ async function lhApiPost(path, body){
   const tid = setTimeout(() => ctrl.abort(), 8000);
   try{
     const res = await fetch(`${WORKER_URL}${path}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ idToken, ...body }),
-      signal: ctrl.signal
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken, ...body }), signal: ctrl.signal
     });
     clearTimeout(tid);
     LH_DEBUG.net(`${WORKER_URL}${path}`, res.status, Math.round(performance.now() - t0));
@@ -1396,11 +1242,9 @@ async function lhApiPost(path, body){
   } catch(e){
     clearTimeout(tid);
     LH_DEBUG.net(`${WORKER_URL}${path}`, "ERR", Math.round(performance.now() - t0));
-    LH_DEBUG.err("api post failed: " + path, e);
     return null;
   }
 }
-
 window.LH_pushProgress = async function(ep){
   if(!LH.ready || LH.guest || !ep) return;
   await lhApiPost("/api/progress", {
@@ -1409,14 +1253,10 @@ window.LH_pushProgress = async function(ep){
 };
 window.LH_pushHomework = async function(ep, text, fileUrl){
   if(!LH.ready || LH.guest || !ep) return;
-  await lhApiPost("/api/homework", {
-    epId: ep.id, title: ep.title, text: text || "", fileUrl: fileUrl || ""
-  });
+  await lhApiPost("/api/homework", { epId: ep.id, title: ep.title, text: text || "", fileUrl: fileUrl || "" });
 };
 
-/* ============================================================
-   APP LOGIC
-   ============================================================ */
+/* ============ APP LOGIC ============ */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ico = (name, style="") => `<svg class="ico"${style?` style="${style}"`:''}><use href="#${name}"/></svg>`;
 const indexOf = ep => FLAT.findIndex(x => x.id === ep.id);
@@ -1467,18 +1307,11 @@ function epPct(ep){
   const d = state.duration[ep.id] || 0, t = state.progress[ep.id] || 0;
   return d ? Math.min(99, Math.round(t/d*100)) : 0;
 }
-function videoUrlFor(ep){
-  if(ep.month === 1) return MONTH1_VIDEOS[ep.no - 1] || "";
-  return "";
-}
+function videoUrlFor(ep){ if(ep.month === 1) return MONTH1_VIDEOS[ep.no - 1] || ""; return ""; }
 function hwTaskFor(ep){
-  return `สรุปเนื้อหา "${ep.title}" เป็นภาษาอังกฤษ 3 ประโยค + ยกตัวอย่างประโยคของตัวเอง 2 ประโยค แล้วพิมพ์ส่งในกล่องด้านล่าง หรือแนบไฟล์ (รูป/เสียง/PDF) ก็ได้`;
+  return `สรุปเนื้อหา "${ep.title}" เป็นภาษาอังกฤษ 3 ประโยค + ยกตัวอย่างประโยคของตัวเอง 2 ประโยค แล้วพิมพ์ส่งในกล่องด้านล่าง หรือแนบไฟล์`;
 }
-function fmt(s){
-  s = Math.max(0, Math.floor(s || 0));
-  const m = Math.floor(s/60), x = s%60;
-  return String(m).padStart(2,'0') + ':' + String(x).padStart(2,'0');
-}
+function fmt(s){ s = Math.max(0, Math.floor(s || 0)); const m = Math.floor(s/60), x = s%60; return String(m).padStart(2,'0') + ':' + String(x).padStart(2,'0'); }
 function formatSize(bytes){
   if(!bytes) return "0 B";
   if(bytes < 1024) return bytes + " B";
@@ -1507,17 +1340,14 @@ function launchConfetti(){
   canvas.width = window.innerWidth; canvas.height = window.innerHeight;
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
-  const colors = ['#3b82f6', '#60a5fa', '#fbbf24', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#06b6d4'];
+  const colors = ['#3b82f6','#60a5fa','#fbbf24','#f59e0b','#10b981','#8b5cf6','#ec4899','#06b6d4'];
   const particles = [];
   for(let i = 0; i < 180; i++){
-    particles.push({
-      x: Math.random() * canvas.width, y: -20 - Math.random() * 120,
-      vx: (Math.random() - 0.5) * 5, vy: 2.5 + Math.random() * 5,
-      size: 5 + Math.random() * 7, color: colors[Math.floor(Math.random() * colors.length)],
-      rotation: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.25,
-      shape: Math.random() > 0.5 ? 'rect' : 'circle', life: 1,
-      gravity: 0.15 + Math.random() * 0.1
-    });
+    particles.push({ x: Math.random()*canvas.width, y: -20-Math.random()*120, vx: (Math.random()-0.5)*5,
+      vy: 2.5+Math.random()*5, size: 5+Math.random()*7,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      rotation: Math.random()*Math.PI*2, rotSpeed: (Math.random()-0.5)*0.25,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle', life: 1, gravity: 0.15+Math.random()*0.1 });
   }
   const startTs = performance.now(), duration = 3800;
   function tick(ts){
@@ -1528,15 +1358,14 @@ function launchConfetti(){
       if(elapsed > duration - 800) p.life -= 0.025;
       ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
       ctx.translate(p.x, p.y); ctx.rotate(p.rotation); ctx.fillStyle = p.color;
-      if(p.shape === 'rect') ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
-      else { ctx.beginPath(); ctx.arc(0, 0, p.size/2, 0, Math.PI * 2); ctx.fill(); }
+      if(p.shape === 'rect') ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+      else { ctx.beginPath(); ctx.arc(0, 0, p.size/2, 0, Math.PI*2); ctx.fill(); }
       ctx.restore();
     }
     if(elapsed < duration) requestAnimationFrame(tick); else canvas.remove();
   }
   requestAnimationFrame(tick);
 }
-
 function showMilestone(m){
   const popup = document.createElement('div');
   popup.className = 'ms-popup';
@@ -1546,29 +1375,19 @@ function showMilestone(m){
   popup.innerHTML = `
     <div style="background:linear-gradient(150deg,#ffffff 0%,#f0f7ff 100%);
       border-radius:32px;padding:36px 28px 28px;text-align:center;
-      box-shadow:0 40px 100px rgba(11,46,111,.55),0 0 0 1px rgba(255,255,255,.5) inset;
-      transform:scale(.7) translateY(30px);
-      transition:transform .55s cubic-bezier(.34,1.56,.64,1);
-      max-width:340px;width:100%;position:relative;overflow:hidden;">
-      <div style="font-size:72px;line-height:1;margin-bottom:14px;position:relative;z-index:1;
-        display:inline-block;animation:msBounce 1.4s ease-in-out infinite;
+      box-shadow:0 40px 100px rgba(11,46,111,.55);transform:scale(.7) translateY(30px);
+      transition:transform .55s cubic-bezier(.34,1.56,.64,1);max-width:340px;width:100%;">
+      <div style="font-size:72px;line-height:1;margin-bottom:14px;display:inline-block;
         filter:drop-shadow(0 8px 20px rgba(245,158,11,.45));">${m.icon}</div>
-      <h2 style="font-size:21px;font-weight:700;color:#4a3226;margin:0 0 8px;
-        position:relative;z-index:1;">${esc(m.title)}</h2>
-      <p style="font-size:13px;color:#6b4c3b;line-height:1.7;margin:0 0 20px;
-        position:relative;z-index:1;font-weight:400;">${esc(m.msg).replace(/\n/g,'<br>')}</p>
+      <h2 style="font-size:21px;font-weight:700;color:#4a3226;margin:0 0 8px;">${esc(m.title)}</h2>
+      <p style="font-size:13px;color:#6b4c3b;line-height:1.7;margin:0 0 20px;">${esc(m.msg).replace(/\n/g,'<br>')}</p>
       <button onclick="this.closest('.ms-popup').remove()"
         style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;
         border-radius:14px;padding:13px 24px;font-size:14px;font-weight:600;cursor:pointer;
-        font-family:inherit;box-shadow:0 10px 26px rgba(37,99,235,.4);position:relative;
-        z-index:1;display:inline-flex;align-items:center;gap:8px;">
+        font-family:inherit;box-shadow:0 10px 26px rgba(37,99,235,.4);display:inline-flex;align-items:center;gap:8px;">
         ${ico('i-check-circle')} เยี่ยมมาก!
       </button>
-    </div>
-    <style>
-      @keyframes msBounce{0%,100%{transform:translateY(0) rotate(0deg);}
-        50%{transform:translateY(-12px) rotate(4deg);}}
-    </style>`;
+    </div>`;
   document.body.appendChild(popup);
   requestAnimationFrame(() => {
     popup.style.opacity = "1"; popup.style.pointerEvents = "auto";
@@ -1582,14 +1401,8 @@ function showMilestone(m){
     }
   });
   setTimeout(() => launchConfetti(), 200);
-  setTimeout(() => {
-    if(popup.parentNode){
-      popup.style.opacity = "0"; popup.style.pointerEvents = "none";
-      setTimeout(() => popup.remove(), 400);
-    }
-  }, 12000);
+  setTimeout(() => { if(popup.parentNode){ popup.style.opacity = "0"; setTimeout(() => popup.remove(), 400); } }, 12000);
 }
-
 function checkMilestones(){
   const done = watchedCount();
   for(const m of MILESTONES){
@@ -1601,18 +1414,14 @@ function checkMilestones(){
     }
   }
 }
-
 function initMilestones(){
   const done = watchedCount();
   let changed = false;
   for(const m of MILESTONES){
-    if(done >= m.at && !state.milestones[m.key]){
-      state.milestones[m.key] = Date.now() - 1000; changed = true;
-    }
+    if(done >= m.at && !state.milestones[m.key]){ state.milestones[m.key] = Date.now() - 1000; changed = true; }
   }
   if(changed) save();
 }
-
 function animateNumbers(){
   document.querySelectorAll('.num[data-anim]').forEach(el => {
     const target = parseInt(el.dataset.anim, 10);
@@ -1628,9 +1437,7 @@ function animateNumbers(){
   });
 }
 
-/* ============================================================
-   SCREENS
-   ============================================================ */
+/* ============ SCREENS ============ */
 let currentScreen = "home";
 let openMonths = new Set();
 
@@ -1678,9 +1485,7 @@ function renderHome(){
         <svg class="ico" style="width:38px;height:38px;stroke-width:1.6"><use href="#i-trophy"/></svg>
       </div>
       <h3 style="margin:10px 0 6px;font-size:15px">เรียนครบทุกบทแล้ว!</h3>
-      <p style="margin:0;font-size:12.5px;color:var(--brown-3);line-height:1.7">
-        คุณทำสำเร็จแล้ว รอเดือนที่ 6 เปิดให้เรียนเร็ว ๆ นี้
-      </p>
+      <p style="margin:0;font-size:12.5px;color:var(--brown-3);line-height:1.7">คุณทำสำเร็จแล้ว</p>
     </div>
   `}
   <div class="stats">
@@ -1695,19 +1500,15 @@ function renderHome(){
         <span class="step-num">1</span><div>ดูวิดีโอ <b>Ep. ${cur.no}</b> ให้จบ (90% ขึ้นไป)</div>
       </div>
       <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6;margin-top:11px">
-        <span class="step-num">2</span><div>แตะเพื่อแสดง/ซ่อนเครื่องมือ · แตะสองครั้งซ้าย/ขวาเพื่อเลื่อน ±10 วิ</div>
+        <span class="step-num">2</span><div>แตะเพื่อแสดง/ซ่อนเครื่องมือ · แตะสองครั้งซ้าย/ขวา ±10 วิ</div>
       </div>
       <div style="display:flex;align-items:center;gap:11px;font-size:13px;color:var(--brown-2);line-height:1.6;margin-top:11px">
-        <span class="step-num">3</span><div>ทำการบ้าน + แนบไฟล์ แล้วกดส่งให้เรียบร้อย</div>
+        <span class="step-num">3</span><div>ทำการบ้าน + แนบไฟล์ แล้วกดส่ง</div>
       </div>
       <button class="btn btn-primary btn-block" style="margin-top:16px" onclick="openLesson('${cur.id}')">
         เริ่มเรียนเลย ${ico('i-arrow-right')}
       </button>
-    ` : `
-      <div style="text-align:center;font-size:13px;color:var(--brown-3);line-height:1.7">
-        วันนี้คุณทำครบทุกภารกิจแล้ว พักผ่อนให้เต็มที่นะ
-      </div>
-    `}
+    ` : `<div style="text-align:center;font-size:13px;color:var(--brown-3);line-height:1.7">ภารกิจวันนี้เสร็จแล้ว</div>`}
   </div>
   <div class="quote">
     <div class="q-ico">${ico('i-heart')}</div>
@@ -1730,18 +1531,12 @@ function renderCourse(){
     <div class="month ${open ? "open" : ""}">
       <button class="month-head" onclick="toggleMonth(${m.month})">
         <div class="month-num">${m.month}</div>
-        <div class="m-info">
-          <b>เดือนที่ ${m.month} · ${esc(m.tag)}</b>
-          <small>${esc(m.sub)}</small>
-        </div>
+        <div class="m-info"><b>เดือนที่ ${m.month} · ${esc(m.tag)}</b><small>${esc(m.sub)}</small></div>
         <div class="chev">${ico('i-chevron-down')}</div>
       </button>
       <div class="month-bar"><i style="width:${st.pct}%"></i></div>
       <div class="month-body">
-        ${m.weeks.map(w => `
-          <div class="week-title">สัปดาห์ที่ ${w.week}</div>
-          ${renderWeekEps(m.month, w.week)}
-        `).join("")}
+        ${m.weeks.map(w => `<div class="week-title">สัปดาห์ที่ ${w.week}</div>${renderWeekEps(m.month, w.week)}`).join("")}
       </div>
     </div>`;
   }).join("")}`;
@@ -1770,17 +1565,12 @@ function toggleMonth(m){
   if(openMonths.has(m)) openMonths.delete(m); else openMonths.add(m);
   render();
 }
-
 function handleEpClick(id){
   const ep = FLAT.find(x => x.id === id);
   if(!ep) return;
   const st = epStatus(ep);
-  if(st === "locked"){
-    const prev = FLAT[indexOf(ep)-1];
-    toast(`ต้องเรียน Ep. ${prev.no} ให้จบก่อนนะ`, "i-lock");
-    return;
-  }
-  if(st === "soon"){ toast("บทนี้ยังไม่เปิดให้เรียน รอติดตามนะ", "i-clock"); return; }
+  if(st === "locked"){ const prev = FLAT[indexOf(ep)-1]; toast(`ต้องเรียน Ep. ${prev.no} ก่อนนะ`, "i-lock"); return; }
+  if(st === "soon"){ toast("ยังไม่เปิดให้เรียน", "i-clock"); return; }
   openLesson(id);
 }
 
@@ -1798,44 +1588,33 @@ function renderHomework(){
       <p>ยังไม่มีการบ้านนะ<br>เริ่มเรียนบทแรกก่อน แล้วการบ้านจะปรากฏที่นี่</p>
     </div>` : ""}
   ${pending.length > 0 ? `
-    <div class="sec-title" style="margin:14px 4px 10px">
-      <h2 style="font-size:13px;color:#b45309">${ico('i-clock')} ยังไม่ได้ส่ง</h2>
-    </div>
+    <div class="sec-title" style="margin:14px 4px 10px"><h2 style="font-size:13px;color:#b45309">${ico('i-clock')} ยังไม่ได้ส่ง</h2></div>
     ${pending.map(ep => `
       <div class="hw-item" onclick="openLesson('${ep.id}', true)">
         <div class="hw-ico">${ico('i-clipboard')}</div>
-        <div class="hw-info">
-          <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
-          <small>เดือนที่ ${ep.month} · สัปดาห์ที่ ${ep.week}</small>
-        </div>
+        <div class="hw-info"><b>Ep. ${ep.no}: ${esc(ep.title)}</b><small>เดือนที่ ${ep.month} · สัปดาห์ที่ ${ep.week}</small></div>
         ${ico('i-chevron-right')}
       </div>`).join("")}
   ` : ""}
   ${done.length > 0 ? `
-    <div class="sec-title" style="margin:18px 4px 10px">
-      <h2 style="font-size:13px;color:#047857">${ico('i-check-circle')} ส่งแล้ว</h2>
-    </div>
+    <div class="sec-title" style="margin:18px 4px 10px"><h2 style="font-size:13px;color:#047857">${ico('i-check-circle')} ส่งแล้ว</h2></div>
     ${done.map(ep => {
       const hw = state.homework[ep.id] || {};
       const hasFile = !!hw.file;
       return `
       <div class="hw-item done" onclick="openLesson('${ep.id}', true)">
         <div class="hw-ico">${ico('i-check-circle')}</div>
-        <div class="hw-info">
-          <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
-          <small>ส่งเมื่อ ${new Date(hw.at || 0).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}${hasFile ? " · มีไฟล์แนบ" : ""}</small>
-        </div>
+        <div class="hw-info"><b>Ep. ${ep.no}: ${esc(ep.title)}</b><small>ส่งเมื่อ ${new Date(hw.at || 0).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}${hasFile ? " · มีไฟล์แนบ" : ""}</small></div>
         ${ico('i-chevron-right')}
       </div>`;
     }).join("")}
   ` : ""}
   <div class="quote" style="margin-top:18px">
     <div class="q-ico">${ico('i-pen')}</div>
-    <p>การบ้านคือกระจกสะท้อนความเข้าใจของเรา — ส่งทุกครั้งที่เรียนจบนะ</p>
+    <p>การบ้านคือกระจกสะท้อนความเข้าใจของเรา</p>
   </div>`;
 }
 
-/* ============ CHART ============ */
 function renderDailyGoal(watchedList){
   const DAY = 86400000;
   const today = new Date(); today.setHours(0,0,0,0);
@@ -1843,24 +1622,20 @@ function renderDailyGoal(watchedList){
   const todayCount = watchedList.filter(w => w.ts >= todayStart && w.ts < todayStart + DAY).length;
   const dailyGoal = 2;
   const goalPct = Math.min(100, Math.round(todayCount / dailyGoal * 100));
-  const c = 2 * Math.PI * 28;
-  const offset = c * (1 - goalPct/100);
+  const c = 2 * Math.PI * 28, offset = c * (1 - goalPct/100);
   const done = todayCount >= dailyGoal;
   return `
   <div class="goal-card">
     <div class="goal-ring">
       <svg viewBox="0 0 68 68" width="68" height="68">
         <circle class="bg" cx="34" cy="34" r="28"/>
-        <circle class="fg" cx="34" cy="34" r="28"
-          stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+        <circle class="fg" cx="34" cy="34" r="28" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
       </svg>
       <div class="pct">${todayCount}/${dailyGoal}</div>
     </div>
     <div class="goal-info">
       <h3>${ico('i-target')} เป้าหมายวันนี้</h3>
-      <p>${done
-        ? '<span class="goal-done">✅ ครบเป้าหมายแล้ว! เก่งมาก</span>'
-        : `ดูอีก ${dailyGoal - todayCount} คลิปก็ครบเป้าหมายวันนี้`}</p>
+      <p>${done ? '<span class="goal-done">✅ ครบเป้าหมายแล้ว! เก่งมาก</span>' : `ดูอีก ${dailyGoal - todayCount} คลิปก็ครบเป้าหมายวันนี้`}</p>
     </div>
   </div>`;
 }
@@ -1873,26 +1648,15 @@ function renderAttendanceChart(){
     .filter(w => w.ts > 0).sort((a,b) => a.ts - b.ts);
   const totalWatched = watchedList.length;
   const remaining = TOTAL - totalWatched;
-
   if(totalWatched === 0){
     return `
       <div class="sec-title"><h2>${ico('i-chart')} กราฟการเข้าเรียน</h2></div>
       <div class="card" style="text-align:center;padding:40px 24px">
-        <div style="color:#cbd5e1;margin-bottom:14px">
-          <svg class="ico" style="width:52px;height:52px;stroke-width:1.4"><use href="#i-chart"/></svg>
-        </div>
-        <div style="font-size:14px;color:var(--brown-2);font-weight:500;margin-bottom:8px">
-          ยังไม่มีข้อมูลการเข้าเรียน
-        </div>
-        <div style="font-size:12px;color:var(--brown-3);line-height:1.7;margin-bottom:4px">
-          เริ่มดูวิดีโอแรก แล้วกราฟจะแสดงพัฒนาการของคุณที่นี่
-        </div>
-        <button class="empty-cta" onclick="goToCourse()">
-          ${ico('i-play')} ไปเริ่มเรียนกันเลย
-        </button>
+        <div style="color:#cbd5e1;margin-bottom:14px"><svg class="ico" style="width:52px;height:52px;stroke-width:1.4"><use href="#i-chart"/></svg></div>
+        <div style="font-size:14px;color:var(--brown-2);font-weight:500;margin-bottom:8px">ยังไม่มีข้อมูลการเข้าเรียน</div>
+        <div style="font-size:12px;color:var(--brown-3);line-height:1.7">เริ่มดูวิดีโอแรก แล้วกราฟจะแสดงพัฒนาการของคุณ</div>
       </div>`;
   }
-
   const today = new Date(); today.setHours(0,0,0,0);
   const days = [];
   for(let i = 13; i >= 0; i--){
@@ -1904,7 +1668,6 @@ function renderAttendanceChart(){
   }
   const maxDay = Math.max(...days.map(d => d.count), 1);
   const daySum = days.reduce((a,b) => a + b.count, 0);
-
   const currentYear = new Date().getFullYear();
   const currentMonthIdx = new Date().getMonth();
   const monthNames = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -1917,136 +1680,67 @@ function renderAttendanceChart(){
   }
   const maxMonth = Math.max(...months.map(m => m.count), 1);
   const monthSum = months.reduce((a,b) => a + b.count, 0);
-
-  const last7  = watchedList.filter(w => w.ts >= now - 7*DAY).length;
+  const last7 = watchedList.filter(w => w.ts >= now - 7*DAY).length;
   const lastWeek = watchedList.filter(w => w.ts >= now - 14*DAY && w.ts < now - 7*DAY).length;
   const last28 = watchedList.filter(w => w.ts >= now - 28*DAY).length;
   const avgPerDay = last28 > 0 ? last28 / 28 : 0;
   const firstWatch = watchedList[0].ts;
-  const daysSinceStart  = Math.floor((now - firstWatch) / DAY);
+  const daysSinceStart = Math.floor((now - firstWatch) / DAY);
   const weeksSinceStart = Math.floor(daysSinceStart / 7);
-  const weeksRemaining  = Math.max(0, COURSE_WEEKS - weeksSinceStart);
+  const weeksRemaining = Math.max(0, COURSE_WEEKS - weeksSinceStart);
   let weeksToFinish = null;
   if(last7 > 0 && remaining > 0) weeksToFinish = Math.ceil(remaining / last7);
   let requiredPerWeek = null;
   if(weeksRemaining > 0 && remaining > 0) requiredPerWeek = Math.ceil(remaining / weeksRemaining);
-
   const dailyBars = days.map((d, idx) => {
     const h = d.count > 0 ? Math.max(8, (d.count / maxDay) * 100) : 3;
     const cls = d.count === 0 ? 'empty' : (d.isToday ? 'today' : '');
-    return `
-      <div class="daily-bar-wrap ${d.isToday ? 'today' : ''}" style="animation-delay:${idx*30}ms">
-        <div class="daily-bar ${cls}" style="height:${h}%">
-          ${d.count > 0 ? `<span class="daily-bar-count">${d.count}</span>` : ''}
-        </div>
-        <div class="daily-bar-label">${d.label}</div>
-      </div>`;
+    return `<div class="daily-bar-wrap ${d.isToday ? 'today' : ''}" style="animation-delay:${idx*30}ms"><div class="daily-bar ${cls}" style="height:${h}%">${d.count > 0 ? `<span class="daily-bar-count">${d.count}</span>` : ''}</div><div class="daily-bar-label">${d.label}</div></div>`;
   }).join('');
-
   const monthlyBars = months.map((m, idx) => {
     const h = m.count > 0 ? Math.max(8, (m.count / maxMonth) * 100) : 3;
     let cls = 'empty';
     if(m.isFuture) cls = 'future';
     else if(m.count > 0) cls = m.isCurrent ? 'today' : '';
-    return `
-      <div class="weekly-bar-wrap ${m.isCurrent ? 'today' : ''}" style="animation-delay:${idx*30}ms">
-        <div class="weekly-bar ${cls}" style="height:${h}%">
-          ${m.count > 0 ? `<span class="weekly-bar-count">${m.count}</span>` : ''}
-        </div>
-        <div class="weekly-bar-label">${m.label}</div>
-      </div>`;
+    return `<div class="weekly-bar-wrap ${m.isCurrent ? 'today' : ''}" style="animation-delay:${idx*30}ms"><div class="weekly-bar ${cls}" style="height:${h}%">${m.count > 0 ? `<span class="weekly-bar-count">${m.count}</span>` : ''}</div><div class="weekly-bar-label">${m.label}</div></div>`;
   }).join('');
-
   let projHTML = '';
   if(remaining > 0){
     const projRows = [];
     if(last7 > 0){
       const monthsE = (weeksToFinish / 4.3).toFixed(1);
-      projRows.push(`
-        <div style="display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px dashed #f2f6fd">
-          <div style="width:36px;height:36px;border-radius:11px;background:#ecfdf5;color:#059669;display:grid;place-items:center;flex-shrink:0">${ico('i-chart')}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">ถ้าดูแบบนี้ต่อไป (${last7} คลิป/สัปดาห์)</div>
-            <div style="font-size:12.5px;color:var(--brown);font-weight:500">จบในอีก <b style="color:var(--blue-700)">${weeksToFinish} สัปดาห์</b> (≈ ${monthsE} เดือน)</div>
-          </div>
-        </div>`);
+      projRows.push(`<div style="display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px dashed #f2f6fd"><div style="width:36px;height:36px;border-radius:11px;background:#ecfdf5;color:#059669;display:grid;place-items:center;flex-shrink:0">${ico('i-chart')}</div><div style="flex:1;min-width:0"><div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">ถ้าดูแบบนี้ต่อไป (${last7} คลิป/สัปดาห์)</div><div style="font-size:12.5px;color:var(--brown);font-weight:500">จบในอีก <b style="color:var(--blue-700)">${weeksToFinish} สัปดาห์</b> (≈ ${monthsE} เดือน)</div></div></div>`);
     } else {
-      projRows.push(`
-        <div style="display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px dashed #f2f6fd">
-          <div style="width:36px;height:36px;border-radius:11px;background:#fffbeb;color:#b45309;display:grid;place-items:center;flex-shrink:0">${ico('i-alert')}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">ยังไม่มีการดูในสัปดาห์นี้</div>
-            <div style="font-size:12.5px;color:var(--brown);font-weight:500">ไม่สามารถคาดการณ์ได้</div>
-          </div>
-        </div>`);
+      projRows.push(`<div style="display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px dashed #f2f6fd"><div style="width:36px;height:36px;border-radius:11px;background:#fffbeb;color:#b45309;display:grid;place-items:center;flex-shrink:0">${ico('i-alert')}</div><div style="flex:1;min-width:0"><div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">ยังไม่มีการดูในสัปดาห์นี้</div><div style="font-size:12.5px;color:var(--brown);font-weight:500">ไม่สามารถคาดการณ์ได้</div></div></div>`);
     }
     if(weeksRemaining > 0){
-      projRows.push(`
-        <div style="display:flex;gap:11px;align-items:center;padding:10px 0">
-          <div style="width:36px;height:36px;border-radius:11px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center;flex-shrink:0">${ico('i-target')}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">เพื่อจบตามกำหนด 6 เดือน</div>
-            <div style="font-size:12.5px;color:var(--brown);font-weight:500">ต้องดู <b style="color:var(--blue-700)">${requiredPerWeek} คลิป/สัปดาห์</b> (เหลือ ${weeksRemaining} สัปดาห์)</div>
-          </div>
-        </div>`);
+      projRows.push(`<div style="display:flex;gap:11px;align-items:center;padding:10px 0"><div style="width:36px;height:36px;border-radius:11px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center;flex-shrink:0">${ico('i-target')}</div><div style="flex:1;min-width:0"><div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">เพื่อจบตามกำหนด 6 เดือน</div><div style="font-size:12.5px;color:var(--brown);font-weight:500">ต้องดู <b style="color:var(--blue-700)">${requiredPerWeek} คลิป/สัปดาห์</b> (เหลือ ${weeksRemaining} สัปดาห์)</div></div></div>`);
     }
     projHTML = projRows.join('');
   } else {
-    projHTML = `
-      <div style="display:flex;gap:11px;align-items:center;padding:10px 0">
-        <div style="width:36px;height:36px;border-radius:11px;background:#ecfdf5;color:#059669;display:grid;place-items:center;flex-shrink:0">${ico('i-trophy')}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">เสร็จสิ้น</div>
-          <div style="font-size:12.5px;color:var(--brown);font-weight:500">คุณเรียนครบทุกบทแล้ว!</div>
-        </div>
-      </div>`;
+    projHTML = `<div style="display:flex;gap:11px;align-items:center;padding:10px 0"><div style="width:36px;height:36px;border-radius:11px;background:#ecfdf5;color:#059669;display:grid;place-items:center;flex-shrink:0">${ico('i-trophy')}</div><div style="flex:1;min-width:0"><div style="font-size:11px;color:var(--brown-3);margin-bottom:2px">เสร็จสิ้น</div><div style="font-size:12.5px;color:var(--brown);font-weight:500">คุณเรียนครบทุกบทแล้ว!</div></div></div>`;
   }
-
   let encMsg, encIco, encCls = '';
-  if(remaining === 0){
-    encMsg = 'คุณเรียนจบทุกบทแล้ว! เป็นความพยายามที่น่าภาคภูมิใจมาก';
-    encIco = 'i-trophy'; encCls = 'good';
-  } else if(last7 === 0){
-    encMsg = 'ยังไม่ได้ดูวิดีโอในสัปดาห์นี้เลยนะ เริ่มดูวันนี้สัก 1 คลิปก็ได้';
-    encIco = 'i-fire'; encCls = 'warn';
-  } else if(weeksToFinish !== null && weeksRemaining > 0){
-    if(weeksToFinish < weeksRemaining){
-      encMsg = `ยอดเยี่ยม! จังหวะนี้จะจบก่อนกำหนด ${weeksRemaining - weeksToFinish} สัปดาห์`;
-      encIco = 'i-trophy'; encCls = 'good';
-    } else if(weeksToFinish === weeksRemaining){
-      encMsg = 'พอดีเป๊ะ! รักษาจังหวะนี้ไว้ก็จะจบตามกำหนด';
-      encIco = 'i-target'; encCls = 'good';
-    } else if(weeksToFinish <= weeksRemaining + 2){
-      encMsg = 'ใกล้แล้ว! เพิ่มอีกนิดเดียวก็จะจบตามกำหนด สู้ ๆ';
-      encIco = 'i-fire'; encCls = '';
-    } else {
-      encMsg = 'ลองเพิ่มเป็นวันละ 1 คลิป จะช่วยให้จบเร็วขึ้นมาก';
-      encIco = 'i-fire'; encCls = 'warn';
-    }
-  } else {
-    encMsg = 'เริ่มต้นได้ดี! รักษาความสม่ำเสมอไว้';
-    encIco = 'i-sparkle'; encCls = '';
-  }
-
+  if(remaining === 0){ encMsg = 'คุณเรียนจบทุกบทแล้ว! น่าภาคภูมิใจมาก'; encIco = 'i-trophy'; encCls = 'good'; }
+  else if(last7 === 0){ encMsg = 'ยังไม่ได้ดูวิดีโอในสัปดาห์นี้เลยนะ เริ่มวันนี้สัก 1 คลิปก็ได้'; encIco = 'i-fire'; encCls = 'warn'; }
+  else if(weeksToFinish !== null && weeksRemaining > 0){
+    if(weeksToFinish < weeksRemaining){ encMsg = `ยอดเยี่ยม! จังหวะนี้จะจบก่อนกำหนด ${weeksRemaining - weeksToFinish} สัปดาห์`; encIco = 'i-trophy'; encCls = 'good'; }
+    else if(weeksToFinish === weeksRemaining){ encMsg = 'พอดีเป๊ะ! รักษาจังหวะนี้ไว้'; encIco = 'i-target'; encCls = 'good'; }
+    else if(weeksToFinish <= weeksRemaining + 2){ encMsg = 'ใกล้แล้ว! เพิ่มอีกนิดเดียว'; encIco = 'i-fire'; encCls = ''; }
+    else { encMsg = 'ลองเพิ่มเป็นวันละ 1 คลิป'; encIco = 'i-fire'; encCls = 'warn'; }
+  } else { encMsg = 'เริ่มต้นได้ดี! รักษาความสม่ำเสมอไว้'; encIco = 'i-sparkle'; encCls = ''; }
   const delta = last7 - lastWeek;
   const deltaCls = delta > 0 ? 'up' : delta < 0 ? 'down' : 'same';
   const deltaText = delta === 0 ? 'เท่าเดิม' : `${delta > 0 ? '▲' : '▼'} ${Math.abs(delta)}`;
-
   return `
     <div class="sec-title"><h2>${ico('i-chart')} กราฟการเข้าเรียน</h2></div>
     ${renderDailyGoal(watchedList)}
     <div class="chart-card" style="margin-top:10px">
-      <div class="chart-title">
-        <span>14 วันล่าสุด</span>
-        <span class="chart-total">รวม ${daySum} คลิป</span>
-      </div>
+      <div class="chart-title"><span>14 วันล่าสุด</span><span class="chart-total">รวม ${daySum} คลิป</span></div>
       <div class="daily-chart">${dailyBars}</div>
     </div>
     <div class="chart-card" style="margin-top:10px">
-      <div class="chart-title">
-        <span>12 เดือน (ปี ${currentYear})</span>
-        <span class="chart-total">รวม ${monthSum} คลิป</span>
-      </div>
+      <div class="chart-title"><span>12 เดือน (ปี ${currentYear})</span><span class="chart-total">รวม ${monthSum} คลิป</span></div>
       <div class="weekly-chart">${monthlyBars}</div>
     </div>
     <div style="display:flex;gap:10px;margin-top:10px">
@@ -2069,12 +1763,6 @@ function renderAttendanceChart(){
       <div style="color:${encCls==='good'?'#059669':encCls==='warn'?'#b45309':'#2563eb'};flex-shrink:0">${ico(encIco)}</div>
       <p style="margin:0;font-size:12.5px;line-height:1.65;color:${encCls==='good'?'#065f46':encCls==='warn'?'#92400e':'#1e40af'}">${encMsg}</p>
     </div>`;
-}
-
-function goToCourse(){
-  currentScreen = 'course';
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderProgress(){
@@ -2109,48 +1797,36 @@ function renderProgress(){
     <div class="stat"><div class="ico-wrap">${ico('i-clock')}</div><div class="num">${pending}</div><div class="cap">ค้างส่ง</div></div>
     <div class="stat"><div class="ico-wrap">${ico('i-fire')}</div><div class="num">${state.streak}</div><div class="cap">สตรีค (วัน)</div></div>
   </div>
+  ${state.generation ? `
+  <button onclick="location.href='friends.html'" style="width:100%;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#f3e8ff,#e9d5ff);border:1px solid #d8b4fe;border-radius:20px;padding:16px;cursor:pointer;font-family:inherit;text-align:left;margin-top:14px;box-shadow:0 8px 24px rgba(139,92,246,.15);transition:.18s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+    <div style="width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;flex-shrink:0">
+      <svg style="width:24px;height:24px;stroke:#7c3aed;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#i-users"/></svg>
+    </div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13.5px;font-weight:700;color:#5b21b6;margin-bottom:3px">👥 การพัฒนาของเพื่อนๆในรุ่น</div>
+      <div style="font-size:11.5px;color:#7c3aed;font-weight:500;line-height:1.5">ดูอันดับ · เหรียญรางวัล · ${formatGen(state.generation)}</div>
+    </div>
+    <svg style="width:18px;height:18px;stroke:#7c3aed;fill:none;stroke-width:2;flex-shrink:0"><use href="#i-chevron-right"/></svg>
+  </button>` : ''}
   ${renderAttendanceChart()}
   <div class="sec-title"><h2>${ico('i-chart')} ความคืบหน้าแต่ละเดือน</h2></div>
   ${COURSE.map(m => {
     const s = monthStats(m.month);
-    return `
-      <div class="month-prog">
-        <div class="mp-num">${m.month}</div>
-        <div class="mp-body">
-          <div class="mp-top"><b>เดือนที่ ${m.month} · ${esc(m.tag)}</b><span>${s.done}/${s.total}</span></div>
-          <div class="mp-bar"><i style="width:${s.pct}%"></i></div>
-        </div>
-      </div>`;
+    return `<div class="month-prog"><div class="mp-num">${m.month}</div><div class="mp-body"><div class="mp-top"><b>เดือนที่ ${m.month} · ${esc(m.tag)}</b><span>${s.done}/${s.total}</span></div><div class="mp-bar"><i style="width:${s.pct}%"></i></div></div></div>`;
   }).join("")}
   <div class="sec-title"><h2>${ico('i-trophy')} เหรียญรางวัล</h2></div>
   <div class="achieve">
-    ${badges.map(b => `
-      <div class="ach ${b.on ? "on" : ""}">
-        <span class="em">${ico(b.icon)}</span>
-        <span class="nm">${b.nm}</span>
-      </div>`).join("")}
+    ${badges.map(b => `<div class="ach ${b.on ? "on" : ""}"><span class="em">${ico(b.icon)}</span><span class="nm">${b.nm}</span></div>`).join("")}
   </div>
   <div class="quote" style="margin-top:16px">
     <div class="q-ico">${ico('i-lightbulb')}</div>
-    <p>${pct === 0 ? "ก้าวแรกสำคัญที่สุด — เริ่มวันนี้เลยนะ" :
-        pct < 30 ? "เริ่มต้นได้ดีมาก! รักษาจังหวะนี้ไว้" :
-        pct < 70 ? "มาถูกทางแล้ว ครึ่งทางอยู่ไม่ไกล" :
-        "ใกล้เส้นชัยแล้ว! อดทนอีกนิดนะ"}</p>
+    <p>${pct === 0 ? "ก้าวแรกสำคัญที่สุด — เริ่มวันนี้เลยนะ" : pct < 30 ? "เริ่มต้นได้ดีมาก!" : pct < 70 ? "มาถูกทางแล้ว" : "ใกล้เส้นชัยแล้ว!"}</p>
   </div>`;
 }
 
 function renderWeeklyAnalytics(){
   let fullWeeks = 0, partialWeeks = 0, emptyWeeks = 0;
-  COURSE.forEach(m => {
-    m.weeks.forEach(w => {
-      const weekEps = FLAT.filter(e => e.month === m.month && e.week === w.week && !e.soon);
-      if(weekEps.length === 0) return;
-      const done = weekEps.filter(isWatched).length;
-      if(done === weekEps.length) fullWeeks++;
-      else if(done > 0) partialWeeks++;
-      else emptyWeeks++;
-    });
-  });
+  COURSE.forEach(m => { m.weeks.forEach(w => { const weekEps = FLAT.filter(e => e.month === m.month && e.week === w.week && !e.soon); if(weekEps.length === 0) return; const done = weekEps.filter(isWatched).length; if(done === weekEps.length) fullWeeks++; else if(done > 0) partialWeeks++; else emptyWeeks++; }); });
   const heatmapRows = COURSE.map(m => {
     const squares = m.weeks.map(w => {
       const weekEps = FLAT.filter(e => e.month === m.month && e.week === w.week && !e.soon);
@@ -2158,11 +1834,10 @@ function renderWeeklyAnalytics(){
       let status = 'none', label = '—';
       if(total === 0){ status = 'soon'; }
       else { label = `${done}/${total}`; if(done === total) status = 'all'; else if(done > 0) status = 'partial'; }
-      return `<div class="week-square ${status}" style="flex:1;height:42px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;border:1px solid ${status==='all'?'#6ee7b7':status==='partial'?'#fcd34d':'#e2e8f0'};background:${status==='all'?'linear-gradient(135deg,#d1fae5,#a7f3d0)':status==='partial'?'linear-gradient(135deg,#fef3c7,#fde68a)':status==='soon'?'repeating-linear-gradient(45deg,#f8fafc,#f8fafc 4px,#f1f5f9 4px,#f1f5f9 8px)':'#f1f5f9'};color:${status==='all'?'#047857':status==='partial'?'#b45309':status==='soon'?'#cbd5e1':'#94a3b8'}"><span style="font-size:8px;font-weight:500;opacity:.72;line-height:1">W${w.week}</span><span style="font-size:10.5px;font-weight:700;margin-top:2px;line-height:1">${label}</span></div>`;
+      return `<div style="flex:1;height:42px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;border:1px solid ${status==='all'?'#6ee7b7':status==='partial'?'#fcd34d':'#e2e8f0'};background:${status==='all'?'linear-gradient(135deg,#d1fae5,#a7f3d0)':status==='partial'?'linear-gradient(135deg,#fef3c7,#fde68a)':status==='soon'?'repeating-linear-gradient(45deg,#f8fafc,#f8fafc 4px,#f1f5f9 4px,#f1f5f9 8px)':'#f1f5f9'};color:${status==='all'?'#047857':status==='partial'?'#b45309':status==='soon'?'#cbd5e1':'#94a3b8'}"><span style="font-size:8px;font-weight:500;opacity:.72;line-height:1">W${w.week}</span><span style="font-size:10.5px;font-weight:700;margin-top:2px;line-height:1">${label}</span></div>`;
     }).join('');
     return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><div style="font-size:10.5px;font-weight:600;color:var(--brown-2);min-width:30px">ด.${m.month}</div><div style="flex:1;display:flex;gap:5px">${squares}</div></div>`;
   }).join('');
-
   const detailsHTML = COURSE.map(m => {
     const monthEps = FLAT.filter(e => e.month === m.month && !e.soon);
     if(monthEps.length === 0) return '';
@@ -2181,7 +1856,6 @@ function renderWeeklyAnalytics(){
     }).join('');
     return `<details style="background:#fff;border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;border:1px solid rgba(255,255,255,.9)"><summary style="padding:14px 16px;cursor:pointer;font-size:12.8px;font-weight:600;color:var(--brown);display:flex;justify-content:space-between;align-items:center;list-style:none"><span>เดือนที่ ${m.month} · ${esc(m.tag)}</span><span style="font-size:10.5px;color:var(--blue-700);font-weight:700;background:var(--blue-50);padding:2px 8px;border-radius:99px;border:1px solid var(--blue-100);margin-left:auto;margin-right:8px">${monthDone}/${monthTotal}</span><span style="display:inline-block;color:#a4b2c8;width:14px;height:14px">${ico('i-chevron-down')}</span></summary><div style="padding:0 14px 14px">${weeksHTML}</div></details>`;
   }).join('');
-
   return `
   <div class="sec-title"><h2>${ico('i-calendar')} วิเคราะห์การเรียน</h2></div>
   <div style="display:flex;gap:8px;margin-bottom:12px">
@@ -2209,22 +1883,19 @@ function renderProfile(){
   const role = roleMap[profile.role] || "🎓 ผู้เรียน";
   const generation = profile.generation || state.generation || "";
   const isAdmin = profile.role === 'admin';
-
   return `
   <div class="profile-card">
     <div class="avatar"><svg><use href="#i-graduation"/></svg></div>
     <h2>${esc(state.name)}</h2>
     <p>${esc(email)}</p>
-    <p style="margin-top:6px;font-size:11.5px;opacity:.85">${role}${generation ? ' · รุ่น ' + esc(generation) : ''}</p>
+    <p style="margin-top:6px;font-size:11.5px;opacity:.85">${role}${generation ? ' · ' + formatGen(generation) : ''}</p>
     <div class="lvl-chip">${ico(progressPct() >= 50 ? 'i-star' : 'i-sprout')} ${progressPct() >= 50 ? "ระดับ Intermediate" : "ระดับ Beginner"}</div>
   </div>
-
   <div class="stats" style="margin-top:14px">
     <div class="stat"><div class="ico-wrap">${ico('i-book')}</div><div class="num">${watchedCount()}</div><div class="cap">บทที่เรียน</div></div>
     <div class="stat"><div class="ico-wrap">${ico('i-clipboard')}</div><div class="num">${submittedHomework().length}</div><div class="cap">การบ้านที่ส่ง</div></div>
     <div class="stat"><div class="ico-wrap">${ico('i-trophy')}</div><div class="num">${progressPct()}%</div><div class="cap">ความคืบหน้า</div></div>
   </div>
-
   <div class="sec-title"><h2>${ico('i-trophy')} เหรียญรางวัล</h2></div>
   <div class="achieve">
     ${[
@@ -2232,15 +1903,9 @@ function renderProfile(){
       { icon:"i-fire", nm:"10 บท", on: watchedCount() >= 10 },
       { icon:"i-star", nm:"ครึ่งทาง", on: progressPct() >= 50 },
       { icon:"i-crown", nm:"จบเดือน 1", on: monthStats(1).pct === 100 }
-    ].map(b => `
-      <div class="ach ${b.on ? "on" : ""}">
-        <span class="em">${ico(b.icon)}</span>
-        <span class="nm">${b.nm}</span>
-      </div>`).join("")}
+    ].map(b => `<div class="ach ${b.on ? "on" : ""}"><span class="em">${ico(b.icon)}</span><span class="nm">${b.nm}</span></div>`).join("")}
   </div>
-
   ${renderWeeklyAnalytics()}
-
   <div class="sec-title"><h2>${ico('i-cog')} ตั้งค่า</h2></div>
   <div class="menu-list">
     ${isAdmin ? `
@@ -2250,11 +1915,15 @@ function renderProfile(){
         <span class="ma" style="color:#7c3aed">${ico('i-arrow-right')}</span>
       </button>
     ` : ''}
+    ${state.generation ? `
+      <button class="menu-row" onclick="location.href='friends.html'">
+        <span class="mi" style="background:#f3e8ff;color:#7c3aed">${ico('i-users')}</span>
+        <span class="mt">👥 เพื่อนๆใน${formatGen(state.generation)}</span>
+        <span class="ma">${ico('i-chevron-right')}</span>
+      </button>
+    ` : ''}
     <button class="menu-row" onclick="renameUser()">
       <span class="mi">${ico('i-pen')}</span><span class="mt">เปลี่ยนชื่อที่แสดง</span><span class="ma">${ico('i-chevron-right')}</span>
-    </button>
-    <button class="menu-row" onclick="toast('ระบบแจ้งเตือนเปิดอยู่', 'i-bell')">
-      <span class="mi">${ico('i-bell')}</span><span class="mt">การแจ้งเตือนการบ้าน</span><span class="ma">เปิด</span>
     </button>
     <button class="menu-row" onclick="syncFromSheet()">
       <span class="mi">${ico('i-refresh')}</span><span class="mt">ซิงก์จากเซิร์ฟเวอร์</span><span class="ma">${ico('i-chevron-right')}</span>
@@ -2270,22 +1939,19 @@ function renderProfile(){
       <span class="ma">${ico('i-chevron-right')}</span>
     </button>
   </div>
-
   <div class="quote" style="margin-top:16px">
     <div class="q-ico">${ico('i-home')}</div>
     <p>landahouse — บ้านหลังเล็ก ๆ ที่ทำให้ภาษาอังกฤษเป็นเรื่องง่าย</p>
   </div>`;
 }
 
-/* ROUTER */
 const screens = { home:renderHome, course:renderCourse, homework:renderHomework, progress:renderProgress, profile:renderProfile };
 function render(){
   document.getElementById("main").innerHTML = screens[currentScreen]();
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.screen === currentScreen));
   const p = pendingHomework().length;
   const dot = document.getElementById("hwDot");
-  dot.textContent = p;
-  dot.classList.toggle("show", p > 0);
+  dot.textContent = p; dot.classList.toggle("show", p > 0);
   document.getElementById("streakTxt").textContent = state.streak;
   if(currentScreen === 'progress') setTimeout(animateNumbers, 80);
 }
@@ -2297,14 +1963,12 @@ document.getElementById("nav").addEventListener("click", e => {
   window.scrollTo({ top:0, behavior:"smooth" });
 });
 
-/* ============================================================
-   PLAYER
-   ============================================================ */
+/* ============ PLAYER ============ */
 const sheet = document.getElementById("sheet");
 let html5Video = null, currentEpForVideo = null, currentLessonEpId = null;
 let videoCompleted = false, lastSaveTs = 0;
 let controlsVisible = true, autoHideTimer = null;
-const AUTO_HIDE_MS = 6000; // ★ 6 วินาที
+const AUTO_HIDE_MS = 6000;
 let lastTapTs = 0, lastTapX = 0, singleTapTimer = null, isDragging = false;
 let pendingFile = null, pendingRemoveFile = false;
 
@@ -2327,7 +1991,7 @@ function setupPlayer(ep){
   const url = videoUrlFor(ep);
   if(!url){
     const loading = document.getElementById("vLoading");
-    if(loading) loading.innerHTML = `${ico('i-alert','width:26px;height:26px;color:#fbbf24;display:block;margin:0 auto 6px')} วิดีโอของเดือนนี้ยังไม่เปิดให้เรียน<br>รอติดตามนะ`;
+    if(loading) loading.innerHTML = `${ico('i-alert','width:26px;height:26px;color:#fbbf24;display:block;margin:0 auto 6px')} วิดีโอของเดือนนี้ยังไม่เปิดให้เรียน`;
     return;
   }
   let corsRetried = false;
@@ -2339,7 +2003,6 @@ function setupPlayer(ep){
   html5Video.setAttribute("webkit-playsinline","");
   holder.appendChild(html5Video);
   videoHolder.addEventListener("click", handleVideoTap);
-
   html5Video.addEventListener("loadedmetadata", () => {
     const loading = document.getElementById("vLoading");
     if(loading) loading.classList.add("hide");
@@ -2365,7 +2028,6 @@ function setupPlayer(ep){
     state.duration[currentEpForVideo.id] = Math.round(dur);
     const now = Date.now();
     if(now - lastSaveTs > 4000){ save(); lastSaveTs = now; }
-    /* ★ 90% ปลดล็อก */
     if(!videoCompleted && frac >= 0.90) completeFromPlayer(false);
   });
   html5Video.addEventListener("play", () => { updatePlayIcon(); updateCenterPlay(); if(controlsVisible) scheduleAutoHide(); });
@@ -2402,7 +2064,6 @@ function setControlsVisible(visible, autoHide){
   clearAutoHide();
   if(visible && autoHide && html5Video && !html5Video.paused && !html5Video.ended) scheduleAutoHide();
 }
-function toggleControls(){ setControlsVisible(!controlsVisible, true); }
 function scheduleAutoHide(){
   clearAutoHide();
   if(!html5Video || html5Video.paused || html5Video.ended) return;
@@ -2415,12 +2076,11 @@ function clearAutoHide(){ if(autoHideTimer){ clearTimeout(autoHideTimer); autoHi
 function resetAutoHide(){ if(controlsVisible && html5Video && !html5Video.paused) scheduleAutoHide(); }
 function clearSingleTapTimer(){ if(singleTapTimer){ clearTimeout(singleTapTimer); singleTapTimer = null; } }
 
-/* ★ FIXED: แตะ = toggle (โชว์ 6 วิ / ซ่อน) · pause อยู่ = คงไว้ */
+/* ★ FIXED: แตะ = toggle (โชว์อยู่ → ซ่อนทันที / ซ่อนอยู่ → โชว์ + 6 วิ) */
 function handleVideoTap(ev){
   if(!html5Video) return;
   if(ev.target.closest(".vbar") || ev.target.closest(".center-play") ||
      ev.target.closest(".seek-feedback") || ev.target.closest(".buffering-indicator")) return;
-
   const holder = document.getElementById("videoHolder");
   if(!holder) return;
   const rect = holder.getBoundingClientRect();
@@ -2428,29 +2088,37 @@ function handleVideoTap(ev){
   const relX = rect.width ? x / rect.width : 0.5;
   const now = Date.now();
 
+  /* Double-tap: ซ้าย/ขวา = seek, กลาง = play/pause */
   if(now - lastTapTs < 320 && Math.abs(x - lastTapX) < 90){
     clearSingleTapTimer(); lastTapTs = 0;
     if(relX < 0.4){ seekRel(-10); flashSeek("left"); }
     else if(relX > 0.6){ seekRel(10); flashSeek("right"); }
     else { togglePlay(); setControlsVisible(true, true); }
-  } else {
-    lastTapTs = now; lastTapX = x;
-    clearSingleTapTimer();
-    singleTapTimer = setTimeout(() => {
-      singleTapTimer = null;
-      /* วิดีโอหยุดอยู่ → คงการ์ดไว้ ไม่ซ่อน */
-      if(html5Video.paused || html5Video.ended){
-        setControlsVisible(true, false);
-        return;
-      }
-      /* วิดีโอกำลังเล่น → toggle */
-      if(controlsVisible){
-        setControlsVisible(false, false);   // ซ่อน
-      } else {
-        setControlsVisible(true, true);     // โชว์ + 6 วิ
-      }
-    }, 300);
+    return;
   }
+
+  /* Single-tap: หน่วง 300ms แยกจาก double-tap */
+  lastTapTs = now; lastTapX = x;
+  clearSingleTapTimer();
+  singleTapTimer = setTimeout(() => {
+    singleTapTimer = null;
+
+    /* หยุดอยู่ → คงการ์ดไว้ ไม่ซ่อน */
+    if(html5Video.paused || html5Video.ended){
+      setControlsVisible(true, false);
+      return;
+    }
+
+    /* กำลังเล่น → ★ TOGGLE:
+       - โชว์อยู่ → ซ่อนทันที (แม้ < 6 วิ)
+       - ซ่อนอยู่ → โชว์ + ตั้งเวลา 6 วิ */
+    if(controlsVisible){
+      clearAutoHide();
+      setControlsVisible(false, false);
+    } else {
+      setControlsVisible(true, true);
+    }
+  }, 300);
 }
 
 function flashSeek(side){
@@ -2462,12 +2130,9 @@ function flashSeek(side){
 function showBuffering(){ const el = document.getElementById("buffering"); if(el) el.classList.add("show"); }
 function hideBuffering(){ const el = document.getElementById("buffering"); if(el) el.classList.remove("show"); }
 function updateVBar(cur, dur, frac, buff){
-  const fill = document.getElementById("vFill");
-  const buf  = document.getElementById("vBuf");
-  const thumb= document.getElementById("vThumb");
-  const curEl= document.getElementById("vCur");
-  const durEl= document.getElementById("vDur");
-  const remEl= document.getElementById("vRemain");
+  const fill = document.getElementById("vFill"), buf = document.getElementById("vBuf"),
+        thumb = document.getElementById("vThumb"), curEl = document.getElementById("vCur"),
+        durEl = document.getElementById("vDur"), remEl = document.getElementById("vRemain");
   if(!fill) return;
   const p = Math.max(0, Math.min(1, frac)) * 100;
   fill.style.width = p + "%";
@@ -2543,7 +2208,7 @@ function captureScreenshot(){
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       const flash = document.getElementById("shotFlash");
       if(flash){ flash.classList.remove("show"); void flash.offsetWidth; flash.classList.add("show"); }
-      toast("แคปจอสำเร็จ บันทึกแล้ว!", "i-camera");
+      toast("แคปจอสำเร็จ", "i-camera");
     }, "image/png");
   } catch(err){ toast("ไม่สามารถแคปจอได้", "i-alert"); }
 }
@@ -2553,15 +2218,10 @@ function toggleFullscreen(){
   if(!card) return;
   const isFS = document.fullscreenElement || document.webkitFullscreenElement;
   if(!isFS){
-    if(card.requestFullscreen){
-      if(sheetEl) sheetEl.classList.add("no-transform");
-      card.requestFullscreen().catch(()=>{});
-    } else if(card.webkitRequestFullscreen){
-      if(sheetEl) sheetEl.classList.add("no-transform");
-      card.webkitRequestFullscreen();
-    } else if(html5Video && html5Video.webkitEnterFullscreen){
-      try{ html5Video.webkitEnterFullscreen(); }catch(e){ toast("อุปกรณ์นี้ไม่รองรับ fullscreen", "i-alert"); }
-    } else { toast("อุปกรณ์นี้ไม่รองรับ fullscreen", "i-alert"); }
+    if(card.requestFullscreen){ if(sheetEl) sheetEl.classList.add("no-transform"); card.requestFullscreen().catch(()=>{}); }
+    else if(card.webkitRequestFullscreen){ if(sheetEl) sheetEl.classList.add("no-transform"); card.webkitRequestFullscreen(); }
+    else if(html5Video && html5Video.webkitEnterFullscreen){ try{ html5Video.webkitEnterFullscreen(); }catch(e){ toast("อุปกรณ์นี้ไม่รองรับ fullscreen", "i-alert"); } }
+    else { toast("อุปกรณ์นี้ไม่รองรับ fullscreen", "i-alert"); }
   } else {
     if(document.exitFullscreen) document.exitFullscreen();
     else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
@@ -2629,7 +2289,6 @@ function attachHoverShow(){
   });
 }
 
-/* ============ FILE UPLOAD ============ */
 function uploadHomeworkFile(file, epId, onProgress){
   return new Promise((resolve, reject) => {
     const ext = (file.name.split(".").pop() || "bin").toLowerCase();
@@ -2690,7 +2349,6 @@ function renderExistingFile(file){
   return `<div class="hw-file-info"><div class="fi-ico">${ico(iconName)}</div><div class="fi-meta"><div class="fi-name"><a href="${file.url}" target="_blank" rel="noopener">${esc(file.name)}</a></div><div class="fi-size">${sizeStr} · แนบไว้แล้ว</div></div><button class="hw-file-remove" onclick="removeExistingFile()" title="ลบไฟล์"><svg><use href="#i-x"/></svg></button></div>`;
 }
 
-/* ============ LESSON SHEET ============ */
 function playerControls(){
   return `
   <div class="vbar" id="vBar">
@@ -2706,10 +2364,10 @@ function playerControls(){
     </div>
     <div class="vbar-tools">
       <div class="vbtns">
-        <button class="vbtn" onclick="seekRel(-10)" aria-label="ย้อน 10 วินาที"><svg><use href="#i-rewind"/></svg></button>
-        <button class="vbtn vbtn-play" id="vPlayBtn" onclick="togglePlay()" aria-label="เล่น/หยุด"><svg><use href="#i-play"/></svg></button>
-        <button class="vbtn" onclick="seekRel(10)" aria-label="ไปข้างหน้า 10 วินาที"><svg><use href="#i-forward"/></svg></button>
-        <button class="vbtn" id="vMuteBtn" onclick="toggleMute()" aria-label="เสียง"><svg><use href="#i-volume"/></svg></button>
+        <button class="vbtn" onclick="seekRel(-10)"><svg><use href="#i-rewind"/></svg></button>
+        <button class="vbtn vbtn-play" id="vPlayBtn" onclick="togglePlay()"><svg><use href="#i-play"/></svg></button>
+        <button class="vbtn" onclick="seekRel(10)"><svg><use href="#i-forward"/></svg></button>
+        <button class="vbtn" id="vMuteBtn" onclick="toggleMute()"><svg><use href="#i-volume"/></svg></button>
       </div>
       <div class="vbtns">
         <div class="speeds">
@@ -2718,8 +2376,8 @@ function playerControls(){
           <button class="spd" data-rate="1.5" onclick="setRate(1.5)">1.5x</button>
           <button class="spd" data-rate="2" onclick="setRate(2)">2x</button>
         </div>
-        <button class="vbtn" id="vShotBtn" onclick="captureScreenshot()" aria-label="แคปจอ" title="แคปจอ"><svg><use href="#i-camera"/></svg></button>
-        <button class="vbtn" id="vFsBtn" onclick="toggleFullscreen()" aria-label="เต็มจอ"><svg><use href="#i-expand"/></svg></button>
+        <button class="vbtn" id="vShotBtn" onclick="captureScreenshot()"><svg><use href="#i-camera"/></svg></button>
+        <button class="vbtn" id="vFsBtn" onclick="toggleFullscreen()"><svg><use href="#i-expand"/></svg></button>
       </div>
     </div>
   </div>`;
@@ -2756,7 +2414,7 @@ function lessonDynamicHTML(ep){
         ${hwAt ? ico('i-check-circle') + " ส่งแล้ว — อัปเดตคำตอบ" : ico('i-pen') + " ส่งการบ้าน"}
       </button>
       ${hwAt ? `<div class="hw-status">${ico('i-check-circle')} ส่งเมื่อ ${new Date(hwAt).toLocaleString("th-TH")}</div>` : ""}
-      ${watched ? "" : `<div class="hw-hint">กรุณาดูวิดีโอจนจบ 90% ขึ้นไป (หรือกด "ฟังจบแล้ว") ก่อน จึงจะส่งการบ้านได้</div>`}
+      ${watched ? "" : `<div class="hw-hint">กรุณาดูวิดีโอจนจบ 90% ขึ้นไป ก่อน จึงจะส่งการบ้านได้</div>`}
     </div>
     <div class="action-stack">
       ${watched
@@ -2781,19 +2439,14 @@ function openLesson(id, scrollToHW){
       <button class="back-btn" onclick="closeSheet()" aria-label="กลับ">
         <svg viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg>
       </button>
-      <div class="sh-info">
-        <b>Ep. ${ep.no}: ${esc(ep.title)}</b>
-        <small>เดือนที่ ${ep.month} · สัปดาห์ที่ ${ep.week}</small>
-      </div>
+      <div class="sh-info"><b>Ep. ${ep.no}: ${esc(ep.title)}</b><small>เดือนที่ ${ep.month} · สัปดาห์ที่ ${ep.week}</small></div>
     </div>
     <div class="sheet-body">
       ${locked ? `
         <div style="border-radius:20px;aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#1e3a8a,#0b2e6f);color:#fff;text-align:center;padding:24px">
           <div>
             <svg class="ico" style="width:38px;height:38px;stroke:#93c5fd;margin-bottom:10px"><use href="#i-lock"/></svg>
-            <p style="margin:0;font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.7">
-              บทนี้ยังไม่เปิดให้เรียน<br>กรุณาเรียนบทก่อนหน้าให้จบก่อนนะ
-            </p>
+            <p style="margin:0;font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.7">บทนี้ยังไม่เปิดให้เรียน</p>
           </div>
         </div>
       ` : `
@@ -2858,7 +2511,7 @@ async function submitHomework(id){
   const existing = state.homework[id] || {};
   const existingFile = existing.file || null;
   const hasContent = text || pendingFile || (existingFile && !pendingRemoveFile);
-  if(!hasContent){ toast("กรุณาพิมพ์คำตอบหรือแนบไฟล์ก่อนนะ", "i-pen"); return; }
+  if(!hasContent){ toast("กรุณาพิมพ์คำตอบหรือแนบไฟล์", "i-pen"); return; }
   const btn = document.getElementById("hwSubmit");
   const status = document.getElementById("hwUploadStatus");
   if(btn){ btn.disabled = true; btn.textContent = "กำลังส่ง..."; }
@@ -2876,32 +2529,26 @@ async function submitHomework(id){
     state.homework[id] = { text, file: fileObj, at: Date.now() };
     save();
     if(window.LH_pushHomework) window.LH_pushHomework(ep, text, fileObj?.url || "");
-    toast("ส่งการบ้านเรียบร้อย เก่งมาก!", "i-check-circle");
+    toast("ส่งการบ้านเรียบร้อย!", "i-check-circle");
     refreshLessonUI(ep);
     render();
   } catch(err){
-    console.error("Homework submit error:", err);
-    toast("อัพโหลดไม่สำเร็จ กรุณาลองอีกครั้ง", "i-alert");
+    toast("อัพโหลดไม่สำเร็จ", "i-alert");
     if(status){ status.className = "hw-upload-status err"; status.innerHTML = `${ico('i-alert')} ${esc(err.message || "อัพโหลดไม่สำเร็จ")}`; }
     if(btn){ btn.disabled = false; btn.innerHTML = existing.at ? ico('i-check-circle') + " อัปเดตคำตอบ" : ico('i-pen') + " ส่งการบ้าน"; }
   }
 }
 
-/* ============ PROFILE ACTIONS ============ */
 function renameUser(){
   const n = prompt("ชื่อที่ต้องการแสดง:", state.name);
-  if(n && n.trim()){
-    state.name = n.trim().slice(0,24);
-    save(); render();
-    toast("เปลี่ยนชื่อเรียบร้อย", "i-sparkle");
-  }
+  if(n && n.trim()){ state.name = n.trim().slice(0,24); save(); render(); toast("เปลี่ยนชื่อเรียบร้อย", "i-sparkle"); }
 }
 window.syncFromSheet = async function(){
-  toast("กำลังซิงก์จากเซิร์ฟเวอร์…", "i-refresh");
+  toast("กำลังซิงก์…", "i-refresh");
   await lhPullDataFromSheet();
 };
 function resetAll(){
-  if(confirm("ต้องการรีเซ็ตข้อมูลการเรียนทั้งหมดหรือไม่?\n\n(Progress ในเซิร์ฟเวอร์ยังอยู่ — หลังรีเซ็ต ระบบจะดึงกลับให้อัตโนมัติ)")){
+  if(confirm("รีเซ็ตข้อมูลการเรียนทั้งหมด?\n\n(Progress ในเซิร์ฟเวอร์ยังอยู่ — หลังรีเซ็ต ระบบจะดึงกลับอัตโนมัติ)")){
     const gen = state.generation || "";
     state = JSON.parse(JSON.stringify(DEFAULTS));
     state.name = "ผู้เรียน";
@@ -2914,7 +2561,6 @@ function resetAll(){
   }
 }
 
-/* ============ INIT ============ */
 normalizeWatched();
 initMilestones();
 window.addEventListener("beforeunload", save);
