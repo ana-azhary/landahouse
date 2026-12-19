@@ -25,8 +25,6 @@ body{font-family:'Prompt',system-ui,-apple-system,sans-serif;
 button{font-family:inherit;}
 .ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;flex-shrink:0;}
-
-/* ============ LOGIN ============ */
 #loginScreen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;
   justify-content:center;padding:22px;
   background:radial-gradient(900px 500px at 20% 0%,#dbeafe,transparent 60%),
@@ -54,8 +52,6 @@ button{font-family:inherit;}
 .login-btn:active{transform:scale(.97);}
 .login-btn:disabled{opacity:.6;cursor:not-allowed;}
 .login-note{font-size:11px;color:var(--brown-3);margin-top:14px;line-height:1.6;}
-
-/* ============ APP SHELL ============ */
 #appScreen{max-width:640px;margin:0 auto;min-height:100vh;background:var(--bg);
   position:relative;display:none;flex-direction:column;box-shadow:0 0 70px rgba(37,99,235,.14);}
 .app-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
@@ -72,7 +68,6 @@ button{font-family:inherit;}
 .header-logout{width:38px;height:38px;border-radius:12px;border:none;
   background:var(--blue-50);color:var(--blue-700);display:grid;place-items:center;
   cursor:pointer;flex-shrink:0;}
-
 .app-nav{position:sticky;top:70px;z-index:29;display:flex;overflow-x:auto;
   background:rgba(255,255,255,.75);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);padding:0 8px;scrollbar-width:none;}
@@ -88,13 +83,9 @@ button{font-family:inherit;}
   background:#ef4444;color:#fff;border-radius:99px;font-size:9px;font-weight:700;
   line-height:16px;text-align:center;display:none;}
 .nav-badge.show{display:block;}
-
 main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
-
-/* ============ COMMON ============ */
-.sec-title{display:flex;align-items:center;justify-content:space-between;
-  margin:22px 4px 11px;}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 11px;}
 .sec-title:first-child{margin-top:4px;}
 .sec-title h2{font-size:15px;font-weight:600;color:var(--brown);
   display:flex;align-items:center;gap:8px;}
@@ -103,7 +94,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .card{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);
   border:1px solid rgba(255,255,255,.9);}
 .card + .card{margin-top:12px;}
-
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
 .stat{background:#fff;border-radius:18px;padding:16px 12px;box-shadow:var(--shadow);
   border:1px solid rgba(255,255,255,.9);position:relative;overflow:hidden;}
@@ -120,7 +110,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .stat.s-green .num{color:#047857;}
 .stat.s-purple .ico-wrap{background:#f3e8ff;color:#7c3aed;}
 .stat.s-purple .num{color:#7c3aed;}
-
 .btn{border:none;cursor:pointer;font-family:inherit;border-radius:12px;font-weight:600;
   font-size:12.5px;padding:10px 14px;transition:.15s;display:inline-flex;
   align-items:center;justify-content:center;gap:6px;}
@@ -134,9 +123,9 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;
   box-shadow:0 6px 16px rgba(220,38,38,.3);}
 .btn-ghost{background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-100);}
+.btn-purple{background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff;
+  box-shadow:0 6px 16px rgba(139,92,246,.3);}
 .btn-block{width:100%;}
-
-/* ============ USER ROW ============ */
 .user-row{display:flex;gap:12px;align-items:center;background:#fff;
   border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px;
   border-left:4px solid #fbbf24;}
@@ -165,8 +154,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .ur-gen{display:inline-block;font-size:9.5px;padding:2px 6px;border-radius:6px;
   background:#f1f5f9;color:#64748b;font-weight:600;margin-left:5px;}
 .ur-actions{display:flex;gap:6px;flex-shrink:0;}
-
-/* ============ HOMEWORK ============ */
 .hw-card{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow);
   margin-bottom:10px;border-left:4px solid #fbbf24;}
 .hw-card.reviewed{border-left-color:var(--green);}
@@ -177,7 +164,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .hw-info small{font-size:10.5px;color:var(--brown-3);margin-top:2px;display:block;}
 .hw-meta{font-size:11px;color:var(--brown-3);margin-bottom:8px;line-height:1.5;}
-.hw-meta a{color:var(--blue-700);text-decoration:none;font-weight:600;}
 .hw-text{font-size:11.5px;line-height:1.6;color:var(--brown-2);
   background:#f8fafc;border-radius:11px;padding:10px 12px;margin-bottom:10px;
   white-space:pre-wrap;word-break:break-word;max-height:120px;overflow-y:auto;
@@ -187,8 +173,13 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
   outline:none;margin-bottom:8px;min-height:56px;resize:vertical;}
 .hw-note:focus{border-color:#60a5fa;background:#fff;}
 .hw-actions{display:flex;gap:6px;}
-
-/* ============ EMPTY / LOADING ============ */
+.hw-file-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-radius:12px;
+  font-weight:600;text-decoration:none;font-size:12px;
+  box-shadow:0 6px 14px rgba(37,99,235,.3);margin:6px 0 10px;transition:.15s;}
+.hw-file-btn:active{transform:scale(.96);}
+.hw-file-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round;}
 .empty{text-align:center;padding:44px 20px;color:var(--brown-3);}
 .empty-ico{font-size:44px;line-height:1;margin-bottom:12px;display:block;opacity:.6;}
 .empty p{margin:0;font-size:13px;line-height:1.7;}
@@ -196,9 +187,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .spinner{width:34px;height:34px;border:3px solid #dbeafe;border-top-color:#3b82f6;
   border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.loading p{font-size:12.5px;color:var(--brown-3);margin:0;}
-
-/* ============ FILTER + SEARCH ============ */
 .filter-bar{display:flex;gap:7px;overflow-x:auto;padding:0 4px 12px;
   scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px;}
 .filter-bar::-webkit-scrollbar{display:none;}
@@ -211,8 +199,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
   background:#fff;font-family:inherit;font-size:13px;color:var(--brown);outline:none;
   transition:.18s;margin-bottom:12px;}
 .search-in:focus{border-color:#60a5fa;box-shadow:0 0 0 4px rgba(59,130,246,.1);}
-
-/* ============ CHARTS ============ */
 .chart-card{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--shadow);
   border:1px solid rgba(255,255,255,.9);margin-bottom:12px;}
 .chart-title{font-size:12.5px;font-weight:600;color:var(--brown);margin-bottom:12px;
@@ -227,15 +213,12 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
   position:relative;flex-shrink:0;min-height:3px;transform-origin:bottom;
   animation:barGrow .9s cubic-bezier(.34,1.3,.64,1) backwards;}
 @keyframes barGrow{from{transform:scaleY(0);opacity:0;}to{transform:scaleY(1);opacity:1;}}
-.bar.today{background:linear-gradient(180deg,#34d399,#059669);
-  box-shadow:0 0 12px rgba(16,185,129,.5);}
+.bar.today{background:linear-gradient(180deg,#34d399,#059669);box-shadow:0 0 12px rgba(16,185,129,.5);}
 .bar.empty{background:#e2e8f0;}
 .bar-count{position:absolute;top:-17px;left:50%;transform:translateX(-50%);
   font-size:9px;font-weight:700;color:#1d4ed8;font-variant-numeric:tabular-nums;line-height:1;}
 .bar.today .bar-count{color:#059669;}
-.bar-label{font-size:8px;color:#9b8272;margin-top:4px;white-space:nowrap;
-  font-weight:500;line-height:1;}
-
+.bar-label{font-size:8px;color:#9b8272;margin-top:4px;white-space:nowrap;font-weight:500;line-height:1;}
 .top-list{display:flex;flex-direction:column;gap:8px;}
 .top-item{display:flex;gap:10px;align-items:center;padding:10px 12px;
   background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;}
@@ -251,8 +234,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .top-info small{font-size:10px;color:var(--brown-3);display:block;margin-top:1px;}
 .top-val{font-size:12px;font-weight:700;color:var(--blue-700);flex-shrink:0;
   font-variant-numeric:tabular-nums;}
-
-/* ============ GENERATION CARDS ============ */
 .gen-card{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--shadow);
   margin-bottom:10px;border-left:4px solid var(--blue-500);cursor:pointer;transition:.15s;}
 .gen-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,99,235,.15);}
@@ -264,8 +245,29 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .gen-stat{text-align:center;padding:8px 4px;background:#f8fafc;border-radius:10px;}
 .gen-stat .num{font-size:16px;font-weight:700;color:var(--blue-700);line-height:1;}
 .gen-stat .cap{font-size:9.5px;color:var(--brown-3);margin-top:3px;display:block;}
-
-/* ============ MODAL ============ */
+.medal-podium{display:flex;gap:8px;margin:12px 0;}
+.medal-card{flex:1;text-align:center;padding:14px 8px;border-radius:14px;border:1px solid;}
+.medal-card.m1{background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#fcd34d;}
+.medal-card.m2{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);border-color:#cbd5e1;}
+.medal-card.m3{background:linear-gradient(135deg,#fed7aa,#fdba74);border-color:#fbbf24;}
+.medal-card .emoji{font-size:26px;margin-bottom:6px;}
+.medal-card .nm{font-size:11.5px;font-weight:700;color:var(--brown);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.medal-card .sc{font-size:10px;color:var(--brown-2);margin-top:3px;font-weight:500;}
+.hbar-row{display:flex;gap:10px;align-items:center;margin-bottom:8px;}
+.hbar-name{width:120px;font-size:11.5px;font-weight:600;color:var(--brown);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0;}
+.hbar-wrap{flex:1;height:22px;background:#eef4ff;border-radius:6px;overflow:hidden;position:relative;}
+.hbar{height:100%;background:linear-gradient(90deg,#60a5fa,#1d4ed8);border-radius:6px;
+  transition:width .8s cubic-bezier(.34,1.3,.64,1);}
+.hbar-label{position:absolute;inset:0;display:flex;align-items:center;padding:0 8px;
+  font-size:10.5px;font-weight:700;}
+.badge-count-row{display:flex;justify-content:space-between;align-items:center;
+  padding:10px 12px;background:#f8fafc;border-radius:10px;margin-bottom:6px;}
+.badge-count-row .em{font-size:20px;margin-right:8px;}
+.badge-count-row .nm{font-size:11.5px;font-weight:600;color:var(--brown);flex:1;}
+.badge-count-row .ct{font-size:12px;font-weight:700;color:var(--blue-700);}
+.badge-count-row .ct small{font-size:10px;color:var(--brown-3);font-weight:500;}
 .modal-wrap{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;
   justify-content:center;background:rgba(11,46,111,.55);
   backdrop-filter:blur(6px);padding:0;}
@@ -285,8 +287,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .modal-footer{padding:14px 20px 18px;border-top:1px solid var(--line);
   display:flex;gap:10px;padding-bottom:max(18px,env(safe-area-inset-bottom));}
 .modal-footer .btn{flex:1;}
-
-/* ============ TOAST ============ */
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
   background:linear-gradient(135deg,#1e3a8a,#0b2e6f);color:#fff;padding:12px 20px;
   border-radius:14px;font-size:13px;line-height:1.5;
@@ -296,22 +296,14 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 .toast-ico{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
-
-@media (max-width: 480px){
-  .stat .num{font-size:20px;}
-  .user-row{padding:12px;}
-  .ur-avatar{width:38px;height:38px;font-size:14px;}
-}
+@media (max-width: 480px){ .stat .num{font-size:20px;} .user-row{padding:12px;} .ur-avatar{width:38px;height:38px;font-size:14px;} }
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-card">
-    <div class="login-logo">
-      <svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/><path d="M12 12v6"/><path d="M8 9h8"/></svg>
-    </div>
+    <div class="login-logo"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/><path d="M12 12v6"/><path d="M8 9h8"/></svg></div>
     <h1>landahouse Admin</h1>
     <p class="sub">สำหรับผู้จัดเท่านั้น</p>
     <div class="login-err" id="loginErr"></div>
@@ -322,21 +314,14 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
   </div>
 </div>
 
-<!-- MAIN APP -->
 <div id="appScreen">
   <header class="app-header">
-    <div class="header-logo">
-      <svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/><path d="M12 12v6"/><path d="M8 9h8"/></svg>
-    </div>
-    <div class="header-info">
-      <b>landahouse Admin</b>
-      <small id="adminEmail"></small>
-    </div>
+    <div class="header-logo"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7l-8-5z"/><path d="M12 12v6"/><path d="M8 9h8"/></svg></div>
+    <div class="header-info"><b>landahouse Admin</b><small id="adminEmail"></small></div>
     <button class="header-logout" onclick="doLogout()" title="ออกจากระบบ">
       <svg class="ico"><use href="#i-logout"/></svg>
     </button>
   </header>
-
   <nav class="app-nav">
     <button class="nav-btn active" data-tab="dashboard" onclick="showTab('dashboard')">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
@@ -365,18 +350,13 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
       <span>วิเคราะห์</span>
     </button>
   </nav>
-
   <main id="content"></main>
 </div>
 
-<!-- MODAL -->
 <div class="modal-wrap" id="modal">
   <div class="modal-card">
-    <div class="modal-header">
-      <h3 id="modalTitle">Modal</h3>
-      <button class="modal-close" onclick="closeModal()">
-        <svg class="ico"><use href="#i-x"/></svg>
-      </button>
+    <div class="modal-header"><h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" onclick="closeModal()"><svg class="ico"><use href="#i-x"/></svg></button>
     </div>
     <div class="modal-body" id="modalBody"></div>
     <div class="modal-footer" id="modalFooter"></div>
@@ -397,6 +377,11 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6A2.6 2.6 0 0 1 6.6 2H20v20H6.6A2.6 2.6 0 0 1 4 19.4z"/><path d="M8 7.2h8"/><path d="M8 11h5.5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v14"/><path d="m6 13 6 6 6-6"/><path d="M4 21h16"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.5 8 8 9 4.5-1 8-4.5 8-9V6z"/></symbol>
 </svg>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -405,7 +390,6 @@ main{flex:1;padding:16px 16px 40px;animation:fade .28s ease;}
 <script>
 const WORKER_URL = "https://landahouse.bangcairot.workers.dev";
 const ADMIN_EMAIL = "hem8426@gmail.com";
-
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBzEyR7uBVdtimX7OMC74BYfqBikSDBV0c",
   authDomain: "landahouse.firebaseapp.com",
@@ -414,39 +398,20 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "856147939387",
   appId: "1:856147939387:web:9740370c07e49f004fcc1e"
 };
-
 const ADMIN = {
-  user: null, token: null,
-  users: [], homework: [], progress: [],
-  loading: false, tab: 'dashboard',
-  filter: 'all', search: '', loaded: false,
-  genFilter: 'all', genDetail: null
+  user: null, token: null, users: [], homework: [], progress: [],
+  loading: false, tab: 'dashboard', filter: 'all', search: '',
+  loaded: false, genDetail: null
 };
 window.ADMIN = ADMIN;
 let lhAuth = null;
 
-/* ============ HELPERS ============ */
 function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function fmtDate(iso){
-  if(!iso) return "-";
-  try { return new Date(iso).toLocaleDateString('th-TH', {day:'numeric', month:'short', year:'numeric'}); } catch { return "-"; }
-}
-function fmtDateFull(iso){
-  if(!iso) return "-";
-  try { return new Date(iso).toLocaleString('th-TH', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}); } catch { return "-"; }
-}
-function daysAgo(iso){
-  if(!iso) return 999;
-  try { return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000); } catch { return 999; }
-}
-function relTime(iso){
-  const days = daysAgo(iso);
-  if(days === 0) return "วันนี้";
-  if(days === 1) return "เมื่อวาน";
-  if(days < 7) return `${days} วันที่แล้ว`;
-  if(days < 30) return `${Math.floor(days/7)} สัปดาห์ที่แล้ว`;
-  return fmtDate(iso);
-}
+function fmtDate(iso){ if(!iso) return "-"; try{ return new Date(iso).toLocaleDateString('th-TH', {day:'numeric', month:'short', year:'numeric'}); }catch{ return "-"; } }
+function fmtDateFull(iso){ if(!iso) return "-"; try{ return new Date(iso).toLocaleString('th-TH', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}); }catch{ return "-"; } }
+function daysAgo(iso){ if(!iso) return 999; try{ return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000); }catch{ return 999; } }
+function relTime(iso){ const days = daysAgo(iso); if(days === 0) return "วันนี้"; if(days === 1) return "เมื่อวาน"; if(days < 7) return `${days} วันที่แล้ว`; if(days < 30) return `${Math.floor(days/7)} สัปดาห์ที่แล้ว`; return fmtDate(iso); }
+function formatGen(gen){ if(!gen) return ""; const s = String(gen).trim(); if(/^\d+$/.test(s)) return `รุ่นที่ ${s}`; return s; }
 function toast(msg, icon){
   const t = document.createElement("div");
   t.className = "toast";
@@ -456,27 +421,25 @@ function toast(msg, icon){
   setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 350); }, 2800);
 }
 
-/* ============ API ============ */
 async function apiGet(path){
   if(!ADMIN.token) return { ok: false, error: 'no token' };
-  try {
+  try{
     const sep = path.includes('?') ? '&' : '?';
     const res = await fetch(`${WORKER_URL}${path}${sep}idToken=${encodeURIComponent(ADMIN.token)}`);
     return await res.json();
-  } catch(e){ return { ok: false, error: e.message }; }
+  }catch(e){ return { ok: false, error: e.message }; }
 }
 async function apiPost(path, body){
   if(!ADMIN.token) return { ok: false, error: 'no token' };
-  try {
+  try{
     const res = await fetch(`${WORKER_URL}${path}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...body, idToken: ADMIN.token })
     });
     return await res.json();
-  } catch(e){ return { ok: false, error: e.message }; }
+  }catch(e){ return { ok: false, error: e.message }; }
 }
 
-/* ============ AUTH ============ */
 function showLogin(err){
   document.getElementById('loginScreen').classList.remove('hide');
   document.getElementById('appScreen').style.display = 'none';
@@ -497,13 +460,12 @@ window.doLogin = async function(){
   const errEl = document.getElementById('loginErr');
   errEl.style.display = 'none';
   btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ...';
-  try {
+  try{
     if(!email || !pass) throw new Error('กรอกอีเมลและรหัสผ่าน');
     if(!lhAuth) throw new Error('Firebase ยังไม่พร้อม');
     const cred = await lhAuth.signInWithEmailAndPassword(email, pass);
     ADMIN.user = cred.user;
     ADMIN.token = await cred.user.getIdToken(true);
-
     const res = await fetch(`${WORKER_URL}/api/register`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idToken: ADMIN.token })
@@ -511,14 +473,14 @@ window.doLogin = async function(){
     const data = await res.json();
     if(!data.ok || data.role !== 'admin'){
       await lhAuth.signOut();
-      throw new Error('บัญชีนี้ไม่มีสิทธิ์ผู้จัด (ต้องเป็น ' + ADMIN_EMAIL + ')');
+      throw new Error('บัญชีนี้ไม่มีสิทธิ์ผู้จัด');
     }
-    showApp(); loadAllData();
+    showApp(); loadAllData(); setupAutoLogout();
   } catch(e){
     let msg = e.message || 'เกิดข้อผิดพลาด';
     if(msg.includes('wrong-password') || msg.includes('invalid-credential')) msg = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
     if(msg.includes('user-not-found')) msg = 'ไม่พบบัญชีนี้';
-    if(msg.includes('too-many-requests')) msg = 'ลองบ่อยเกินไป รอสักครู่';
+    if(msg.includes('too-many-requests')) msg = 'ลองบ่อยเกินไป';
     if(msg.includes('network')) msg = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้';
     errEl.textContent = msg; errEl.style.display = 'block';
     btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ';
@@ -526,14 +488,32 @@ window.doLogin = async function(){
 };
 
 window.doLogout = async function(){
-  try { await lhAuth.signOut(); } catch(e){}
+  try{ await lhAuth.signOut(); }catch(e){}
   ADMIN.user = null; ADMIN.token = null;
   ADMIN.users = []; ADMIN.homework = []; ADMIN.progress = [];
   ADMIN.loaded = false; ADMIN.genDetail = null;
   showLogin();
 };
 
-/* ============ LOAD ============ */
+/* Auto-logout 1 hour */
+const AUTO_LOGOUT_MS = 60 * 60 * 1000;
+let _lastActivity = Date.now();
+function _resetActivity(){ _lastActivity = Date.now(); }
+let _autoLogoutSet = false;
+function setupAutoLogout(){
+  if(_autoLogoutSet) return;
+  _autoLogoutSet = true;
+  ['click', 'keydown', 'touchstart'].forEach(evt => {
+    document.addEventListener(evt, _resetActivity, { passive: true });
+  });
+  setInterval(() => {
+    if(ADMIN.user && (Date.now() - _lastActivity) > AUTO_LOGOUT_MS){
+      toast('ออโต้ล็อกเอาท์ 1 ชั่วโมง', 'i-clock');
+      doLogout();
+    }
+  }, 60000);
+}
+
 async function loadAllData(){
   if(ADMIN.loading) return;
   ADMIN.loading = true;
@@ -549,7 +529,6 @@ async function loadAllData(){
   ADMIN.loaded = true; ADMIN.loading = false;
   updateBadges(); renderTab();
 }
-
 function updateBadges(){
   const pendingCount = ADMIN.users.filter(u => (u.Status||'').toLowerCase() === 'pending').length;
   const newHw = ADMIN.homework.filter(h => (h.Status||'submitted') === 'submitted').length;
@@ -559,13 +538,8 @@ function updateBadges(){
   hb.textContent = newHw; hb.classList.toggle('show', newHw > 0);
 }
 
-/* ============ TAB ROUTING ============ */
 window.showTab = function(tab){
-  ADMIN.tab = tab;
-  ADMIN.filter = 'all';
-  ADMIN.search = '';
-  ADMIN.genFilter = 'all';
-  ADMIN.genDetail = null;
+  ADMIN.tab = tab; ADMIN.filter = 'all'; ADMIN.search = ''; ADMIN.genDetail = null;
   document.querySelectorAll('.nav-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tab);
   });
@@ -575,8 +549,7 @@ window.showTab = function(tab){
 
 function renderTab(){
   if(ADMIN.loading){
-    document.getElementById('content').innerHTML = `
-      <div class="loading"><div class="spinner"></div><p>กำลังโหลดข้อมูล...</p></div>`;
+    document.getElementById('content').innerHTML = `<div class="loading"><div class="spinner"></div><p>กำลังโหลดข้อมูล...</p></div>`;
     return;
   }
   switch(ADMIN.tab){
@@ -590,7 +563,6 @@ function renderTab(){
   }
 }
 
-/* ============ DASHBOARD ============ */
 function renderDashboard(){
   const u = ADMIN.users, hw = ADMIN.homework, prog = ADMIN.progress;
   const total = u.length;
@@ -601,86 +573,32 @@ function renderDashboard(){
   const newHw = hw.filter(h => (h.Status||'submitted') === 'submitted').length;
   const totalHw = hw.length;
   const reviewedHw = hw.filter(h => (h.Status||'') === 'reviewed').length;
-
   const recentUsers = [...u].sort((a,b) => String(b.CreatedAt||'').localeCompare(String(a.CreatedAt||''))).slice(0, 5);
-  const recentHw = [...hw].sort((a,b) => String(b.SubmittedAt||'').localeCompare(String(a.SubmittedAt||''))).slice(0, 5);
   const genCount = new Set(u.map(x => x.Generation || '(ไม่ระบุ)')).size;
-
   document.getElementById('content').innerHTML = `
     <div class="sec-title"><h2>📊 ภาพรวมระบบ</h2>
-      <button class="btn btn-ghost btn-sm" onclick="loadAllData()">
-        <svg><use href="#i-refresh"/></svg> รีเฟรช
-      </button>
+      <button class="btn btn-ghost btn-sm" onclick="loadAllData()"><svg><use href="#i-refresh"/></svg> รีเฟรช</button>
     </div>
-
     <div class="stats">
-      <div class="stat s-blue">
-        <div class="ico-wrap"><svg><use href="#i-users"/></svg></div>
-        <div class="num">${total}</div><div class="cap">ผู้ใช้ทั้งหมด</div>
-      </div>
-      <div class="stat s-yellow">
-        <div class="ico-wrap"><svg><use href="#i-clock"/></svg></div>
-        <div class="num">${pending}</div><div class="cap">รออนุมัติ</div>
-      </div>
-      <div class="stat s-green">
-        <div class="ico-wrap"><svg><use href="#i-check-circle"/></svg></div>
-        <div class="num">${approved}</div><div class="cap">อนุมัติแล้ว</div>
-      </div>
-      <div class="stat s-purple">
-        <div class="ico-wrap"><svg><use href="#i-clipboard"/></svg></div>
-        <div class="num">${newHw}</div><div class="cap">การบ้านรอตรวจ</div>
-      </div>
+      <div class="stat s-blue"><div class="ico-wrap"><svg><use href="#i-users"/></svg></div><div class="num">${total}</div><div class="cap">ผู้ใช้ทั้งหมด</div></div>
+      <div class="stat s-yellow"><div class="ico-wrap"><svg><use href="#i-clock"/></svg></div><div class="num">${pending}</div><div class="cap">รออนุมัติ</div></div>
+      <div class="stat s-green"><div class="ico-wrap"><svg><use href="#i-check-circle"/></svg></div><div class="num">${approved}</div><div class="cap">อนุมัติแล้ว</div></div>
+      <div class="stat s-purple"><div class="ico-wrap"><svg><use href="#i-clipboard"/></svg></div><div class="num">${newHw}</div><div class="cap">การบ้านรอตรวจ</div></div>
     </div>
-
     <div class="sec-title"><h2>👥 ผู้ใช้ที่ใช้งาน</h2></div>
     <div class="stats">
-      <div class="stat s-blue">
-        <div class="ico-wrap"><svg><use href="#i-play"/></svg></div>
-        <div class="num">${activeToday}</div><div class="cap">ใช้งานวันนี้</div>
-      </div>
-      <div class="stat s-green">
-        <div class="ico-wrap"><svg><use href="#i-book"/></svg></div>
-        <div class="num">${genCount}</div><div class="cap">รุ่นทั้งหมด</div>
-      </div>
+      <div class="stat s-blue"><div class="ico-wrap"><svg><use href="#i-play"/></svg></div><div class="num">${activeToday}</div><div class="cap">ใช้งานวันนี้</div></div>
+      <div class="stat s-green"><div class="ico-wrap"><svg><use href="#i-book"/></svg></div><div class="num">${genCount}</div><div class="cap">รุ่นทั้งหมด</div></div>
     </div>
-
-    ${pending > 0 ? `
-      <div class="card" style="margin-top:14px;border-left:4px solid #fbbf24;background:linear-gradient(135deg,#fffbeb,#fef3c7)">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <span style="font-size:24px">⏳</span>
-          <div style="flex:1">
-            <b style="font-size:13px;color:#92400e;display:block">${pending} บัญชีรออนุมัติ</b>
-            <small style="font-size:11.5px;color:#b45309">ผู้ใช้ใหม่กำลังรอการอนุมัติ</small>
-          </div>
-        </div>
-        <button class="btn btn-success btn-block" onclick="showTab('pending')">
-          <svg><use href="#i-check-circle"/></svg> ไปอนุมัติ
-        </button>
-      </div>
-    ` : ''}
-
-    ${newHw > 0 ? `
-      <div class="card" style="margin-top:14px;border-left:4px solid #3b82f6;background:linear-gradient(135deg,#eff6ff,#dbeafe)">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <span style="font-size:24px">📝</span>
-          <div style="flex:1">
-            <b style="font-size:13px;color:#1e40af;display:block">${newHw} การบ้านที่ยังไม่ได้ตรวจ</b>
-            <small style="font-size:11.5px;color:#1d4ed8">รวม ${reviewedHw} ที่ตรวจแล้ว จากทั้งหมด ${totalHw}</small>
-          </div>
-        </div>
-        <button class="btn btn-primary btn-block" onclick="showTab('homework')">
-          <svg><use href="#i-eye"/></svg> ไปตรวจการบ้าน
-        </button>
-      </div>
-    ` : ''}
-
+    ${pending > 0 ? `<div class="card" style="margin-top:14px;border-left:4px solid #fbbf24;background:linear-gradient(135deg,#fffbeb,#fef3c7)"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span style="font-size:24px">⏳</span><div style="flex:1"><b style="font-size:13px;color:#92400e;display:block">${pending} บัญชีรออนุมัติ</b></div></div><button class="btn btn-success btn-block" onclick="showTab('pending')"><svg><use href="#i-check-circle"/></svg> ไปอนุมัติ</button></div>` : ''}
+    ${newHw > 0 ? `<div class="card" style="margin-top:14px;border-left:4px solid #3b82f6;background:linear-gradient(135deg,#eff6ff,#dbeafe)"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span style="font-size:24px">📝</span><div style="flex:1"><b style="font-size:13px;color:#1e40af;display:block">${newHw} การบ้านที่ยังไม่ได้ตรวจ</b><small style="font-size:11.5px;color:#1d4ed8">รวม ${reviewedHw} ที่ตรวจแล้ว / ${totalHw}</small></div></div><button class="btn btn-primary btn-block" onclick="showTab('homework')"><svg><use href="#i-eye"/></svg> ไปตรวจการบ้าน</button></div>` : ''}
     <div class="sec-title"><h2>🆕 ผู้ใช้ล่าสุด</h2></div>
     ${recentUsers.length === 0 ? `<div class="card"><div class="empty"><span class="empty-ico">👥</span><p>ยังไม่มีผู้ใช้</p></div></div>` :
       recentUsers.map(x => `
         <div class="user-row ${(x.Status||'').toLowerCase()} ${(x.Role||'').toLowerCase()==='admin'?'admin':''}" style="padding:12px 14px">
           <div class="ur-avatar" style="width:36px;height:36px;font-size:13px">${(x.Name||x.Email||'?').charAt(0).toUpperCase()}</div>
           <div class="ur-info">
-            <b>${esc(x.Name||x.Email||'-')} ${x.Generation ? `<span class="ur-gen">${esc(x.Generation)}</span>` : ''}</b>
+            <b>${esc(x.Name||x.Email||'-')} ${x.Generation ? `<span class="ur-gen">${formatGen(x.Generation)}</span>` : ''}</b>
             <small>${esc(x.Email||'')} · ${relTime(x.CreatedAt)}</small>
           </div>
           <span class="ur-status ${(x.Status||'').toLowerCase()}">${esc(x.Status||'-')}</span>
@@ -689,32 +607,24 @@ function renderDashboard(){
   `;
 }
 
-/* ============ PENDING ============ */
 function renderPending(){
   const pending = ADMIN.users.filter(x => (x.Status||'').toLowerCase() === 'pending')
     .sort((a,b) => String(a.CreatedAt||'').localeCompare(String(b.CreatedAt||'')));
-
   document.getElementById('content').innerHTML = `
     <div class="sec-title"><h2>⏳ รออนุมัติ</h2><span class="cnt">${pending.length} บัญชี</span></div>
     ${pending.length === 0 ? `<div class="card"><div class="empty"><span class="empty-ico">✅</span><p>ไม่มีบัญชีรออนุมัติ</p></div></div>` : `
-      ${pending.length > 1 ? `<button class="btn btn-success btn-block" style="margin-bottom:12px" onclick="approveAll()">
-        <svg><use href="#i-check-circle"/></svg> อนุมัติทั้งหมด (${pending.length})
-      </button>` : ''}
+      ${pending.length > 1 ? `<button class="btn btn-success btn-block" style="margin-bottom:12px" onclick="approveAll()"><svg><use href="#i-check-circle"/></svg> อนุมัติทั้งหมด (${pending.length})</button>` : ''}
       ${pending.map(x => `
         <div class="user-row pending">
           <div class="ur-avatar">${(x.Name||x.Email||'?').charAt(0).toUpperCase()}</div>
           <div class="ur-info">
-            <b>${esc(x.Name||'-')} ${x.Generation ? `<span class="ur-gen">${esc(x.Generation)}</span>` : ''}</b>
+            <b>${esc(x.Name||'-')} ${x.Generation ? `<span class="ur-gen">${formatGen(x.Generation)}</span>` : ''}</b>
             <small>${esc(x.Email||'')}</small>
             <small style="color:#9b8272;font-size:10px">สมัคร ${relTime(x.CreatedAt)}</small>
           </div>
           <div class="ur-actions">
-            <button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(x.Email)}','approve')">
-              <svg><use href="#i-check"/></svg> อนุมัติ
-            </button>
-            <button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(x.Email)}','reject')">
-              <svg><use href="#i-x"/></svg>
-            </button>
+            <button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(x.Email)}','approve')"><svg><use href="#i-check"/></svg> อนุมัติ</button>
+            <button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(x.Email)}','reject')"><svg><use href="#i-x"/></svg></button>
           </div>
         </div>
       `).join('')}
@@ -722,7 +632,6 @@ function renderPending(){
   `;
 }
 
-/* ============ USERS ============ */
 function renderUsers(){
   const all = ADMIN.users;
   const counts = { all: all.length,
@@ -737,7 +646,6 @@ function renderUsers(){
     filtered = filtered.filter(x => String(x.Email||'').toLowerCase().includes(q) || String(x.Name||'').toLowerCase().includes(q));
   }
   filtered.sort((a,b) => String(b.CreatedAt||'').localeCompare(String(a.CreatedAt||'')));
-
   document.getElementById('content').innerHTML = `
     <div class="sec-title"><h2>👥 ผู้ใช้ทั้งหมด</h2><span class="cnt">${filtered.length} / ${all.length}</span></div>
     <input class="search-in" id="userSearch" type="search" placeholder="ค้นหาด้วย email หรือชื่อ..."
@@ -748,13 +656,11 @@ function renderUsers(){
       <button class="filter-chip ${ADMIN.filter==='pending'?'on':''}" onclick="ADMIN.filter='pending'; renderUsers()">รอ ${counts.pending}</button>
       <button class="filter-chip ${ADMIN.filter==='rejected'?'on':''}" onclick="ADMIN.filter='rejected'; renderUsers()">ปฏิเสธ ${counts.rejected}</button>
     </div>
-    ${filtered.length === 0 ? `<div class="card"><div class="empty"><span class="empty-ico">🔍</span><p>ไม่พบผู้ใช้</p></div></div>` :
-      filtered.map(x => renderUserRow(x)).join('')}
+    ${filtered.length === 0 ? `<div class="card"><div class="empty"><span class="empty-ico">🔍</span><p>ไม่พบผู้ใช้</p></div></div>` : filtered.map(x => renderUserRow(x)).join('')}
   `;
   const inp = document.getElementById('userSearch');
   if(inp && ADMIN.search){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
 }
-
 function renderUserRow(x){
   const status = (x.Status||'').toLowerCase();
   const role = (x.Role||'').toLowerCase();
@@ -763,33 +669,25 @@ function renderUserRow(x){
   const totalW = prog.length;
   const lastAct = prog.length ? Math.max(...prog.map(p => Number(p.WatchedAt)||0)) : 0;
   const hwC = ADMIN.homework.filter(h => h.Email === x.Email).length;
-
   return `
     <div class="user-row ${status} ${isAdmin?'admin':''}">
       <div class="ur-avatar">${(x.Name||x.Email||'?').charAt(0).toUpperCase()}</div>
       <div class="ur-info">
-        <b>${esc(x.Name||'-')} ${isAdmin?'<span style="color:#7c3aed">👑</span>':''} ${x.Generation?`<span class="ur-gen">${esc(x.Generation)}</span>`:''}</b>
+        <b>${esc(x.Name||'-')} ${isAdmin?'<span style="color:#7c3aed">👑</span>':''} ${x.Generation?`<span class="ur-gen">${formatGen(x.Generation)}</span>`:''}</b>
         <small>${esc(x.Email||'')}</small>
         <small style="color:#9b8272;font-size:10px">${totalW} บท · ${hwC} การบ้าน ${lastAct>0?`· ใช้ล่าสุด ${relTime(lastAct)}`:''}</small>
       </div>
       <div class="ur-actions">
-        <button class="btn btn-ghost btn-sm" onclick="viewUserDetail('${esc(x.Email)}')" title="ดูรายละเอียด">
-          <svg><use href="#i-eye"/></svg>
-        </button>
-        ${status === 'pending' ? `
-          <button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(x.Email)}','approve')"><svg><use href="#i-check"/></svg></button>
-          <button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(x.Email)}','reject')"><svg><use href="#i-x"/></svg></button>` : ''}
-        ${status === 'approved' && !isAdmin ? `
-          <button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(x.Email)}','revoke')" title="ถอนสิทธิ์"><svg><use href="#i-x"/></svg></button>` : ''}
-        ${status === 'rejected' ? `
-          <button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(x.Email)}','approve')"><svg><use href="#i-check"/></svg></button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="viewUserDetail('${esc(x.Email)}')" title="ดูรายละเอียด"><svg><use href="#i-eye"/></svg></button>
+        ${status === 'pending' ? `<button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(x.Email)}','approve')"><svg><use href="#i-check"/></svg></button><button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(x.Email)}','reject')"><svg><use href="#i-x"/></svg></button>` : ''}
+        ${status === 'approved' && !isAdmin ? `<button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(x.Email)}','revoke')" title="ถอนสิทธิ์"><svg><use href="#i-x"/></svg></button>` : ''}
+        ${status === 'rejected' ? `<button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(x.Email)}','approve')"><svg><use href="#i-check"/></svg></button>` : ''}
       </div>
     </div>`;
 }
 
 /* ============ GENERATIONS ============ */
 function renderGenerations(){
-  /* Group users by generation */
   const groups = {};
   for(const x of ADMIN.users){
     const gen = (x.Generation||'').trim() || '(ไม่ระบุ)';
@@ -810,7 +708,6 @@ function renderGenerations(){
   }
   const list = Object.values(groups).sort((a,b) => a.name.localeCompare(b.name));
 
-  /* If genDetail is set, show detail view */
   if(ADMIN.genDetail){
     renderGenerationDetail(ADMIN.genDetail, groups[ADMIN.genDetail]);
     return;
@@ -826,29 +723,15 @@ function renderGenerations(){
         return `
           <div class="gen-card" onclick="ADMIN.genDetail='${esc(g.name)}'; renderGenerations();">
             <div class="gen-head">
-              <div class="gen-name">รุ่น ${esc(g.name)}</div>
+              <div class="gen-name">${formatGen(g.name)}</div>
               <div class="gen-badge">${g.users.length} คน</div>
             </div>
             <div class="gen-stats">
-              <div class="gen-stat">
-                <div class="num">${approved}</div>
-                <div class="cap">อนุมัติแล้ว</div>
-              </div>
-              <div class="gen-stat">
-                <div class="num">${g.totalEp}</div>
-                <div class="cap">บทที่เรียนรวม</div>
-              </div>
-              <div class="gen-stat">
-                <div class="num">${avg}</div>
-                <div class="cap">เฉลี่ย/คน</div>
-              </div>
+              <div class="gen-stat"><div class="num">${approved}</div><div class="cap">อนุมัติแล้ว</div></div>
+              <div class="gen-stat"><div class="num">${g.totalEp}</div><div class="cap">บทที่เรียนรวม</div></div>
+              <div class="gen-stat"><div class="num">${avg}</div><div class="cap">เฉลี่ย/คน</div></div>
             </div>
-            ${pending > 0 ? `
-              <div style="margin-top:10px;font-size:11px;color:#b45309;background:#fffbeb;
-                padding:6px 10px;border-radius:8px;border:1px solid #fde68a">
-                ⏳ มี ${pending} บัญชีที่ยังรออนุมัติในรุ่นนี้
-              </div>
-            ` : ''}
+            ${pending > 0 ? `<div style="margin-top:10px;font-size:11px;color:#b45309;background:#fffbeb;padding:6px 10px;border-radius:8px;border:1px solid #fde68a">⏳ มี ${pending} บัญชีรออนุมัติ</div>` : ''}
           </div>`;
       }).join('')}
   `;
@@ -857,64 +740,118 @@ function renderGenerations(){
 function renderGenerationDetail(genName, group){
   if(!group){ ADMIN.genDetail = null; renderGenerations(); return; }
 
-  /* Sort users by episode count desc */
   const userStats = group.users.map(x => {
     const prog = ADMIN.progress.filter(p => p.Email === x.Email);
     const count = prog.length;
     const lastTs = prog.length ? Math.max(...prog.map(p => Number(p.WatchedAt)||0)) : 0;
     const hwCount = ADMIN.homework.filter(h => h.Email === x.Email).length;
     const reviewedHw = ADMIN.homework.filter(h => h.Email === x.Email && (h.Status||'')==='reviewed').length;
-    /* Latest episode (by number in id) */
     let maxEp = 0;
     for(const p of prog){
       const m = String(p.EpId||'').match(/ep(\d+)/);
       if(m) maxEp = Math.max(maxEp, parseInt(m[1]));
     }
-    return { user: x, count, lastTs, hwCount, reviewedHw, maxEp };
-  }).sort((a,b) => b.count - a.count);
+    const score = count + hwCount * 2;
+    return { user: x, count, lastTs, hwCount, reviewedHw, maxEp, score };
+  }).sort((a,b) => b.score - a.score);
 
+  const top3 = userStats.slice(0, 3);
+  const maxEp = Math.max(...userStats.map(s => s.count), 1);
   const avg = userStats.length ? (group.totalEp / userStats.length).toFixed(1) : 0;
   const active7days = userStats.filter(s => s.lastTs >= Date.now() - 7*86400000).length;
-  const completed = userStats.filter(s => s.count >= 16).length; // 16 = month 1
-  const maxEp = Math.max(...userStats.map(s => s.maxEp), 0);
+  const completed = userStats.filter(s => s.maxEp >= 16).length;
+
+  /* Badge counts */
+  const totalCount = userStats.length;
+  const badgeDefs = [
+    { icon:'🌱', name:'เริ่มต้น', test:s => s.count >= 1 },
+    { icon:'🔥', name:'10 บท', test:s => s.count >= 10 },
+    { icon:'👑', name:'จบเดือน 1', test:s => s.maxEp >= 16 },
+    { icon:'⭐', name:'ครึ่งทาง', test:s => s.count >= 40 },
+    { icon:'💎', name:'50 บท', test:s => s.count >= 50 },
+    { icon:'🏆', name:'จบคอร์ส', test:s => s.count >= 79 }
+  ];
+  const badgeCounts = badgeDefs.map(bd => ({
+    ...bd,
+    count: userStats.filter(bd.test).length
+  }));
+
+  const lastPdfKey = `lh_pdf_${genName}`;
+  const lastPdf = localStorage.getItem(lastPdfKey);
 
   document.getElementById('content').innerHTML = `
     <button class="btn btn-ghost btn-sm" style="margin-bottom:12px" onclick="ADMIN.genDetail=null; renderGenerations();">
       ← กลับไปรายการรุ่น
     </button>
 
-    <div class="sec-title"><h2>🎓 รุ่น ${esc(genName)}</h2><span class="cnt">${userStats.length} คน</span></div>
+    <div class="sec-title"><h2>🎓 ${formatGen(genName)}</h2><span class="cnt">${userStats.length} คน</span></div>
 
     <div class="stats">
-      <div class="stat s-blue">
-        <div class="ico-wrap"><svg><use href="#i-users"/></svg></div>
-        <div class="num">${userStats.length}</div>
-        <div class="cap">ผู้เรียนในรุ่น</div>
-      </div>
-      <div class="stat s-green">
-        <div class="ico-wrap"><svg><use href="#i-book"/></svg></div>
-        <div class="num">${group.totalEp}</div>
-        <div class="cap">บทที่เรียนรวม</div>
-      </div>
-      <div class="stat s-yellow">
-        <div class="ico-wrap"><svg><use href="#i-fire"/></svg></div>
-        <div class="num">${active7days}</div>
-        <div class="cap">ใช้งาน 7 วันล่าสุด</div>
-      </div>
-      <div class="stat s-purple">
-        <div class="ico-wrap"><svg><use href="#i-trophy"/></svg></div>
-        <div class="num">${completed}</div>
-        <div class="cap">จบเดือน 1</div>
-      </div>
+      <div class="stat s-blue"><div class="ico-wrap"><svg><use href="#i-users"/></svg></div><div class="num">${userStats.length}</div><div class="cap">ผู้เรียนในรุ่น</div></div>
+      <div class="stat s-green"><div class="ico-wrap"><svg><use href="#i-book"/></svg></div><div class="num">${group.totalEp}</div><div class="cap">บทที่เรียนรวม</div></div>
+      <div class="stat s-yellow"><div class="ico-wrap"><svg><use href="#i-fire"/></svg></div><div class="num">${active7days}</div><div class="cap">ใช้งาน 7 วันล่าสุด</div></div>
+      <div class="stat s-purple"><div class="ico-wrap"><svg><use href="#i-trophy"/></svg></div><div class="num">${completed}</div><div class="cap">จบเดือน 1</div></div>
     </div>
 
-    <div class="card" style="margin-top:12px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe">
-      <div style="font-size:12px;color:#1e40af;line-height:1.7">
-        <b>📊 สรุป:</b> รุ่นนี้เฉลี่ย <b>${avg} บท/คน</b>
-        ${maxEp > 0 ? `· เรียนไปไกลสุดที่ <b>Ep.${maxEp}</b>` : '· ยังไม่มีใครเริ่มเรียน'}
-        ${group.hwCount > 0 ? `· ส่งการบ้านรวม <b>${group.hwCount}</b>` : ''}
+    <div class="sec-title"><h2>🏆 Top 3 ขยันที่สุด</h2></div>
+    ${top3.length > 0 ? `
+      <div class="medal-podium">
+        ${top3.map((s, i) => `
+          <div class="medal-card m${i+1}">
+            <div class="emoji">${i===0?'🥇':i===1?'🥈':'🥉'}</div>
+            <div class="nm">${esc(s.user.Name||s.user.Email.split('@')[0])}</div>
+            <div class="sc">${s.count} บท · ${s.hwCount} HW</div>
+          </div>
+        `).join('')}
       </div>
+      <div class="card" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff);border-color:#d8b4fe;margin-bottom:12px">
+        <div style="font-size:11.5px;color:#5b21b6;line-height:1.6">
+          <b>📊 เกณฑ์:</b> คะแนน = บทที่เรียน + (การบ้าน × 2)
+          <br>คนที่เรียนมากและส่งการบ้านสม่ำเสมอจะได้คะแนนสูงสุด
+        </div>
+      </div>
+    ` : `<div class="card"><div class="empty"><p>ยังไม่มีข้อมูล</p></div></div>`}
+
+    <div class="sec-title">
+      <h2>📊 ความคืบหน้าทุกคน</h2>
+      <button class="btn btn-purple btn-sm" onclick="downloadPDFReport('${esc(genName)}')">
+        <svg><use href="#i-download"/></svg> ดาวน์โหลด PDF
+      </button>
     </div>
+    <div class="card">
+      ${userStats.length === 0 ? `<div class="empty"><p>ไม่มีผู้ใช้</p></div>` :
+        userStats.map(s => {
+          const pct = Math.round((s.count / maxEp) * 100);
+          return `
+            <div class="hbar-row">
+              <div class="hbar-name" title="${esc(s.user.Email)}">${esc(s.user.Name||s.user.Email.split('@')[0])}</div>
+              <div class="hbar-wrap">
+                <div class="hbar" style="width:${pct}%"></div>
+                <div class="hbar-label" style="color:${pct>60?'#fff':'#4a3226'}">${s.count} บท · ${s.hwCount} HW</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+    </div>
+
+    <div class="sec-title"><h2>🏅 เหรียญรางวัลในรุ่น</h2></div>
+    <div class="card">
+      ${badgeCounts.map(b => `
+        <div class="badge-count-row">
+          <span class="em">${b.icon}</span>
+          <span class="nm">${b.name}</span>
+          <span class="ct">${b.count} <small>/ ${totalCount} คน</small></span>
+        </div>
+      `).join('')}
+    </div>
+
+    ${lastPdf ? `
+      <div class="card" style="margin-top:12px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-color:#bae6fd">
+        <div style="font-size:11.5px;color:#0c4a6e;line-height:1.6">
+          📄 <b>PDF ล่าสุด:</b> ${new Date(Number(lastPdf)).toLocaleString('th-TH', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'})}
+        </div>
+      </div>
+    ` : ''}
 
     <div class="sec-title"><h2>📋 รายชื่อในรุ่น</h2></div>
     ${userStats.length === 0 ? `<div class="card"><div class="empty"><p>ไม่มีผู้ใช้</p></div></div>` :
@@ -924,25 +861,160 @@ function renderGenerationDetail(genName, group){
           <div class="ur-info">
             <b>${esc(s.user.Name||'-')}</b>
             <small>${esc(s.user.Email||'')}</small>
-            <small style="color:#9b8272;font-size:10px">
-              ${s.maxEp > 0 ? `ไปถึง Ep.${s.maxEp}` : 'ยังไม่เริ่ม'} ·
-              ${s.count} บท · ${s.hwCount} การบ้าน${s.reviewedHw>0?` (${s.reviewedHw} ตรวจแล้ว)`:''}
-              ${s.lastTs > 0 ? ` · ${relTime(s.lastTs)}` : ''}
-            </small>
+            <small style="color:#9b8272;font-size:10px">${s.maxEp > 0 ? `ไปถึง Ep.${s.maxEp}` : 'ยังไม่เริ่ม'} · ${s.count} บท · ${s.hwCount} การบ้าน${s.reviewedHw>0?` (${s.reviewedHw} ตรวจแล้ว)`:''}${s.lastTs > 0 ? ` · ${relTime(s.lastTs)}` : ''}</small>
           </div>
           <div class="ur-actions">
-            <button class="btn btn-ghost btn-sm" onclick="viewUserDetail('${esc(s.user.Email)}')">
-              <svg><use href="#i-eye"/></svg>
-            </button>
-            ${(s.user.Status||'').toLowerCase() === 'pending' ? `
-              <button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(s.user.Email)}','approve')"><svg><use href="#i-check"/></svg></button>` : ''}
-            ${(s.user.Status||'').toLowerCase() === 'approved' && (s.user.Role||'').toLowerCase() !== 'admin' ? `
-              <button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(s.user.Email)}','revoke')"><svg><use href="#i-x"/></svg></button>` : ''}
+            <button class="btn btn-ghost btn-sm" onclick="viewUserDetail('${esc(s.user.Email)}')"><svg><use href="#i-eye"/></svg></button>
+            ${(s.user.Status||'').toLowerCase() === 'pending' ? `<button class="btn btn-success btn-sm" onclick="setUserStatus('${esc(s.user.Email)}','approve')"><svg><use href="#i-check"/></svg></button>` : ''}
+            ${(s.user.Status||'').toLowerCase() === 'approved' && (s.user.Role||'').toLowerCase() !== 'admin' ? `<button class="btn btn-danger btn-sm" onclick="setUserStatus('${esc(s.user.Email)}','revoke')"><svg><use href="#i-x"/></svg></button>` : ''}
           </div>
         </div>
       `).join('')}
   `;
 }
+
+/* ============ PDF DOWNLOAD ============ */
+window.downloadPDFReport = function(genName){
+  const group = {};
+  for(const x of ADMIN.users){
+    const gen = (x.Generation||'').trim() || '(ไม่ระบุ)';
+    if(gen === genName){ if(!group.users) group.users = []; group.users.push(x); }
+  }
+  if(!group.users){ toast('ไม่พบผู้ใช้ในรุ่นนี้', 'i-alert'); return; }
+
+  const userStats = group.users.map(x => {
+    const prog = ADMIN.progress.filter(p => p.Email === x.Email);
+    const count = prog.length;
+    const hwCount = ADMIN.homework.filter(h => h.Email === x.Email).length;
+    let maxEp = 0;
+    for(const p of prog){ const m = String(p.EpId||'').match(/ep(\d+)/); if(m) maxEp = Math.max(maxEp, parseInt(m[1])); }
+    const score = count + hwCount * 2;
+    return { user: x, count, hwCount, maxEp, score };
+  }).sort((a,b) => b.score - a.score);
+
+  const top3 = userStats.slice(0, 3);
+  const total = userStats.length;
+  const totalEp = userStats.reduce((a,s) => a + s.count, 0);
+  const totalHw = userStats.reduce((a,s) => a + s.hwCount, 0);
+  const badgeDefs = [
+    { icon:'🌱', name:'เริ่มต้น', test:s => s.count >= 1 },
+    { icon:'🔥', name:'10 บท', test:s => s.count >= 10 },
+    { icon:'👑', name:'จบเดือน 1', test:s => s.maxEp >= 16 },
+    { icon:'⭐', name:'ครึ่งทาง', test:s => s.count >= 40 },
+    { icon:'💎', name:'50 บท', test:s => s.count >= 50 },
+    { icon:'🏆', name:'จบคอร์ส', test:s => s.count >= 79 }
+  ];
+  const badgeCounts = badgeDefs.map(bd => ({ ...bd, count: userStats.filter(bd.test).length }));
+
+  const now = new Date();
+  const nowStr = now.toLocaleString('th-TH', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
+
+  const html = `
+    <!DOCTYPE html>
+    <html><head><meta charset="UTF-8"><title>${formatGen(genName)} - รายงาน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      @media print { body { margin: 0; } .no-print { display: none !important; } }
+      body { font-family: 'Prompt', sans-serif; color: #333; padding: 30px; max-width: 900px; margin: 0 auto; }
+      .hdr { text-align: center; margin-bottom: 24px; border-bottom: 3px solid #1d4ed8; padding-bottom: 16px; }
+      .hdr h1 { font-size: 24px; color: #1e3a8a; margin: 0 0 8px; }
+      .hdr p { color: #666; font-size: 12px; margin: 0; }
+      .sec { margin-bottom: 24px; }
+      .sec h2 { font-size: 15px; color: #1e3a8a; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+      .st { text-align: center; padding: 12px; background: #eff6ff; border-radius: 10px; }
+      .st .n { font-size: 22px; font-weight: 700; color: #1d4ed8; }
+      .st .c { font-size: 10px; color: #666; margin-top: 4px; }
+      .podium { display: flex; gap: 10px; margin-bottom: 12px; }
+      .medal { flex: 1; text-align: center; padding: 16px 8px; border-radius: 12px; border: 1px solid; }
+      .m1 { background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #fcd34d; }
+      .m2 { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); border-color: #cbd5e1; }
+      .m3 { background: linear-gradient(135deg, #fed7aa, #fdba74); border-color: #fbbf24; }
+      .medal .em { font-size: 32px; margin-bottom: 6px; }
+      .medal .nm { font-size: 13px; font-weight: 700; }
+      .medal .sc { font-size: 11px; color: #555; margin-top: 4px; }
+      table { width: 100%; border-collapse: collapse; }
+      th { background: #eff6ff; padding: 10px; text-align: left; font-size: 11px; color: #1e40af; font-weight: 700; }
+      td { padding: 10px; border-bottom: 1px solid #e5e7eb; font-size: 11.5px; }
+      .badge-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border-radius: 8px; margin-bottom: 4px; }
+      .badge-row .em { font-size: 18px; margin-right: 8px; }
+      .badge-row .nm { font-size: 12px; font-weight: 600; flex: 1; }
+      .badge-row .ct { font-size: 12px; font-weight: 700; color: #1d4ed8; }
+      .footer { text-align: center; font-size: 10px; color: #999; margin-top: 30px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+      .btn-print { position: fixed; bottom: 24px; right: 24px; padding: 14px 28px; background: #1d4ed8; color: #fff; border: none; border-radius: 12px; font-family: 'Prompt', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 30px rgba(29,78,216,.4); }
+    </style></head>
+    <body>
+      <div class="hdr">
+        <h1>📚 ${formatGen(genName)} — รายงานสรุป</h1>
+        <p>landahouse · วันที่ ${nowStr}</p>
+      </div>
+
+      <div class="sec">
+        <h2>📊 ภาพรวม</h2>
+        <div class="stats">
+          <div class="st"><div class="n">${total}</div><div class="c">ผู้เรียนในรุ่น</div></div>
+          <div class="st"><div class="n">${totalEp}</div><div class="c">บทที่เรียนรวม</div></div>
+          <div class="st"><div class="n">${totalHw}</div><div class="c">การบ้านรวม</div></div>
+          <div class="st"><div class="n">${(totalEp/Math.max(total,1)).toFixed(1)}</div><div class="c">เฉลี่ย/คน</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>🏆 Top 3 ขยันที่สุด</h2>
+        <div class="podium">
+          ${top3.map((s, i) => `
+            <div class="medal m${i+1}">
+              <div class="em">${i===0?'🥇':i===1?'🥈':'🥉'}</div>
+              <div class="nm">${esc(s.user.Name||s.user.Email.split('@')[0])}</div>
+              <div class="sc">${s.count} บท · ${s.hwCount} HW · ${s.score} คะแนน</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>🏅 เหรียญรางวัล</h2>
+        ${badgeCounts.map(b => `
+          <div class="badge-row">
+            <span class="em">${b.icon}</span>
+            <span class="nm">${b.name}</span>
+            <span class="ct">${b.count} / ${total} คน</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sec">
+        <h2>📋 รายชื่อทั้งหมด</h2>
+        <table>
+          <thead><tr><th>#</th><th>ชื่อ</th><th>อีเมล</th><th>บท</th><th>การบ้าน</th><th>ถึง Ep.</th><th>คะแนน</th></tr></thead>
+          <tbody>
+            ${userStats.map((s, i) => `
+              <tr>
+                <td>${i+1}</td>
+                <td>${esc(s.user.Name||'-')}</td>
+                <td>${esc(s.user.Email||'')}</td>
+                <td>${s.count}</td>
+                <td>${s.hwCount}</td>
+                <td>${s.maxEp || '-'}</td>
+                <td><b>${s.score}</b></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer">รายงานนี้สร้างโดย landahouse Admin · ${nowStr}</div>
+      <button class="btn-print no-print" onclick="window.print()">🖨 บันทึกเป็น PDF</button>
+    </body></html>
+  `;
+
+  const w = window.open('', '_blank', 'width=1000,height=900');
+  w.document.write(html);
+  w.document.close();
+
+  localStorage.setItem(`lh_pdf_${genName}`, String(Date.now()));
+  toast('เปิดหน้า PDF แล้ว — กดปุ่ม "บันทึกเป็น PDF"', 'i-download');
+};
 
 /* ============ USER DETAIL MODAL ============ */
 window.viewUserDetail = function(email){
@@ -950,7 +1022,6 @@ window.viewUserDetail = function(email){
   if(!u) return;
   const prog = ADMIN.progress.filter(p => p.Email === email).sort((a,b) => Number(b.WatchedAt)-Number(a.WatchedAt));
   const hw = ADMIN.homework.filter(h => h.Email === email).sort((a,b) => String(b.SubmittedAt||'').localeCompare(String(a.SubmittedAt||'')));
-
   openModal(esc(u.Name||u.Email), `
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
       <div class="ur-avatar" style="width:56px;height:56px;font-size:22px">${(u.Name||u.Email||'?').charAt(0).toUpperCase()}</div>
@@ -960,55 +1031,37 @@ window.viewUserDetail = function(email){
         <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
           <span class="ur-status ${(u.Status||'').toLowerCase()}">${esc(u.Status||'-')}</span>
           ${(u.Role||'').toLowerCase()==='admin'?'<span class="ur-status admin">admin</span>':''}
-          ${u.Generation?`<span class="ur-gen">${esc(u.Generation)}</span>`:''}
+          ${u.Generation?`<span class="ur-gen">${formatGen(u.Generation)}</span>`:''}
         </div>
       </div>
     </div>
-
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-      <div style="background:#f8fafc;border-radius:12px;padding:11px;text-align:center">
-        <div style="font-size:20px;font-weight:700;color:#1d4ed8">${prog.length}</div>
-        <div style="font-size:10.5px;color:#9b8272">บทที่เรียน</div>
-      </div>
-      <div style="background:#f8fafc;border-radius:12px;padding:11px;text-align:center">
-        <div style="font-size:20px;font-weight:700;color:#059669">${hw.length}</div>
-        <div style="font-size:10.5px;color:#9b8272">การบ้านที่ส่ง</div>
-      </div>
+      <div style="background:#f8fafc;border-radius:12px;padding:11px;text-align:center"><div style="font-size:20px;font-weight:700;color:#1d4ed8">${prog.length}</div><div style="font-size:10.5px;color:#9b8272">บทที่เรียน</div></div>
+      <div style="background:#f8fafc;border-radius:12px;padding:11px;text-align:center"><div style="font-size:20px;font-weight:700;color:#059669">${hw.length}</div><div style="font-size:10.5px;color:#9b8272">การบ้านที่ส่ง</div></div>
     </div>
-
-    <div style="font-size:12.5px;font-weight:600;color:var(--brown);margin:14px 0 8px">
-      📚 ความคืบหน้า (${prog.length} บท)
-    </div>
-    ${prog.length === 0 ? `<div style="font-size:11.5px;color:#9b8272;padding:12px;text-align:center;background:#f8fafc;border-radius:10px">ยังไม่ได้เริ่มเรียน</div>` : `
-      <div style="max-height:180px;overflow-y:auto;font-size:11px">
-        ${prog.slice(0, 30).map(p => `
-          <div style="display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #f1f5f9">
-            <span style="color:var(--brown)">${esc(p.EpId||'?')} · ${esc((p.Title||'').slice(0,35))}</span>
-            <span style="color:#9b8272;font-size:10px">${relTime(Number(p.WatchedAt))}</span>
-          </div>`).join('')}
-      </div>
-    `}
-
-    <div style="font-size:12.5px;font-weight:600;color:var(--brown);margin:14px 0 8px">
-      📝 การบ้าน (${hw.length})
-    </div>
-    ${hw.length === 0 ? `<div style="font-size:11.5px;color:#9b8272;padding:12px;text-align:center;background:#f8fafc;border-radius:10px">ยังไม่ได้ส่งการบ้าน</div>` :
-      hw.slice(0, 5).map(h => `
-        <div style="background:#f8fafc;border-radius:10px;padding:10px;margin-bottom:6px;font-size:11px;line-height:1.5">
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
-            <b style="color:var(--brown)">Ep.${esc(h.EpId||'?')}</b>
-            <span style="font-size:10px;color:${(h.Status||'')==='reviewed'?'#059669':'#b45309'}">
-              ${(h.Status||'')==='reviewed'?'✓ ตรวจแล้ว':'⏳ รอตรวจ'}
-            </span>
-          </div>
-          <div style="color:var(--brown-2);white-space:pre-wrap;max-height:60px;overflow:hidden">
-            ${esc((h.Text||'').slice(0,150))}${(h.Text||'').length>150?'...':''}
-          </div>
-        </div>`).join('')}
+    <div style="font-size:12.5px;font-weight:600;color:var(--brown);margin:14px 0 8px">📚 ความคืบหน้า (${prog.length} บท)</div>
+    ${prog.length === 0 ? `<div style="font-size:11.5px;color:#9b8272;padding:12px;text-align:center;background:#f8fafc;border-radius:10px">ยังไม่ได้เริ่มเรียน</div>` : `<div style="max-height:180px;overflow-y:auto;font-size:11px">${prog.slice(0, 30).map(p => `<div style="display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #f1f5f9"><span style="color:var(--brown)">${esc(p.EpId||'?')} · ${esc((p.Title||'').slice(0,35))}</span><span style="color:#9b8272;font-size:10px">${relTime(Number(p.WatchedAt))}</span></div>`).join('')}</div>`}
+    <div style="font-size:12.5px;font-weight:600;color:var(--brown);margin:14px 0 8px">📝 การบ้าน (${hw.length})</div>
+    ${hw.length === 0 ? `<div style="font-size:11.5px;color:#9b8272;padding:12px;text-align:center;background:#f8fafc;border-radius:10px">ยังไม่ได้ส่งการบ้าน</div>` : hw.slice(0, 5).map(h => `<div style="background:#f8fafc;border-radius:10px;padding:10px;margin-bottom:6px;font-size:11px;line-height:1.5"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b style="color:var(--brown)">Ep.${esc(h.EpId||'?')}</b><span style="font-size:10px;color:${(h.Status||'')==='reviewed'?'#059669':'#b45309'}">${(h.Status||'')==='reviewed'?'✓ ตรวจแล้ว':'⏳ รอตรวจ'}</span></div><div style="color:var(--brown-2);white-space:pre-wrap;max-height:60px;overflow:hidden">${esc((h.Text||'').slice(0,150))}${(h.Text||'').length>150?'...':''}</div></div>`).join('')}
   `, `<button class="btn btn-ghost btn-block" onclick="closeModal()">ปิด</button>`);
 };
 
 /* ============ HOMEWORK ============ */
+function getFileName(url){
+  try{
+    const path = String(url).split('/').pop() || '';
+    return decodeURIComponent(path).slice(0, 30) || 'ไฟล์';
+  } catch(e){ return '파일'; }
+}
+function getFileIconFromUrl(url){
+  const s = String(url).toLowerCase();
+  if(/\.(jpg|jpeg|png|gif|webp|bmp)$/.test(s)) return 'i-image';
+  if(/\.(mp3|wav|ogg|m4a|aac)$/.test(s)) return 'i-audio';
+  if(/\.pdf$/.test(s)) return 'i-file';
+  if(/\.(doc|docx)$/.test(s)) return 'i-file';
+  return 'i-file';
+}
+
 function renderHomework(){
   const all = ADMIN.homework;
   const submitted = all.filter(h => (h.Status||'submitted') === 'submitted');
@@ -1017,7 +1070,6 @@ function renderHomework(){
   if(ADMIN.filter === 'submitted') filtered = submitted;
   if(ADMIN.filter === 'reviewed') filtered = reviewed;
   filtered.sort((a,b) => String(b.SubmittedAt||'').localeCompare(String(a.SubmittedAt||'')));
-
   document.getElementById('content').innerHTML = `
     <div class="sec-title"><h2>📝 การบ้าน</h2><span class="cnt">${filtered.length} / ${all.length}</span></div>
     <div class="filter-bar">
@@ -1025,14 +1077,15 @@ function renderHomework(){
       <button class="filter-chip ${ADMIN.filter==='submitted'?'on':''}" onclick="ADMIN.filter='submitted'; renderHomework()">รอตรวจ ${submitted.length}</button>
       <button class="filter-chip ${ADMIN.filter==='reviewed'?'on':''}" onclick="ADMIN.filter='reviewed'; renderHomework()">ตรวจแล้ว ${reviewed.length}</button>
     </div>
-    ${filtered.length === 0 ? `<div class="card"><div class="empty"><span class="empty-ico">📭</span><p>ไม่มีการบ้านในหมวดนี้</p></div></div>` :
-      filtered.map(h => renderHomeworkCard(h)).join('')}
+    ${filtered.length === 0 ? `<div class="card"><div class="empty"><span class="empty-ico">📭</span><p>ไม่มีการบ้านในหมวดนี้</p></div></div>` : filtered.map(h => renderHomeworkCard(h)).join('')}
   `;
 }
 
 function renderHomeworkCard(h){
   const isReviewed = (h.Status||'') === 'reviewed';
   const key = esc(((h.Email||'') + '|' + (h.EpId||'')).replace(/[^a-zA-Z0-9]/g, '_'));
+  const fileName = h.FileUrl ? getFileName(h.FileUrl) : '';
+  const fileIcon = h.FileUrl ? getFileIconFromUrl(h.FileUrl) : '';
   return `
     <div class="hw-card ${isReviewed?'reviewed':''}">
       <div class="hw-head">
@@ -1044,10 +1097,15 @@ function renderHomeworkCard(h){
       </div>
       <div class="hw-meta">
         ส่งเมื่อ ${fmtDateFull(h.SubmittedAt)}
-        ${h.FileUrl?` · <a href="${esc(h.FileUrl)}" target="_blank" rel="noopener">📎 ไฟล์แนบ</a>`:''}
         ${isReviewed && h.ReviewedAt ? ` · ตรวจเมื่อ ${fmtDateFull(h.ReviewedAt)}` : ''}
         ${isReviewed && h.ReviewedBy ? ` · โดย ${esc(h.ReviewedBy)}` : ''}
       </div>
+      ${h.FileUrl ? `
+        <a class="hw-file-btn" href="${esc(h.FileUrl)}" target="_blank" rel="noopener">
+          <svg><use href="#i-download"/></svg>
+          <span>📎 เปิดไฟล์แนบ: ${esc(fileName)}</span>
+        </a>
+      ` : ''}
       ${h.Text?`<div class="hw-text">${esc(h.Text)}</div>`:`<div class="hw-text" style="color:#9b8272;font-style:italic">(ไม่มีข้อความ)</div>`}
       <textarea class="hw-note" id="note-${key}" placeholder="บันทึก/คอมเมนต์ให้ผู้เรียน (ไม่บังคับ)">${esc(h.ReviewNote||'')}</textarea>
       <div class="hw-actions">
@@ -1067,12 +1125,10 @@ function renderHomeworkCard(h){
     </div>`;
 }
 
-/* ============ ANALYTICS ============ */
 function renderAnalytics(){
   const users = ADMIN.users, prog = ADMIN.progress, hw = ADMIN.homework;
   const total = users.length;
   const approved = users.filter(x => (x.Status||'').toLowerCase() === 'approved').length;
-
   const DAY = 86400000;
   const today = new Date(); today.setHours(0,0,0,0);
   const dailyData = [];
@@ -1082,7 +1138,6 @@ function renderAnalytics(){
     dailyData.push({ label: i===0?'วันนี้':String(new Date(ds).getDate()).padStart(2,'0'), count: active, today: i===0 });
   }
   const maxDaily = Math.max(...dailyData.map(d => d.count), 1);
-
   const weeklyData = [];
   for(let i = 11; i >= 0; i--){
     const we = today.getTime() - i * 7 * DAY, ws = we - 7 * DAY;
@@ -1090,83 +1145,35 @@ function renderAnalytics(){
     weeklyData.push({ label: 'W' + (12-i), count: active, current: i===0 });
   }
   const maxWeekly = Math.max(...weeklyData.map(w => w.count), 1);
-
   const perUser = {};
   prog.forEach(p => { if(!perUser[p.Email]) perUser[p.Email] = { email: p.Email, count: 0 }; perUser[p.Email].count++; });
   const top = Object.values(perUser).sort((a,b) => b.count - a.count).slice(0, 10);
-
   const avgWatched = prog.length > 0 ? (prog.length / Math.max(approved, 1)).toFixed(1) : 0;
   const totalHw = hw.length;
   const reviewedHw = hw.filter(h => (h.Status||'') === 'reviewed').length;
-
   document.getElementById('content').innerHTML = `
-    <div class="sec-title"><h2>📈 วิเคราะห์</h2>
-      <button class="btn btn-ghost btn-sm" onclick="loadAllData()">
-        <svg><use href="#i-refresh"/></svg> รีเฟรช
-      </button>
-    </div>
-
+    <div class="sec-title"><h2>📈 วิเคราะห์</h2><button class="btn btn-ghost btn-sm" onclick="loadAllData()"><svg><use href="#i-refresh"/></svg> รีเฟรช</button></div>
     <div class="stats">
-      <div class="stat s-blue">
-        <div class="ico-wrap"><svg><use href="#i-users"/></svg></div>
-        <div class="num">${total}</div><div class="cap">ผู้ใช้ทั้งหมด</div>
-      </div>
-      <div class="stat s-green">
-        <div class="ico-wrap"><svg><use href="#i-book"/></svg></div>
-        <div class="num">${avgWatched}</div><div class="cap">เฉลี่ยบท/คน</div>
-      </div>
-      <div class="stat s-purple">
-        <div class="ico-wrap"><svg><use href="#i-clipboard"/></svg></div>
-        <div class="num">${totalHw}</div><div class="cap">การบ้านทั้งหมด</div>
-      </div>
-      <div class="stat s-yellow">
-        <div class="ico-wrap"><svg><use href="#i-check-circle"/></svg></div>
-        <div class="num">${reviewedHw}</div><div class="cap">ตรวจแล้ว</div>
-      </div>
+      <div class="stat s-blue"><div class="ico-wrap"><svg><use href="#i-users"/></svg></div><div class="num">${total}</div><div class="cap">ผู้ใช้ทั้งหมด</div></div>
+      <div class="stat s-green"><div class="ico-wrap"><svg><use href="#i-book"/></svg></div><div class="num">${avgWatched}</div><div class="cap">เฉลี่ยบท/คน</div></div>
+      <div class="stat s-purple"><div class="ico-wrap"><svg><use href="#i-clipboard"/></svg></div><div class="num">${totalHw}</div><div class="cap">การบ้านทั้งหมด</div></div>
+      <div class="stat s-yellow"><div class="ico-wrap"><svg><use href="#i-check-circle"/></svg></div><div class="num">${reviewedHw}</div><div class="cap">ตรวจแล้ว</div></div>
     </div>
-
     <div class="chart-card" style="margin-top:12px">
-      <div class="chart-title">
-        <span>👥 ผู้ใช้ต่อวัน (14 วัน)</span>
-        <span class="ct-badge">${dailyData.reduce((a,b)=>a+b.count,0)} active</span>
-      </div>
-      <div class="bar-chart">
-        ${dailyData.map((d, idx) => {
-          const h = d.count > 0 ? Math.max(8, (d.count / maxDaily) * 100) : 3;
-          return `<div class="bar-wrap"><div class="bar ${d.count===0?'empty':(d.today?'today':'')}" style="height:${h}%; animation-delay:${idx*30}ms">${d.count>0?`<span class="bar-count">${d.count}</span>`:''}</div><div class="bar-label">${d.label}</div></div>`;
-        }).join('')}
-      </div>
+      <div class="chart-title"><span>👥 ผู้ใช้ต่อวัน (14 วัน)</span><span class="ct-badge">${dailyData.reduce((a,b)=>a+b.count,0)} active</span></div>
+      <div class="bar-chart">${dailyData.map((d, idx) => { const h = d.count > 0 ? Math.max(8, (d.count / maxDaily) * 100) : 3; return `<div class="bar-wrap"><div class="bar ${d.count===0?'empty':(d.today?'today':'')}" style="height:${h}%; animation-delay:${idx*30}ms">${d.count>0?`<span class="bar-count">${d.count}</span>`:''}</div><div class="bar-label">${d.label}</div></div>`; }).join('')}</div>
     </div>
-
     <div class="chart-card">
-      <div class="chart-title">
-        <span>📊 ผู้ใช้ต่อสัปดาห์ (12 สัปดาห์)</span>
-        <span class="ct-badge">${weeklyData.reduce((a,b)=>a+b.count,0)} active</span>
-      </div>
-      <div class="bar-chart">
-        ${weeklyData.map((w, idx) => {
-          const h = w.count > 0 ? Math.max(8, (w.count / maxWeekly) * 100) : 3;
-          return `<div class="bar-wrap"><div class="bar ${w.count===0?'empty':(w.current?'today':'')}" style="height:${h}%; animation-delay:${idx*40}ms">${w.count>0?`<span class="bar-count">${w.count}</span>`:''}</div><div class="bar-label">${w.label}</div></div>`;
-        }).join('')}
-      </div>
+      <div class="chart-title"><span>📊 ผู้ใช้ต่อสัปดาห์ (12 สัปดาห์)</span><span class="ct-badge">${weeklyData.reduce((a,b)=>a+b.count,0)} active</span></div>
+      <div class="bar-chart">${weeklyData.map((w, idx) => { const h = w.count > 0 ? Math.max(8, (w.count / maxWeekly) * 100) : 3; return `<div class="bar-wrap"><div class="bar ${w.count===0?'empty':(w.current?'today':'')}" style="height:${h}%; animation-delay:${idx*40}ms">${w.count>0?`<span class="bar-count">${w.count}</span>`:''}</div><div class="bar-label">${w.label}</div></div>`; }).join('')}</div>
     </div>
-
     <div class="chart-card">
       <div class="chart-title"><span>🏆 ผู้เรียนขยันที่สุด</span><span class="ct-badge">Top ${top.length}</span></div>
-      ${top.length === 0 ? `<div class="empty" style="padding:24px"><p>ยังไม่มีข้อมูล</p></div>` : `
-        <div class="top-list">
-          ${top.map((t, i) => {
-            const u = users.find(x => x.Email === t.email);
-            const rCls = i===0?'gold':i===1?'silver':i===2?'bronze':'';
-            return `<div class="top-item"><div class="top-rank ${rCls}">${i+1}</div><div class="top-info"><b>${esc(u?.Name||t.email)}</b><small>${esc(t.email)}</small></div><div class="top-val">${t.count} บท</div></div>`;
-          }).join('')}
-        </div>
-      `}
+      ${top.length === 0 ? `<div class="empty" style="padding:24px"><p>ยังไม่มีข้อมูล</p></div>` : `<div class="top-list">${top.map((t, i) => { const u = users.find(x => x.Email === t.email); const rCls = i===0?'gold':i===1?'silver':i===2?'bronze':''; return `<div class="top-item"><div class="top-rank ${rCls}">${i+1}</div><div class="top-info"><b>${esc(u?.Name||t.email)}</b><small>${esc(t.email)}</small></div><div class="top-val">${t.count} บท</div></div>`; }).join('')}</div>`}
     </div>
   `;
 }
 
-/* ============ ACTIONS ============ */
 window.setUserStatus = async function(email, action){
   const labels = { approve: 'อนุมัติ', reject: 'ปฏิเสธ', revoke: 'ถอนสิทธิ์' };
   if(!confirm(`ยืนยัน "${labels[action]}" สำหรับ ${email}?`)) return;
@@ -1175,7 +1182,6 @@ window.setUserStatus = async function(email, action){
   toast('อัปเดตเรียบร้อย: ' + labels[action], 'i-check-circle');
   loadAllData();
 };
-
 window.approveAll = async function(){
   const pending = ADMIN.users.filter(x => (x.Status||'').toLowerCase() === 'pending');
   if(!confirm(`อนุมัติทั้งหมด ${pending.length} บัญชี?`)) return;
@@ -1188,7 +1194,6 @@ window.approveAll = async function(){
   toast(`อนุมัติสำเร็จ ${ok}/${pending.length}${fail>0?' ('+fail+' ล้มเหลว)':''}`, 'i-check-circle');
   loadAllData();
 };
-
 window.updateReview = async function(email, epId, status){
   const key = (email + '|' + epId).replace(/[^a-zA-Z0-9]/g, '_');
   const noteEl = document.getElementById('note-' + key);
@@ -1199,7 +1204,6 @@ window.updateReview = async function(email, epId, status){
   loadAllData();
 };
 
-/* ============ MODAL ============ */
 function openModal(title, body, footer){
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalBody').innerHTML = body;
@@ -1212,7 +1216,6 @@ window.closeModal = function(){
   document.body.style.overflow = '';
 };
 
-/* ============ INIT ============ */
 (function init(){
   if(typeof firebase === 'undefined'){
     document.getElementById('loginErr').textContent = 'โหลด Firebase SDK ไม่ได้';
@@ -1223,7 +1226,7 @@ window.closeModal = function(){
   lhAuth = firebase.auth();
   lhAuth.onAuthStateChanged(async (user) => {
     if(!user){ showLogin(); return; }
-    try {
+    try{
       ADMIN.user = user;
       ADMIN.token = await user.getIdToken(true);
       const res = await fetch(`${WORKER_URL}/api/register`, {
@@ -1231,7 +1234,7 @@ window.closeModal = function(){
         body: JSON.stringify({ idToken: ADMIN.token })
       });
       const data = await res.json();
-      if(data.ok && data.role === 'admin'){ showApp(); loadAllData(); }
+      if(data.ok && data.role === 'admin'){ showApp(); loadAllData(); setupAutoLogout(); }
       else { await lhAuth.signOut(); showLogin('บัญชีนี้ไม่มีสิทธิ์ผู้จัด'); }
     } catch(e){ showLogin('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); }
   });
